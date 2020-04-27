@@ -1,3 +1,0 @@
-INDEX VERSION 1.131+C:\Users\Franc\OneDrive\Desktop\BounceProgetto\oop19-bounce-emilian-dragusanu-luca-escurolle-francesco\.metadata\.plugins\org.eclipse.jdt.core
-1296764017.index
-852993850.index
