@@ -8,5 +8,16 @@
 			<attribute name="source_encoding" value="UTF-8"/>
 		</attributes>
 	</classpathentry>
+	<classpathentry kind="lib" path="lib/gdx-backend-jglfw-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-jglfw-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-box2d-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-box2d-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-box2d.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
