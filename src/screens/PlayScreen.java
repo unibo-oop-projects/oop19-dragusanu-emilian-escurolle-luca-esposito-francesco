@@ -22,7 +22,7 @@ public class PlayScreen implements Screen {
 
 	public PlayScreen(Bounce game) {
 		this.game = game;
-		texture = new Texture("font.png");
+		texture = new Texture("font.jpg");
 		gameCam = new OrthographicCamera();
 		gamePort = new FitViewport(800, 480,gameCam);
 		

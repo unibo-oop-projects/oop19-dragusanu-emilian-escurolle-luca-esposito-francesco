@@ -8,7 +8,7 @@ import screens.PlayScreen;
 public class Bounce extends Game{
 	//utilizziamo Spritebatch che a sua volta utilizza batch che serve per 
 	//disegnare rettangoli che fanno riferimento ad una texture
-	//usefull right now,just for examples
+	//Useful right now,just for examples
 	public SpriteBatch sprites;
 	
 	@Override
