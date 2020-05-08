@@ -1,4 +1,4 @@
-package screens;
+package it.unibo.oop.bounce.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -7,7 +7,8 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-import bounce.game.Bounce;
+
+import it.unibo.oop.bounce.game.Bounce;
 
 public class PlayScreen implements Screen {
 	//Utilizziamo la "Orthograpic Camera" per proiettare lo schermo
