@@ -1,0 +1,83 @@
+package it.unibo.oop.bounce.ball;
+
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+
+import it.unibo.oop.bounce.obstacles.Obstacles;
+
+public class BallImpl implements Ball {
+
+	@Override
+	public Body getBody() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean isBig() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean isDead() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public void setBig(boolean value) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void big() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void jump() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void movement(float direction) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public boolean isRolling() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public void update(float dt) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void hit(Obstacles obstacle) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Vector2 getPosition() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void small() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+
+}
