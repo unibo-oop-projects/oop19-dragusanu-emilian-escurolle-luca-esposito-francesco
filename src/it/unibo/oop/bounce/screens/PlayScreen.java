@@ -4,7 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -17,15 +18,12 @@ public class PlayScreen implements Screen {
 	// la Fit port permette di settare uno schermo con bordi neri e permette di mantenere una 
 	//qualità alta per diverse tipologie di monitor
 	private Bounce game;
-	Texture texture;
 	private OrthographicCamera gameCam;
 	private Viewport gamePort;
+	private TiledMap map;
 
 	public PlayScreen(Bounce game) {
 		this.game = game;
-		texture = new Texture("font.jpg");
-		gameCam = new OrthographicCamera();
-		gamePort = new FitViewport(800, 480,gameCam);
 		
 	}
 	@Override
@@ -48,14 +46,11 @@ public class PlayScreen implements Screen {
 		//il render permette di visualizzare l'applicazione
 		// con clear color creiamo uno sfondo (red/green/blue/alpha) in questo caso rosso(di prova)
 		//con begin,draw,end creiamo la finestra,ci mettiamo la texture,e poi la chiudiamo"
-		//why doesn't work?
+		//doesn't work.. :)
 	@Override
 	public void render(float arg0) {
 		Gdx.gl.glClearColor(1, 0, 0, 1);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		game.sprites.begin();
-		game.sprites.draw(texture, 0, 0);
-		game.sprites.end();
 
 	}
 
@@ -73,7 +68,10 @@ public class PlayScreen implements Screen {
 
 	@Override
 	public void show() {
-		// TODO Auto-generated method stub
+		gameCam = new OrthographicCamera();
+        gamePort = new FitViewport(400/ 100, 208 / 100, gameCam);
+		final TmxMapLoader ml = new TmxMapLoader();
+        map = ml.load("Level1.tmx");
 
 	}
 
