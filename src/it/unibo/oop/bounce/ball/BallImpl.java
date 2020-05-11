@@ -7,73 +7,73 @@ import it.unibo.oop.bounce.obstacles.Obstacles;
 
 public class BallImpl implements Ball {
 
-	@Override
+	@Override // DRAGU
 	public Body getBody() {
-		// TODO Auto-generated method stub
+		// TODO Auto-generated method stub 
 		return null;
 	}
 
-	@Override
+	@Override // DRAGU
 	public boolean isBig() {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	@Override
+	@Override // DRAGU
 	public boolean isDead() {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	@Override
+	@Override // DRAGU
 	public void setBig(boolean value) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
+	@Override // DRAGU
 	public void big() {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
+	@Override // ESCU
 	public void jump() {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
+	@Override // ESCU
 	public void movement(float direction) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
+	@Override // ESCU
 	public boolean isRolling() {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	@Override
+	@Override // DRAGU
 	public void update(float dt) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
+	@Override // DRAGU
 	public void hit(Obstacles obstacle) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
+	@Override // DRAGU
 	public Vector2 getPosition() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	@Override // DRAGU
 	public void small() {
 		// TODO Auto-generated method stub
 		
