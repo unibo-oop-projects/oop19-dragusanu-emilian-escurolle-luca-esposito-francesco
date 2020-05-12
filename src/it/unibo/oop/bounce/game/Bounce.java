@@ -9,17 +9,20 @@ public class Bounce extends Game{
 	//utilizziamo Spritebatch che a sua volta utilizza batch che serve per 
 	//disegnare rettangoli che fanno riferimento ad una texture
 	//Useful right now,just for examples
-	public SpriteBatch sprites;
+	public SpriteBatch batch;
+	public static final int V_WIDTH = 1200;
+	public static final int V_HEIGHT = 640;
 	
 	@Override
 	public void create() {
-		sprites = new SpriteBatch();
+		batch = new SpriteBatch();
 		setScreen(new PlayScreen(this));
 		
 	}
 	
 	public void render() {
 		super.render();
+		
 	}
 
 }

@@ -1,6 +1,7 @@
 package it.unibo.oop.bounce.screens;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -35,7 +36,7 @@ public class Menu extends Game implements Screen {
 		this.game = game;
 		viewport = new FitViewport(400,208,new OrthographicCamera());
 		viewport.apply();
-		stage = new Stage(viewport,game.sprites);
+		stage = new Stage(viewport,game.batch);
 		camera = new OrthographicCamera();
 		camera.position.set(camera.viewportWidth / 2, camera.viewportHeight / 2, 0);
 		camera.update();
@@ -49,7 +50,7 @@ public class Menu extends Game implements Screen {
 		table.center();
 		table.setFillParent(true);
 		//da modificare, non lo voglio orizzontale ma verticale
-		//aggiungere un back e la funzione select con "enter"
+		//aggiungere un back e la funzione select con "enter"l
 		table.add(playlabel).expandX().padTop(55);
 		table.row();
 		table.add(settinglabel).expandX().padTop(10);
@@ -71,9 +72,12 @@ public class Menu extends Game implements Screen {
 	}
 
 	@Override
-	public void render(float arg0) {
-		// TODO Auto-generated method stub
-		
+	public void render(final float delta) {
+		game.batch.begin();
+		game.batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth() / 3f, Gdx.graphics.getHeight() / 3f);
+		game.batch.end();
+		stage.act();
+		stage.draw();
 	}
 
 	@Override
