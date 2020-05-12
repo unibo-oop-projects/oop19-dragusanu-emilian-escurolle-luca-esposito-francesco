@@ -4,22 +4,22 @@
   <image source="../sprites/Everything (Medium)/lselect_level@2x.png" width="128" height="128"/>
  </tileset>
  <tileset firstgid="2" name="Ring" tilewidth="60" tileheight="180" tilecount="1" columns="1">
-  <image source="../sprites/Everything (Large)/ring_small@3x.png" width="60" height="180"/>
+  <image source="ring_small@3x.png" width="60" height="180"/>
  </tileset>
  <tileset firstgid="3" name="Checkpoint" tilewidth="120" tileheight="120" tilecount="1" columns="1">
-  <image source="../sprites/Everything (Large)/checkpoint@3x.png" width="120" height="120"/>
+  <image source="checkpoint@3x.png" width="120" height="120"/>
  </tileset>
  <tileset firstgid="4" name="Thorn" tilewidth="63" tileheight="120" tilecount="1" columns="1">
-  <image source="../sprites/Everything (Large)/thorn@3x.png" width="63" height="120"/>
+  <image source="thorn@3x.png" width="63" height="120"/>
  </tileset>
  <tileset firstgid="5" name="Background" tilewidth="128" tileheight="128" tilecount="1" columns="1">
-  <image source="../sprites/Everything (Large)/background.png" width="128" height="128"/>
+  <image source="background.png" width="128" height="128"/>
  </tileset>
  <tileset firstgid="6" name="Life" tilewidth="108" tileheight="108" tilecount="1" columns="1">
-  <image source="../sprites/Everything (Large)/life@3x.png" width="108" height="108"/>
+  <image source="life@3x.png" width="108" height="108"/>
  </tileset>
  <tileset firstgid="7" name="Ring-90" tilewidth="180" tileheight="60" tilecount="1" columns="1">
-  <image source="../sprites/Everything (Large)/ring_small90@3x.png" width="180" height="60"/>
+  <image source="ring_small90@3x.png" width="180" height="60"/>
  </tileset>
  <tileset firstgid="8" name="Locked_Block" tilewidth="128" tileheight="128" tilecount="1" columns="1">
   <image source="../sprites/Everything (Medium)/lselect_level_locked@2x.png" width="128" height="128"/>
