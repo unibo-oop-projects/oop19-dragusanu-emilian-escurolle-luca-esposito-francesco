@@ -1,4 +1,4 @@
-package it.unibo.oop.bounce.ball;
+/*package it.unibo.oop.bounce.ball;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -52,13 +52,13 @@ public class MovementImpl implements Movement {
 	
 	private void handleInput() {
 		if(!ball.isDead() && !blockBall) {
-			if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+			if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
 				ball.jump();
 			}
-			if(Gdx.input.isKeyJustPressed(Input.Keys.RIGHT)) {
+			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
 				ball.movement(ROLLING);
 			}
-			if(Gdx.input.isKeyJustPressed(Input.Keys.LEFT)) {
+			if(Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
 				ball.movement(-ROLLING);
 			}
 		}
@@ -68,4 +68,4 @@ public class MovementImpl implements Movement {
 		return this.blockBall;
 	}
 
-}
+}*/

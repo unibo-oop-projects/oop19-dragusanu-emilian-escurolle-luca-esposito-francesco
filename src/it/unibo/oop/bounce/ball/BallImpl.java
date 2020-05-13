@@ -6,6 +6,8 @@ import com.badlogic.gdx.physics.box2d.Body;
 import it.unibo.oop.bounce.obstacles.Obstacles;
 
 public class BallImpl implements Ball {
+	
+	final boolean isRolling = false;
 
 	@Override // DRAGU
 	public Body getBody() {
@@ -51,8 +53,7 @@ public class BallImpl implements Ball {
 
 	@Override // ESCU
 	public boolean isRolling() {
-		// TODO Auto-generated method stub
-		return false;
+		return this.isRolling;
 	}
 
 	@Override // DRAGU
