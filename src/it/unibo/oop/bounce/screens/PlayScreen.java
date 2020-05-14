@@ -5,12 +5,23 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.physics.box2d.BodyDef;
+import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
+import it.unibo.oop.bounce.game.Ball;
 import it.unibo.oop.bounce.game.Bounce;
 
 public class PlayScreen implements Screen {
@@ -27,20 +38,51 @@ public class PlayScreen implements Screen {
 	
 	private TiledMap map;
 	private OrthogonalTiledMapRenderer mapRenderer;
+	private World world;
+	private Box2DDebugRenderer b2dr;
+	private Ball player;
 	public static final float GAMEPPM = (float) 1.75;
 	
 	public PlayScreen(Bounce game) {
 		this.game = game;
+		gameCam = new OrthographicCamera();
+        gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
+        hud = new Hud(game.batch);
+        
+        map = new TmxMapLoader().load("levels/Level1.tmx");
+        mapRenderer = new OrthogonalTiledMapRenderer(map);
+        gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
+        world= new World(new Vector2 (0,0),true);
+        b2dr= new Box2DDebugRenderer();
+        player=new Ball (world);
+        BodyDef bdef= new BodyDef();
+        PolygonShape shape= new PolygonShape();
+        FixtureDef fdef= new FixtureDef();
+        Body body;
+        
+        for (MapObject object:map.getLayers().get(5).getObjects().getByType(RectangleMapObject.class)) {
+        	Rectangle rect= ((RectangleMapObject)object).getRectangle();
+        	bdef.type=BodyDef.BodyType.StaticBody;
+        	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
+        	body=world.createBody(bdef);
+        	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
+        	fdef.shape=shape;
+        	body.createFixture(fdef);
+        }
+        
 	}
+	
 	
 	public void update(float delta) {
 		handleInput(delta);
+		world.step(1/15f, 6, 2);
 		gameCam.update();
 		mapRenderer.setView(gameCam);
+		
 	}
 	public void handleInput(float delta) {
 		if(Gdx.input.isTouched()){
-			gameCam.position.x +=100*delta;
+			gameCam.position.x +=1000*delta;
 		}
 	}
 
@@ -72,6 +114,8 @@ public class PlayScreen implements Screen {
 		Gdx.gl.glClearColor(0, 0, 0, 1);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		mapRenderer.render();
+		b2dr.render(world, gameCam.combined);
+		
 		
 		game.batch.setProjectionMatrix(hud.stage.getCamera().combined);
 		
@@ -81,7 +125,7 @@ public class PlayScreen implements Screen {
 		//game.batch.end();
 		hud.stage.draw();
 		
-			}
+		}
 
 	public final void resize(final int width, final int height) {
         gamePort.update(width, height);
@@ -96,13 +140,7 @@ public class PlayScreen implements Screen {
 
 	@Override
 	public void show() {
-		gameCam = new OrthographicCamera();
-        gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
-        hud = new Hud(game.batch);
-        
-        map = new TmxMapLoader().load("levels/Level1.tmx");
-        mapRenderer = new OrthogonalTiledMapRenderer(map);
-        gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
+		
 	}
 
 }
