@@ -42,6 +42,7 @@ public class PlayScreen implements Screen {
 	private Box2DDebugRenderer b2dr;
 	private Ball player;
 	public static final float GAMEPPM = (float) 1.75;
+	public static final float PPM = (float) 1.75;
 	
 	public PlayScreen(Bounce game) {
 		this.game = game;
@@ -50,9 +51,9 @@ public class PlayScreen implements Screen {
         hud = new Hud(game.batch);
         
         map = new TmxMapLoader().load("levels/Level1.tmx");
-        mapRenderer = new OrthogonalTiledMapRenderer(map);
+        mapRenderer = new OrthogonalTiledMapRenderer(map,1);
         gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-        world= new World(new Vector2 (0,-10),true);
+        world= new World(new Vector2 (0,-100),true);
         b2dr= new Box2DDebugRenderer();
         player=new Ball (world);
         BodyDef bdef= new BodyDef();
@@ -76,14 +77,24 @@ public class PlayScreen implements Screen {
 	public void update(float delta) {
 		handleInput(delta);
 		world.step(1/60f, 6, 2);
+		gameCam.position.x=player.b2body.getPosition().x;
 		gameCam.update();
 		mapRenderer.setView(gameCam);
 		
 	}
-	public void handleInput(float delta) {
-		if(Gdx.input.isTouched()){
-			gameCam.position.x +=1000*delta;
-		}
+	
+	private void handleInput(float delta) {
+		
+			if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+				player.b2body.applyLinearImpulse(new Vector2 (0,50f), player.b2body.getWorldCenter(), true);
+			}
+			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+				player.b2body.applyLinearImpulse(new Vector2 (100f,0), player.b2body.getWorldCenter(), true);
+			}
+			if(Gdx.input.isKeyPressed(Input.Keys.LEFT) && player.b2body.getLinearVelocity().x>=-100) {
+				player.b2body.applyLinearImpulse(new Vector2 (-100f,0), player.b2body.getWorldCenter(), true);
+			}
+		
 	}
 
 	@Override

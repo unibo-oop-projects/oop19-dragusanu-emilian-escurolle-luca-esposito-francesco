@@ -19,7 +19,7 @@ public class Ball extends Sprite{
 
 	public void defineBall() {
 		final BodyDef def = new BodyDef();
-        def.position.set(516,128);
+        def.position.set(128*3,128*6);
         def.type = BodyDef.BodyType.DynamicBody;
         b2body=world.createBody(def);
         FixtureDef fdef= new FixtureDef();
