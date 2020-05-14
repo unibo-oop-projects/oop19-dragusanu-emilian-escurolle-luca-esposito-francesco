@@ -154,4 +154,10 @@ public class PlayScreen implements Screen {
 		
 	}
 
+
+	public World getWorld() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

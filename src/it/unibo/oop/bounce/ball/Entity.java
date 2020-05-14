@@ -16,9 +16,59 @@ public abstract class Entity {
 	private Body body;
 	private MapObject object;
 	private Vector2 placement;
+	private boolean isDestroyed;
+	
+	protected static final float RADIUS = 6 / Manager.PPM;
 	
 	public Entity (final PlayScreen playscreen, final float x, final float y) {
-		
+		this.playscreen = playscreen;
+        this.world = playscreen.getWorld();
+        this.placement = new Vector2(x, y);
+        //toDestroy = false;
+        isDestroyed = false;
+        setEntity();
 	}
+	
+	public Entity(final PlayScreen playscreen, final float x, final float y, final MapObject object) {
+		this.playscreen = playscreen;
+        this.world = playscreen.getWorld();
+        this.placement = new Vector2(x, y);
+        this.object = object;
+        //toDestroy = false;
+        isDestroyed = false;
+        setEntity();
+    }
 
+	
+	public abstract void setEntity();
+	
+	public PlayScreen getPlayScreen(){
+        return playscreen;
+    }
+	
+	public Body getBody(){
+		return body;
+	}
+	
+	public World getWorld(){
+		return world;
+	}
+	
+	public MapObject getObject(){
+		return object;
+	}
+	
+	public Vector2 getPlacement() {
+		return placement;
+	}
+	
+	public void destroyEntity() {
+		world.destroyBody(body);
+		destroy();
+	}
+	
+	public void destroy() {
+		isDestroyed=true;
+	}
+	
 }
