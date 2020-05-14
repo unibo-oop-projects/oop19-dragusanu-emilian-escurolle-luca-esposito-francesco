@@ -52,7 +52,7 @@ public class PlayScreen implements Screen {
         map = new TmxMapLoader().load("levels/Level1.tmx");
         mapRenderer = new OrthogonalTiledMapRenderer(map);
         gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-        world= new World(new Vector2 (0,0),true);
+        world= new World(new Vector2 (0,-10),true);
         b2dr= new Box2DDebugRenderer();
         player=new Ball (world);
         BodyDef bdef= new BodyDef();
@@ -75,7 +75,7 @@ public class PlayScreen implements Screen {
 	
 	public void update(float delta) {
 		handleInput(delta);
-		world.step(1/15f, 6, 2);
+		world.step(1/60f, 6, 2);
 		gameCam.update();
 		mapRenderer.setView(gameCam);
 		
