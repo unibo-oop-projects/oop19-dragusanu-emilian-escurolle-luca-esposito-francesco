@@ -1,5 +1,4 @@
 package it.unibo.oop.bounce.screens;
-
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -33,7 +32,7 @@ public class Hud {
 		timeCount  = 0;
 		score = 0;
 		
-		viewport = new FitViewport(Bounce.V_HEIGHT,Bounce.V_HEIGHT,new OrthographicCamera());
+		viewport = new FitViewport(Bounce.V_WIDTH,Bounce.V_HEIGHT,new OrthographicCamera());
 		stage = new Stage(viewport,sb);
 		
 		Table table = new Table();

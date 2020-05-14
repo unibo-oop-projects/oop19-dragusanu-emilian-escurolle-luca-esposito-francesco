@@ -13,6 +13,7 @@ public class Bounce extends Game{
 	public static final int V_WIDTH = 1200;
 	public static final int V_HEIGHT = 640;
 	
+	
 	@Override
 	public void create() {
 		batch = new SpriteBatch();
