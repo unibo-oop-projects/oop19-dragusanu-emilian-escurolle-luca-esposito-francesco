@@ -5,9 +5,13 @@ import com.badlogic.gdx.physics.box2d.Body;
 
 import it.unibo.oop.bounce.obstacles.Obstacles;
 
-public class BallImpl implements Ball {
+public class BallImpl extends Entity implements Ball {
 	
-	final boolean isRolling = false;
+	final boolean rolling;
+	final boolean big;
+	final boolean dead;
+	final boolean jumping;
+	
 
 	@Override // DRAGU
 	public Body getBody() {
@@ -53,7 +57,7 @@ public class BallImpl implements Ball {
 
 	@Override // ESCU
 	public boolean isRolling() {
-		return this.isRolling;
+		return this.rolling;
 	}
 
 	@Override // DRAGU
@@ -76,6 +80,12 @@ public class BallImpl implements Ball {
 
 	@Override // DRAGU
 	public void small() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void setEntity() {
 		// TODO Auto-generated method stub
 		
 	}
