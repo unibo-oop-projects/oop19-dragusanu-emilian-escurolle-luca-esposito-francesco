@@ -8,7 +8,7 @@ import it.unibo.oop.bounce.ball.Entity;
 
 public class BallImpl extends Entity implements Ball {
 	
-	public boolean isRolling;
+	private boolean isRolling;
 
 	@Override // DRAGU
 	public Body getBody() {

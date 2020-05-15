@@ -1,0 +1,78 @@
+package it.unibo.oop.bounce.ball;
+
+import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.World;
+import com.badlogic.gdx.maps.MapObject;
+
+import it.unibo.oop.bounce.screens.PlayScreen;
+
+public abstract class Entity {
+	
+	private World world;
+	private PlayScreen playscreen;
+	
+	private boolean isTaken;
+	protected Body body;
+	private MapObject object;
+	private Vector2 placement;
+	
+	
+	protected static final float RADIUS = 20 ;
+	
+	public Entity (final PlayScreen playscreen, final float x, final float y) {
+		this.playscreen = playscreen;
+        this.world = playscreen.getWorld();
+        this.placement = new Vector2(x, y);
+        //toDestroy = false;
+        isTaken = false;
+        setEntity();
+	}
+	
+	public Entity(final PlayScreen playscreen, final float x, final float y, final MapObject object) {
+		this.playscreen = playscreen;
+        this.world = playscreen.getWorld();
+        this.placement = new Vector2(x, y);
+        this.object = object;
+        //toDestroy = false;
+        isTaken = false;
+        setEntity();
+    }
+
+	
+	public abstract void setEntity();
+	
+	public PlayScreen getPlayScreen(){
+        return playscreen;
+    }
+	
+	public Body getBody(){
+		return body;
+	}
+	
+	public World getWorld(){
+		return world;
+	}
+	
+	public MapObject getObject(){
+		return object;
+	}
+	
+	public Vector2 getPlacement() {
+		return placement;
+	}
+	
+	public void destroyEntity() {
+		world.destroyBody(body);
+		taken();
+	}
+	
+	public void taken() {
+		isTaken=true;
+	}
+	
+	public boolean getTaken() {
+		return isTaken;
+	}
+	
+}
