@@ -4,10 +4,11 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 import it.unibo.oop.bounce.obstacles.Obstacles;
+import it.unibo.oop.bounce.ball.Entity;
 
-public class BallImpl implements Ball {
+public class BallImpl extends Entity implements Ball {
 	
-	final boolean isRolling = false;
+	public boolean isRolling;
 
 	@Override // DRAGU
 	public Body getBody() {
@@ -41,13 +42,23 @@ public class BallImpl implements Ball {
 
 	@Override // ESCU
 	public void jump() {
-		// TODO Auto-generated method stub
+		 body.applyLinearImpulse(new Vector2(0, 4f), body.getWorldCenter(), true);
 		
 	}
 
 	@Override // ESCU
 	public void movement(float direction) {
-		// TODO Auto-generated method stub
+		if (direction > 0) {
+            isRolling  = true;
+            if (body.getLinearVelocity().x <= 2) {
+                body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
+            }
+        } else {
+            isRolling  = true;
+            if (body.getLinearVelocity().x >= -2) {
+                body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
+            }
+        }
 		
 	}
 

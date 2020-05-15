@@ -13,7 +13,7 @@ public abstract class Entity {
 	private PlayScreen playscreen;
 	
 	private boolean isTaken;
-	private Body body;
+	protected Body body;
 	private MapObject object;
 	private Vector2 placement;
 	
