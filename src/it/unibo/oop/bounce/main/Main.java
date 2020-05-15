@@ -14,7 +14,7 @@ public class Main {
 	public static void main(String[] args) {
 		final LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 		config.width = 1200;
-		config.height = 640;
+		config.height = 624;
 		new LwjglApplication( new  Bounce(), config);
 	}
 

@@ -24,7 +24,7 @@ public class Ball extends Sprite{
         b2body=world.createBody(def);
         FixtureDef fdef= new FixtureDef();
         CircleShape shape= new CircleShape();
-        shape.setRadius(50);
+        shape.setRadius(20);
         fdef.shape=shape;
         b2body.createFixture(fdef);
         

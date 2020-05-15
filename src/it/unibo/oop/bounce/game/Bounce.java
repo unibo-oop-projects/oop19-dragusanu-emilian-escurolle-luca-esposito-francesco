@@ -3,6 +3,8 @@ package it.unibo.oop.bounce.game;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import it.unibo.oop.bounce.manager.Manager;
+import it.unibo.oop.bounce.screens.Menu;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class Bounce extends Game{
@@ -11,13 +13,13 @@ public class Bounce extends Game{
 	//Useful right now,just for examples
 	public SpriteBatch batch;
 	public static final int V_WIDTH = 1200;
-	public static final int V_HEIGHT = 640;
+	public static final int V_HEIGHT = 624;
 	
 	
 	@Override
 	public void create() {
 		batch = new SpriteBatch();
-		setScreen(new PlayScreen(this));
+		setScreen(new Menu(this));
 		
 	}
 	
