@@ -28,8 +28,6 @@ public class Hud {
 	Label ballLabel;
 	
 	public Hud(SpriteBatch sb) {
-		worldTimer = 300;
-		timeCount  = 0;
 		score = 0;
 		
 		viewport = new FitViewport(Bounce.V_WIDTH,Bounce.V_HEIGHT,new OrthographicCamera());
@@ -39,16 +37,13 @@ public class Hud {
 		table.top();		
 		table.setFillParent(true);
 		
-		countdownLabel = new Label(String.format("%03d",worldTimer),new Label.LabelStyle(new BitmapFont(),Color.WHITE));
 		scoreLabel = new Label(String.format("%06d",score),new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		timeLabel = new Label("Time",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		levelLabel = new Label("1-1",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		worldLabel = new Label("World",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
+		levelLabel = new Label("Level-",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
+		worldLabel = new Label("world",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
 		ballLabel =new Label("bounce",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
 		
-		table.add(ballLabel).expandX().padTop(10);
-		table.add(worldLabel).expandX().padTop(10);
-		table.add(timeLabel).expandX().padTop(10);
+		table.add(ballLabel).expandX().padTop(15);
+		table.add(worldLabel).expandX().padTop(15);
 		table.row();
 		table.add(scoreLabel).expandX();
 		table.add(levelLabel).expandX();

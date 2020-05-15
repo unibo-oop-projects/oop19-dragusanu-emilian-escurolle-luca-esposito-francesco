@@ -18,7 +18,7 @@ public abstract class Entity {
 	private Vector2 placement;
 	private boolean isDestroyed;
 	
-	protected static final float RADIUS = 6 / Manager.PPM;
+	protected static final float RADIUS = 20;
 	
 	public Entity (final PlayScreen playscreen, final float x, final float y) {
 		this.playscreen = playscreen;
