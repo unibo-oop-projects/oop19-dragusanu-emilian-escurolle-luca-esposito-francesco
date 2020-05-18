@@ -5,6 +5,9 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -30,7 +33,11 @@ public class PlayScreen implements Screen {
 	//ma ci interessa una Gui portatile su più dispositivi
 	// la Fit port permette di settare uno schermo con bordi neri e permette di mantenere una 
 	//qualità alta per diverse tipologie di monitor
+	
 	private Bounce game;
+	private TextureAtlas atlas;
+	private Sprite sprite;
+	private SpriteBatch batch;
 	
 	private OrthographicCamera gameCam;
 	private Viewport gamePort;
@@ -45,6 +52,9 @@ public class PlayScreen implements Screen {
 	public static final float PPM = (float) 1.75;
 	
 	public PlayScreen(Bounce game) {
+		atlas = new TextureAtlas("sprites/Packer2.txt");
+		sprite = atlas.createSprite("ball_small");
+		batch = new SpriteBatch();
 		this.game = game;
 		gameCam = new OrthographicCamera();
         gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
@@ -101,6 +111,7 @@ public class PlayScreen implements Screen {
 	public void dispose() {
 		mapRenderer.dispose();
         map.dispose();
+        atlas.dispose();
 
 	}
 
@@ -132,9 +143,13 @@ public class PlayScreen implements Screen {
 		
 		//TODO: Non credo serva, ma teniamolo buono qui, forse serve dopo
 		//game.batch.setProjectionMatrix(gameCam.combined);
-		//game.batch.begin();
-		//game.batch.end();
+		game.batch.begin();
+		game.batch.end();
 		hud.stage.draw();
+		batch.begin();
+		sprite.setPosition(573,422);
+		sprite.draw(batch);
+		batch.end();
 		
 		}
 

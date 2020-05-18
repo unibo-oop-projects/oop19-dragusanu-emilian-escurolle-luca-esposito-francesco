@@ -3,9 +3,11 @@ package it.unibo.oop.bounce.game;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import it.unibo.oop.bounce.manager.Manager;
+import it.unibo.oop.bounce.screens.GameOver;
+//import it.unibo.oop.bounce.manager.Manager;
+//import it.unibo.oop.bounce.screens.GameOver;
 import it.unibo.oop.bounce.screens.Menu;
-import it.unibo.oop.bounce.screens.PlayScreen;
+//import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class Bounce extends Game{
 	//utilizziamo Spritebatch che a sua volta utilizza batch che serve per 
