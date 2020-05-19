@@ -26,6 +26,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 import it.unibo.oop.bounce.game.Ball;
 import it.unibo.oop.bounce.game.Bounce;
+import it.unibo.oop.bounce.maps.WorldListener;
 
 public class PlayScreen implements Screen {
 	//Utilizziamo la "Orthograpic Camera" per proiettare lo schermo
@@ -36,9 +37,6 @@ public class PlayScreen implements Screen {
 	
 	private Bounce game;
 	private TextureAtlas atlas;
-	private Sprite sprite;
-	private SpriteBatch batch;
-	
 	private OrthographicCamera gameCam;
 	private Viewport gamePort;
 	private Hud hud;
@@ -52,9 +50,7 @@ public class PlayScreen implements Screen {
 	public static final float PPM = (float) 1.75;
 	
 	public PlayScreen(Bounce game) {
-		atlas = new TextureAtlas("sprites/Packer2.txt");
-		sprite = atlas.createSprite("ball_small");
-		batch = new SpriteBatch();
+		atlas = new TextureAtlas("sprites/Packer.txt");
 		this.game = game;
 		gameCam = new OrthographicCamera();
         gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
@@ -65,7 +61,10 @@ public class PlayScreen implements Screen {
         gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
         world= new World(new Vector2 (0,-10),false);
         b2dr= new Box2DDebugRenderer();
-        player=new Ball (world);
+        player=new Ball (world,this);
+        
+        world.setContactListener(new WorldListener());
+        
         BodyDef bdef= new BodyDef();
         PolygonShape shape= new PolygonShape();
         FixtureDef fdef= new FixtureDef();
@@ -87,6 +86,7 @@ public class PlayScreen implements Screen {
 	public void update(float delta) {
 		handleInput(delta);
 		world.step(1/60f, 6, 2);
+		player.update(delta);
 		gameCam.position.x=player.b2body.getPosition().x;
 		gameCam.update();
 		mapRenderer.setView(gameCam);
@@ -142,15 +142,11 @@ public class PlayScreen implements Screen {
 		game.batch.setProjectionMatrix(hud.stage.getCamera().combined);
 		
 		//TODO: Non credo serva, ma teniamolo buono qui, forse serve dopo
-		//game.batch.setProjectionMatrix(gameCam.combined);
+		game.batch.setProjectionMatrix(gameCam.combined);
 		game.batch.begin();
+		player.draw(game.batch);
 		game.batch.end();
 		hud.stage.draw();
-		batch.begin();
-		sprite.setPosition(573,422);
-		sprite.draw(batch);
-		batch.end();
-		
 		}
 
 	public final void resize(final int width, final int height) {
@@ -169,6 +165,9 @@ public class PlayScreen implements Screen {
 		
 	}
 
+	public TextureAtlas getAtlas() {
+		return atlas;
+	}
 
 	public World getWorld() {
 		// TODO Auto-generated method stub
