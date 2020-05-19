@@ -1,0 +1,19 @@
+Packer.png
+size: 188, 108
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ball_big@2x
+  rotate: false
+  xy: 0, 0
+  size: 108, 108
+  orig: 108, 108
+  offset: 0, 0
+  index: -1
+ball_small@2x
+  rotate: false
+  xy: 108, 0
+  size: 80, 80
+  orig: 80, 80
+  offset: 0, 0
+  index: -1
