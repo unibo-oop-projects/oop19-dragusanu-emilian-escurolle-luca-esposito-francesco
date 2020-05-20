@@ -1,0 +1,68 @@
+Tileset.png
+size: 236, 288
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+checkpoint@2x
+  rotate: false
+  xy: 72, 0
+  size: 80, 80
+  orig: 80, 80
+  offset: 0, 0
+  index: -1
+deflater@2x
+  rotate: false
+  xy: 152, 0
+  size: 80, 80
+  orig: 80, 80
+  offset: 0, 0
+  index: -1
+life@2x
+  rotate: false
+  xy: 0, 0
+  size: 72, 72
+  orig: 72, 72
+  offset: 0, 0
+  index: -1
+pumper@2x
+  rotate: false
+  xy: 0, 80
+  size: 34, 80
+  orig: 34, 80
+  offset: 0, 0
+  index: -1
+ring_small@2x
+  rotate: false
+  xy: 0, 160
+  size: 40, 120
+  orig: 40, 120
+  offset: 0, 0
+  index: -1
+thorn@2x
+  rotate: false
+  xy: 34, 80
+  size: 42, 80
+  orig: 42, 80
+  offset: 0, 0
+  index: -1
+ui_ground_block@2x
+  rotate: false
+  xy: 40, 160
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+ui_ne_ground_block@2x
+  rotate: false
+  xy: 76, 80
+  size: 80, 80
+  orig: 80, 80
+  offset: 0, 0
+  index: -1
+ui_nw_ground_block@2x
+  rotate: false
+  xy: 156, 80
+  size: 80, 80
+  orig: 80, 80
+  offset: 0, 0
+  index: -1

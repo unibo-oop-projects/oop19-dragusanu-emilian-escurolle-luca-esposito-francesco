@@ -1,0 +1,40 @@
+Animation_light_Ball.png
+size: 600, 120
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Animation_light_ball-1
+  rotate: false
+  xy: 0, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-2
+  rotate: false
+  xy: 120, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-3
+  rotate: false
+  xy: 240, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-4
+  rotate: false
+  xy: 360, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-5
+  rotate: false
+  xy: 480, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
