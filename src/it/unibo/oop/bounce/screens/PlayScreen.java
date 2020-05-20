@@ -10,14 +10,19 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
+import com.badlogic.gdx.maps.objects.CircleMapObject;
+import com.badlogic.gdx.maps.objects.EllipseMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Circle;
+import com.badlogic.gdx.math.Ellipse;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
+import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.World;
@@ -50,7 +55,7 @@ public class PlayScreen implements Screen {
 	public static final float PPM = (float) 1.75;
 	
 	public PlayScreen(Bounce game) {
-		atlas = new TextureAtlas("sprites/Packer.txt");
+		atlas = new TextureAtlas("sprites/Animation_Packer.txt");
 		this.game = game;
 		gameCam = new OrthographicCamera();
         gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
@@ -64,9 +69,10 @@ public class PlayScreen implements Screen {
         player=new Ball (world,this);
         
         world.setContactListener(new WorldListener());
-        
+        //Body della pallina da mettere in una classe createBody o cose similil
         BodyDef bdef= new BodyDef();
         PolygonShape shape= new PolygonShape();
+        CircleShape circleShape = new CircleShape();
         FixtureDef fdef= new FixtureDef();
         Body body;
         
@@ -79,6 +85,15 @@ public class PlayScreen implements Screen {
         	fdef.shape=shape;
         	body.createFixture(fdef);
         }
+//        for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
+//        	Circle circ= ((CircleMapObject) object).getCircle();
+//        	bdef.type=BodyDef.BodyType.StaticBody;
+//        	bdef.position.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
+//        	body=world.createBody(bdef);
+//        	circleShape.setRadius(400);
+//        	fdef.shape=shape;
+//        	body.createFixture(fdef);
+//        }
         
 	}
 	
