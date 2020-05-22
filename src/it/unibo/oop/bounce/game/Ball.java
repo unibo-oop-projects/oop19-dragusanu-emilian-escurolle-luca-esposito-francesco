@@ -11,18 +11,19 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.Array;
 
+import it.unibo.oop.bounce.manager.State;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class Ball extends Sprite{
 	
 	public static final int X_POS = 128*3;
 	public static final int Y_POS = 130;
-	public enum State {STANDING,FALLING,ROLLING,JUMPING };
-	public State currentState;
-	public State previousState;
 	
 	public World world;
 	public Body b2body;
+
+	public State currentState;
+	public State previousState;
 	private TextureRegion ballStand;
 	private Animation rollingBall;
 	private Animation jumpingBall;

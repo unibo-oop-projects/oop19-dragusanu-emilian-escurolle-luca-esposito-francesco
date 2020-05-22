@@ -64,7 +64,7 @@ public class PlayScreen implements Screen {
         map = new TmxMapLoader().load("levels/Level1.tmx");
         mapRenderer = new OrthogonalTiledMapRenderer(map,1);
         gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-        world= new World(new Vector2 (0,-10),false);
+        world= new World(new Vector2 (0,-100),true);
         b2dr= new Box2DDebugRenderer();
         player=new Ball (world,this);
         
@@ -76,7 +76,7 @@ public class PlayScreen implements Screen {
         FixtureDef fdef= new FixtureDef();
         Body body;
         
-        for (MapObject object:map.getLayers().get(5).getObjects().getByType(RectangleMapObject.class)) {
+        for (MapObject object:map.getLayers().get(7).getObjects().getByType(RectangleMapObject.class)) {
         	Rectangle rect= ((RectangleMapObject)object).getRectangle();
         	bdef.type=BodyDef.BodyType.StaticBody;
         	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
@@ -88,7 +88,7 @@ public class PlayScreen implements Screen {
 //        for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
 //        	Circle circ= ((CircleMapObject) object).getCircle();
 //        	bdef.type=BodyDef.BodyType.StaticBody;
-//        	bdef.position.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
+//        	bdef.positLion.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
 //        	body=world.createBody(bdef);
 //        	circleShape.setRadius(400);
 //        	fdef.shape=shape;
@@ -111,13 +111,13 @@ public class PlayScreen implements Screen {
 	private void handleInput(float delta) {
 		
 			if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
-				player.b2body.applyLinearImpulse(new Vector2 (0,50f), player.b2body.getWorldCenter(), true);
+				player.b2body.applyLinearImpulse(new Vector2 (0,300f), player.b2body.getWorldCenter(), true);
 			}
 			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-				player.b2body.applyLinearImpulse(new Vector2 (100f,0), player.b2body.getWorldCenter(), true);
+				player.b2body.applyLinearImpulse(new Vector2 (300f,0), player.b2body.getWorldCenter(), true);
 			}
 			if(Gdx.input.isKeyPressed(Input.Keys.LEFT) && player.b2body.getLinearVelocity().x>=-100) {
-				player.b2body.applyLinearImpulse(new Vector2 (-100f,0), player.b2body.getWorldCenter(), true);
+				player.b2body.applyLinearImpulse(new Vector2 (-300f,0), player.b2body.getWorldCenter(), true);
 			}
 		
 	}
