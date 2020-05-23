@@ -18,7 +18,7 @@ public abstract class Entity {
 	private Vector2 placement;
 	
 	
-	protected static final float RADIUS = 20 ;
+	protected static final float RADIUS = 42 ;
 	
 	public Entity (final PlayScreen playscreen, final float x, final float y) {
 		this.playscreen = playscreen;

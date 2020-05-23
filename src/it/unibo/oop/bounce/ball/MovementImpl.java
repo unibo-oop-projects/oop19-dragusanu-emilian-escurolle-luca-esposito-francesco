@@ -1,4 +1,4 @@
-/*package it.unibo.oop.bounce.ball;
+package it.unibo.oop.bounce.ball;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -19,28 +19,27 @@ public class MovementImpl implements Movement {
 	public MovementImpl(final Ball ball, final BallView ballView) {
 		this.ball = ball;
 		this.ballView = ballView;
+		this.ballView.setBall(this.ball);
 		this.blockBall = false;
-		// TODO: guarda setPlayer in BallView;
 	}
 
 	@Override
 	public Body getBody() {
 		return this.ball.getBody();
-		// TODO: CAPIRE!!!!!!
 	}
 	
 	@Override
 	public void update(float dt) {
-		// TODO: handleInput();
-		// ball.update();
-		// ballView.update();
+		handleInput();
+		ball.update(dt);
+		ballView.update(dt);
 		
 		
 	}
 
 	@Override
 	public void draw(final Batch batch) {
-		// TODO: ballView.draw(batch);
+		ballView.draw(batch);
 		
 		
 	}
@@ -68,4 +67,4 @@ public class MovementImpl implements Movement {
 		return this.blockBall;
 	}
 
-}*/
+}

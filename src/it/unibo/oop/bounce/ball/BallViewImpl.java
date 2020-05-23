@@ -28,8 +28,8 @@ public class BallViewImpl extends Animations implements BallView {
 	private float stateTimer;
 	private Ball ball;
 	
-	public BallViewImpl() {//(World world)
-		//this.world = world;
+	public BallViewImpl(final PlayScreen playscreen) {
+		super(playscreen);
 		Array<TextureRegion> frames = new Array<TextureRegion>();
 		for(int i = 1; i<4 ; i++) {
 			frames.add(new TextureRegion(getTexture(), 1*120,0,120,120));
@@ -62,8 +62,9 @@ public class BallViewImpl extends Animations implements BallView {
 		setRegion(getFrame(dt));
 
 	}
+	
 	public TextureRegion getFrame(float dt) {
-		 currentState = ball.getState();
+		 //currentState = ball.getState();   getState in ballImpl??
 		 
 		 TextureRegion region;
 		 switch(currentState) {

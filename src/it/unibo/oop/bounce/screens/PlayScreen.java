@@ -110,7 +110,7 @@ public class PlayScreen implements Screen {
 	
 	private void handleInput(float delta) {
 		
-			if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+			if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
 				player.b2body.applyLinearImpulse(new Vector2 (0,100f), player.b2body.getWorldCenter(), true);
 			}
 			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {

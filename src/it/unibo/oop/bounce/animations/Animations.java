@@ -11,13 +11,13 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 public abstract class Animations extends Sprite {
 	
-	private TextureAtlas atlas = new TextureAtlas("sprites/Animation_Packer.txt");
+	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_Packer.txt");
 	
 	protected Body body;
 	
-	private TextureRegion ballStand;
+	protected TextureRegion ballStand;
 	
-	private Array<TextureRegion> frames;
+	protected Array<TextureRegion> frames;
 	
 	protected float radius = 42;
 	protected float stateTimer;
