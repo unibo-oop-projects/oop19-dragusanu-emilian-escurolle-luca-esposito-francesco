@@ -29,8 +29,11 @@ import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
-import it.unibo.oop.bounce.game.Ball;
+import it.unibo.oop.bounce.ball.BallImpl;
+import it.unibo.oop.bounce.ball.BallViewImpl;
+import it.unibo.oop.bounce.ball.MovementImpl;
 import it.unibo.oop.bounce.game.Bounce;
+import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.maps.WorldListener;
 
 public class PlayScreen implements Screen {
@@ -40,6 +43,7 @@ public class PlayScreen implements Screen {
 	// la Fit port permette di settare uno schermo con bordi neri e permette di mantenere una 
 	//qualità alta per diverse tipologie di monitor
 	
+	private final Manager manager;
 	private Bounce game;
 	private TextureAtlas atlas;
 	private OrthographicCamera gameCam;
@@ -50,84 +54,92 @@ public class PlayScreen implements Screen {
 	private OrthogonalTiledMapRenderer mapRenderer;
 	private World world;
 	private Box2DDebugRenderer b2dr;
-	private Ball player;
+	
+	private MovementImpl player;
 	public static final float GAMEPPM = (float) 1.75;
 	public static final float PPM = (float) 1.75;
 	
 	public PlayScreen(Bounce game) {
-		atlas = new TextureAtlas("sprites/Animation_Packer.txt");
 		this.game = game;
-		gameCam = new OrthographicCamera();
-        gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
-        hud = new Hud(game.batch);
+		this.manager = Manager.managerInstance;
+		}
         
-        map = new TmxMapLoader().load("levels/Level1.tmx");
-        mapRenderer = new OrthogonalTiledMapRenderer(map,1);
-        gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-        world= new World(new Vector2 (0,-50),true);
-        b2dr= new Box2DDebugRenderer();
-        player=new Ball (world,this);
-        
-        world.setContactListener(new WorldListener());
-        //Body della pallina da mettere in una classe createBody o cose similil
-        BodyDef bdef= new BodyDef();
-        PolygonShape shape= new PolygonShape();
-        CircleShape circleShape = new CircleShape();
-        FixtureDef fdef= new FixtureDef();
-        Body body;
-        
-        for (MapObject object:map.getLayers().get(5).getObjects().getByType(RectangleMapObject.class)) {
-        	Rectangle rect= ((RectangleMapObject)object).getRectangle();
-        	bdef.type=BodyDef.BodyType.StaticBody;
-        	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
-        	body=world.createBody(bdef);
-        	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
-        	fdef.shape=shape;
-        	body.createFixture(fdef);
-        }
-//        for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
-//        	Circle circ= ((CircleMapObject) object).getCircle();
-//        	bdef.type=BodyDef.BodyType.StaticBody;
-//        	bdef.positLion.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
-//        	body=world.createBody(bdef);
-//        	circleShape.setRadius(400);
-//        	fdef.shape=shape;
-//        	body.createFixture(fdef);
-//        }
-        
-	}
+
+@Override
+public void show() {
+	gameCam = new OrthographicCamera();
+    gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
+    hud = new Hud(game.batch);
+    
+    map = new TmxMapLoader().load("levels/Level1.tmx");
+    mapRenderer = new OrthogonalTiledMapRenderer(map,1);
+    gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
+    world= new World(new Vector2 (0,-50),true);
+    b2dr= new Box2DDebugRenderer();
+    player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
+   // player=new Ball (world,this); dovrebbe essere ball imple
+   
+    world.setContactListener(new WorldListener());
+    //Body della pallina da mettere in una classe createBody o cose similil
+    BodyDef bdef= new BodyDef();
+    PolygonShape shape= new PolygonShape();
+    CircleShape circleShape = new CircleShape();
+    FixtureDef fdef= new FixtureDef();
+    Body body;
+    
+    for (MapObject object:map.getLayers().get(5).getObjects().getByType(RectangleMapObject.class)) {
+    	Rectangle rect= ((RectangleMapObject)object).getRectangle();
+    	bdef.type=BodyDef.BodyType.StaticBody;
+    	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
+    	body=world.createBody(bdef);
+    	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
+    	fdef.shape=shape;
+    	body.createFixture(fdef);
+//      for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
+//    	Circle circ= ((CircleMapObject) object).getCircle();
+//    	bdef.type=BodyDef.BodyType.StaticBody;
+//    	bdef.positLion.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
+//    	body=world.createBody(bdef);
+//    	circleShape.setRadius(400);
+//    	fdef.shape=shape;
+//    	body.createFixture(fdef);
+//    }
+    }
+}
 	
 	
 	public void update(float delta) {
-		handleInput(delta);
+//		handleInput(delta);
 		world.step(1/60f, 6, 2);
 		player.update(delta);
-		gameCam.position.x=player.b2body.getPosition().x;
+		//gameCam.position.x=player.b2body.getPosition().x;
 		gameCam.update();
 		mapRenderer.setView(gameCam);
 		
 	}
 	
-	private void handleInput(float delta) {
-		
-			if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
-				player.b2body.applyLinearImpulse(new Vector2 (0,100f), player.b2body.getWorldCenter(), true);
-			}
-			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-				player.b2body.applyLinearImpulse(new Vector2 (1200f,0), player.b2body.getWorldCenter(), true);
-			}
-			if(Gdx.input.isKeyPressed(Input.Keys.LEFT) && player.b2body.getLinearVelocity().x>=-100) {
-				player.b2body.applyLinearImpulse(new Vector2 (-1200f,0), player.b2body.getWorldCenter(), true);
-			}
-		
-	}
+//	private void handleInput(float delta) {
+//		
+//			if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
+//				player.b2body.applyLinearImpulse(new Vector2 (0,100f), player.b2body.getWorldCenter(), true);
+//			}
+//			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+//				player.b2body.applyLinearImpulse(new Vector2 (1200f,0), player.b2body.getWorldCenter(), true);
+//			}
+//			if(Gdx.input.isKeyPressed(Input.Keys.LEFT) && player.b2body.getLinearVelocity().x>=-100) {
+//				player.b2body.applyLinearImpulse(new Vector2 (-1200f,0), player.b2body.getWorldCenter(), true);
+//			}
+//		
+//	}
 
 	@Override
 	public void dispose() {
 		mapRenderer.dispose();
         map.dispose();
-        atlas.dispose();
-
+        hud.dispose();
+        b2dr.dispose();
+        
+        
 	}
 
 	@Override
@@ -150,6 +162,7 @@ public class PlayScreen implements Screen {
 		
 		Gdx.gl.glClearColor(0, 0, 0, 1);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+		
 		mapRenderer.render();
 		b2dr.render(world, gameCam.combined);
 		
@@ -175,18 +188,13 @@ public class PlayScreen implements Screen {
 
 	}
 
-	@Override
-	public void show() {
-		
-	}
 
 	public TextureAtlas getAtlas() {
 		return atlas;
 	}
 
 	public World getWorld() {
-		// TODO Auto-generated method stub
-		return null;
+		return world;
 	}
 
 }

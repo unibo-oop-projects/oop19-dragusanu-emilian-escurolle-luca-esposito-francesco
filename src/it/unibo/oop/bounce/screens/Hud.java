@@ -51,5 +51,10 @@ public class Hud {
 		
 		stage.addActor(table);
 	}
+
+	public void dispose() {
+		stage.dispose();
+		
+	}
 	
 }

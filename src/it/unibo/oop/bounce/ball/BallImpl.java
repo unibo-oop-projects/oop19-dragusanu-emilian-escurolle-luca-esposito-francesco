@@ -54,41 +54,41 @@ public class BallImpl extends Entity implements Ball {
 	
 	@Override
 	public final void setEntity() {
-//		final BodyDef setEnt = new BodyDef();
-//		this.radius=42;
-//		setEnt.position.set(X_POS,Y_POS);
-//		setEnt.type = BodyDef.BodyType.DynamicBody;
-//		body=getWorld().createBody(setEnt);
-//		final FixtureDef fixDef= new FixtureDef();
-//		final CircleShape shape = new CircleShape();
-//		shape.setRadius(radius);
-//		
-//		fixDef.shape = shape;
-//		//parte dei bits
-//		
-//		
-//		
-//		//fine bits
-//		body.createFixture(fixDef).setUserData(this);
-		final Vector2 position = body.getPosition();
-		final Vector2 movSpeed = body.getLinearVelocity();
-		
-		this.size=State.SMALL;
-		getWorld().destroyBody(body);
 		final BodyDef setEnt = new BodyDef();
-		setEnt.position.set(position);
-		setEnt.linearVelocity.set(movSpeed);
+		this.radius=42;
+		setEnt.position.set(X_POS,Y_POS);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
-		body = getWorld().createBody(setEnt);
-		final FixtureDef fixDef = new FixtureDef();
+		body=getWorld().createBody(setEnt);
+		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(this.radius);
+		shape.setRadius(42);
 		
 		fixDef.shape = shape;
+		//parte dei bits
 		
-		//fixtures
-		body.createFixture(fixDef);
-	}
+		
+		
+		//fine bits
+	body.createFixture(fixDef).setUserData(this);
+//		final Vector2 position = body.getPosition();
+//		final Vector2 movSpeed = body.getLinearVelocity();
+//		
+//		this.size=State.SMALL;
+//		getWorld().destroyBody(body);
+//		final BodyDef setEnt = new BodyDef();
+//		setEnt.position.set(position);
+//		setEnt.linearVelocity.set(movSpeed);
+//		setEnt.type = BodyDef.BodyType.DynamicBody;
+//		body = getWorld().createBody(setEnt);
+//		final FixtureDef fixDef = new FixtureDef();
+//		final CircleShape shape = new CircleShape();
+//		shape.setRadius(this.radius);
+//		
+//		fixDef.shape = shape;
+//		
+//		//fixtures
+//		body.createFixture(fixDef);
+//	}
 	
 //	private void smallBall() {
 //		final Vector2 position = body.getPosition();
@@ -110,6 +110,7 @@ public class BallImpl extends Entity implements Ball {
 //		//fixtures
 //		body.createFixture(fixDef);
 //	}
+	}
 
 	@Override // DRAGU
 	public boolean isBig() {

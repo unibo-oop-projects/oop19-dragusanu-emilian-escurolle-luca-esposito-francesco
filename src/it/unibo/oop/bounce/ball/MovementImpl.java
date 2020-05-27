@@ -10,7 +10,7 @@ public class MovementImpl implements Movement {
 	private final Ball ball;
 	private final BallView ballView;
 	private boolean blockBall;
-	private final static float ROLLING = 0.1f;
+	private final static float ROLLING = 10000;
 	
 	
 

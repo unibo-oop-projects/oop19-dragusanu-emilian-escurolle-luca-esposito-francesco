@@ -157,5 +157,9 @@ public class Menu extends Game implements Screen {
 	public void setCurrentLabel(int currentLabel) {
 		this.currentLabel = currentLabel;
 	}
+	public final void dispose() {
+		stage.dispose();
+		game.batch.dispose();
+	}
 
 }
