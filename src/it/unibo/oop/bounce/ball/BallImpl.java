@@ -1,29 +1,115 @@
 package it.unibo.oop.bounce.ball;
 
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.physics.box2d.BodyDef;
+import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
 
 import it.unibo.oop.bounce.obstacles.Obstacles;
+import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Entity;
+import it.unibo.oop.bounce.manager.State;
 
 public class BallImpl extends Entity implements Ball {
 
+	private State state;
+	private State size;
 	
-	final boolean rolling;
-	final boolean big;
-	final boolean dead;
-	final boolean jumping;
+	public static final int X_POS = 128*3;
+	public static final int Y_POS = 130;
+	private int radius;
+	private boolean rolling;
+	private boolean jumping;
+	private boolean getBig;
+	private boolean getSmall;
+	private boolean dead;
+	
+	//private int lifes=3;
+	//private final Hud hud; chiedi con francesco
 	
 
 	
 	private boolean isRolling;
 
+	public BallImpl(PlayScreen playscreen, float x, float y) {
+		super(playscreen, x, y);
+		rolling=false;
+		getBig=false;
+		getSmall=true;
+		dead=false;
+		jumping=false;
+		state=State.STANDING;
+		size=State.SMALL;
+		//hud=sceen.getHud();
+		//assetmanager
+		
+	}
 
 	@Override // DRAGU
 	public Body getBody() {
-		// TODO Auto-generated method stub 
-		return null;
+		return body;
 	}
+	
+	@Override
+	public final void setEntity() {
+//		final BodyDef setEnt = new BodyDef();
+//		this.radius=42;
+//		setEnt.position.set(X_POS,Y_POS);
+//		setEnt.type = BodyDef.BodyType.DynamicBody;
+//		body=getWorld().createBody(setEnt);
+//		final FixtureDef fixDef= new FixtureDef();
+//		final CircleShape shape = new CircleShape();
+//		shape.setRadius(radius);
+//		
+//		fixDef.shape = shape;
+//		//parte dei bits
+//		
+//		
+//		
+//		//fine bits
+//		body.createFixture(fixDef).setUserData(this);
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
+		
+		this.size=State.SMALL;
+		getWorld().destroyBody(body);
+		final BodyDef setEnt = new BodyDef();
+		setEnt.position.set(position);
+		setEnt.linearVelocity.set(movSpeed);
+		setEnt.type = BodyDef.BodyType.DynamicBody;
+		body = getWorld().createBody(setEnt);
+		final FixtureDef fixDef = new FixtureDef();
+		final CircleShape shape = new CircleShape();
+		shape.setRadius(this.radius);
+		
+		fixDef.shape = shape;
+		
+		//fixtures
+		body.createFixture(fixDef);
+	}
+	
+//	private void smallBall() {
+//		final Vector2 position = body.getPosition();
+//		final Vector2 movSpeed = body.getLinearVelocity();
+//		
+//		this.size=State.SMALL;
+//		getWorld().destroyBody(body);
+//		final BodyDef setEnt = new BodyDef();
+//		setEnt.position.set(position);
+//		setEnt.linearVelocity.set(movSpeed);
+//		setEnt.type = BodyDef.BodyType.DynamicBody;
+//		body = getWorld().createBody(setEnt);
+//		final FixtureDef fixDef = new FixtureDef();
+//		final CircleShape shape = new CircleShape();
+//		shape.setRadius(this.radius);
+//		
+//		fixDef.shape = shape;
+//		
+//		//fixtures
+//		body.createFixture(fixDef);
+//	}
 
 	@Override // DRAGU
 	public boolean isBig() {
@@ -45,7 +131,8 @@ public class BallImpl extends Entity implements Ball {
 
 	@Override // DRAGU
 	public void big() {
-		// TODO Auto-generated method stub
+		getBig=true;
+		getSmall=false;
 		
 	}
 
@@ -76,35 +163,58 @@ public class BallImpl extends Entity implements Ball {
 		return this.rolling;
 	}
 
-	@Override // DRAGU
-	public void update(float dt) {
-		// TODO Auto-generated method stub
-		
-	}
+	
+	
 
 	@Override // DRAGU
 	public void hit(Obstacles obstacle) {
-		// TODO Auto-generated method stub
+		//TO DO after enemies
 		
 	}
 
 	@Override // DRAGU
 	public Vector2 getPosition() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.body.getPosition();
 	}
 
 	@Override // DRAGU
 	public void small() {
-		// TODO Auto-generated method stub
+		
 		
 	}
+	@Override // DRAG
+	public State getState() {
+		return this.state;
+	}
+	
+	private void setState() {
+//		if(dead||this.lifes<=0) {
+//			dead=true;
+//			this.state= State.DYING;
+//			this.lifes--;
+//			//scegliere se far andare verso il basso o esplosione
+//		}else if (this.state==State.DYING||this.lifes>0 ) {
+//			smallBall();
+//			dead=false;
+//			this.state= State.STANDING;
+//		}/*else if (Big) {
+//			
+//		}*/
+		if(body.getLinearVelocity().y >0)
+			this.state=State.JUMPING;
+		else if(body.getLinearVelocity().y <0)
+			this.state=State.FALLING;
+		else if(body.getLinearVelocity().x !=0)
+			this.state= State.ROLLING;
+		else this.state= State.STANDING;
+	}
+	
 
 	@Override
-	public void setEntity() {
-		// TODO Auto-generated method stub
-		
+	public void update(float dt) {
+		setState();
 	}
+	
 	
 
 }

@@ -4,6 +4,9 @@ public enum State {
 	STANDING,
 	FALLING,
 	ROLLING,
-	JUMPING ;
+	JUMPING,
+	DYING,
+	BIG,
+	SMALL;
 	
 }

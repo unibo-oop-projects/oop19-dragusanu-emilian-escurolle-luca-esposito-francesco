@@ -4,14 +4,14 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 
 import it.unibo.oop.bounce.obstacles.Obstacles;
+import it.unibo.oop.bounce.manager.State;
 // import Enum State
 
 public interface Ball {
 	
 	Body getBody();
 	
-	// TODO: ENUM State
-	// State getState();
+	State getState();
 	
 	boolean isBig();
 	
