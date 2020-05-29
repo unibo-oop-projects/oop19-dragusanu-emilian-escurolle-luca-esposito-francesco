@@ -2,16 +2,16 @@ package it.unibo.oop.bounce.screens;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.actions.MoveToAction;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -20,15 +20,24 @@ import it.unibo.oop.bounce.manager.Manager;
 
 public class Menu extends Game implements Screen {
 
-	
+	private Stage stage;
 	private final Viewport viewport;
-	private final Stage stage;
 	private final OrthographicCamera camera;
-	private final Label playlabel;
-	private final Label settinglabel;
-	private final Label quitlabel;
-	private int currentLabel;
+
+	private final TextureRegion play;
+	private final TextureRegion setting;
+	private final TextureRegion exit;
 	private final TextureRegion backgroundTexture;
+	
+	private final ImageButton playButton;
+	private final ImageButton settingButton;
+	private final ImageButton exitButton;
+	
+	private final MoveToAction movePlay;
+	private final MoveToAction moveSetting;
+	private final MoveToAction moveExit;
+	
+
 	private final Bounce game;
 	private final Manager manager;
 	
@@ -37,40 +46,104 @@ public class Menu extends Game implements Screen {
 	public Menu(final Bounce game) {
 		manager = Manager.managerInstance;
 		this.game = game;
-		viewport = new FitViewport(1200,624,new OrthographicCamera());
+		viewport = new FitViewport(Manager.X_RESOLUTION,Manager.Y_RESOLUTION,new OrthographicCamera());
 		viewport.apply();
 		stage = new Stage(viewport,game.batch);
 		camera = new OrthographicCamera();
 		camera.position.set(camera.viewportWidth / 2, camera.viewportHeight / 2, 0);
 		camera.update();
-		final Label.LabelStyle font = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
 		backgroundTexture = new TextureRegion(new Texture("sprites/fontbounce2.jpg"));
-		currentLabel = 1;	
-		playlabel = new Label("PLAY",font);
-		playlabel.setFontScale(2);
-		settinglabel = new Label("Settings",font);
-		settinglabel.setFontScale(2);
-		quitlabel = new Label("Quit Game",font);
-		quitlabel.setFontScale(2);
-		final Table table = new Table();
-		table.center();
-		table.setFillParent(true);
-		//da modificare, non lo voglio orizzontale ma verticale
-		//aggiungere un back e la funzione select con "enter"l
-		table.add(playlabel).expandX().padTop(55);
-		table.row();
-		table.add(settinglabel).expandX().padTop(10);
-		table.row();
-		table.add(quitlabel).expandX().padTop(10);
-		stage.addActor(table);
-	}
-	@Override
-	public void create() {
-		// TODO Auto-generated method stub
+		
+		//puliamo lo schermo per evitare eventuali problemi
+		stage.clear();
+		//Settiamo lo stage che prende input
+		Gdx.input.setInputProcessor(stage);
+		
+		//carichiamo il font dei bottoni
+		play = new TextureRegion(new Texture("sprites/Play_Button.png"));
+		//gli diciamo che è un bottone
+		playButton = new ImageButton(
+		    new TextureRegionDrawable(new TextureRegion(play))
+		);
+		//settiamo la pos del bottone
+		playButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
+		//addiamo un Listener e un input listener per l'evento da effetuare se il bottone è premuto
+		playButton.addListener(new InputListener() {
+            public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+                   // Gdx.app.log("my app", "Pressed");
+
+            	 game.setScreen(new PlayScreen(game));
+
+
+                    return true;
+
+            }
+
+        });
+		
+		movePlay = new MoveToAction();//Add dynamic movement effects to button
+		//settiamo dove si deve spostare con l'animazione
+        movePlay.setPosition(+Manager.MOVE_X_PIXEL,Manager.MOVE_Y_PIXEL_PLAY);
+        movePlay.setDuration(Manager.DURATION);
+        playButton.addAction(movePlay);
+
+		
+		stage.addActor(playButton);
+		
+		setting = new TextureRegion(new Texture("sprites/Setting_Button.png"));
+		settingButton = new ImageButton(
+		    new TextureRegionDrawable(new TextureRegion(setting))
+		);
+		settingButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
+		settingButton.addListener(new InputListener() {
+            public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+                   // Gdx.app.log("my app", "Pressed");
+
+            	 game.setScreen(new Setting(game));
+
+
+                    return true;
+
+            }
+
+        });
+		
+		moveSetting = new MoveToAction();//Add dynamic movement effects to button
+		
+        moveSetting.setPosition(+Manager.MOVE_X_PIXEL,Manager.MOVE_Y_PIXEL_SETTING);
+        moveSetting.setDuration(Manager.DURATION);
+        settingButton.addAction(moveSetting);
+        
+        stage.addActor(settingButton);
+        
+        exit = new TextureRegion(new Texture("sprites/Exit_Button.png"));
+		exitButton = new ImageButton(
+		    new TextureRegionDrawable(new TextureRegion(exit))
+		);
+		exitButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
+		exitButton.addListener(new InputListener() {
+            public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+                   // Gdx.app.log("my app", "Pressed");
+            	 Gdx.app.exit();
+
+                    return true;
+
+            }
+
+        });
+		
+		moveExit = new MoveToAction();//Add dynamic movement effects to button
+		
+        moveExit.setPosition(+Manager.CENTER_FOR_BUTTON,Manager.MOVE_Y_PIXEL_EXIT);
+        moveExit.setDuration(Manager.DURATION);
+        exitButton.addAction(moveExit);
+        
+        stage.addActor(exitButton);
+	
 		
 	}
-
-
+	
+	
 	@Override
 	public void hide() {
 		// TODO Auto-generated method stub
@@ -80,86 +153,27 @@ public class Menu extends Game implements Screen {
 	@Override
 	public void render(final float delta) {
 		update(delta);
+		stage.act();
 		game.batch.begin();
 		game.batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 		game.batch.end();
-		stage.act();
 		stage.draw();
 	}
 
-	private void update(float delta) {
-		handleInput();
-		switch (currentLabel) {
-		
-		case 1:
-            playlabel.setColor(Color.RED);
-            settinglabel.setColor(Color.WHITE);
-            quitlabel.setColor(Color.WHITE);
-            break;
-
-        case 2:
-            playlabel.setColor(Color.WHITE);
-            settinglabel.setColor(Color.RED);
-            quitlabel.setColor(Color.WHITE);
-            break;
-
-        case 3: 
-            playlabel.setColor(Color.WHITE);
-            settinglabel.setColor(Color.WHITE);
-            quitlabel.setColor(Color.RED);
-            break;
-        default:
-            break;
-
-		}
-		
-	}
-	private void handleInput() {
-		 if (Gdx.input.isKeyJustPressed(Keys.DOWN)) {
-	            if (currentLabel == 1) {
-	                currentLabel = 2;
-	            } else if (currentLabel == 2) {
-	                currentLabel = 3;
-	            } else if (currentLabel == 3) {
-	                currentLabel = 1;
-	            }
-	        }
-	        if (Gdx.input.isKeyJustPressed(Keys.UP)) {
-	            if (currentLabel == 1) {
-	                currentLabel = 3;
-	            } else if (currentLabel == 2) {
-	                currentLabel = 1;
-	            } else if (currentLabel == 3) {
-	                currentLabel = 2;
-	            }
-	        }
-	        if (Gdx.input.isKeyJustPressed(Keys.ENTER)) {
-	            select();
-	        }
-		
-	}
-	private void select() {
-		switch (currentLabel) {
-        case 1:
-            game.setScreen(new PlayScreen(game));
-        default:
-            break;
-		}
-	}
-	@Override
-	public void show() {
-		// TODO Auto-generated method stub
-		
-	}
-	public int getCurrentLabel() {
-		return currentLabel;
-	}
-	public void setCurrentLabel(int currentLabel) {
-		this.currentLabel = currentLabel;
-	}
 	public final void dispose() {
 		stage.dispose();
 		game.batch.dispose();
+	}
+
+
+	private void update(float delta) {
+	}
+	
+	@Override
+	public void show() {
+	}
+	@Override
+	public void create() {    
 	}
 
 }

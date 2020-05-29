@@ -11,7 +11,25 @@ public class Manager implements Disposable {
 	public static Manager managerInstance;
 	public Bounce bounce;
 	
-	public static final int CAM_DISTANCE = 200;
+	public static final int X_RESOLUTION = 1200;
+	public static final int Y_RESOLUTION = 624;
+	
+	
+	public static final int MOVE_X_PIXEL = 700;
+	public static final int MOVE_X_PIXEL_CLOSE = 700;
+	
+	public static final int MOVE_Y_PIXEL_PLAY = 480;
+	public static final int MOVE_Y_PIXEL_SOUND_ON = 480;
+	public static final int MOVE_Y_PIXEL_SETTING = 300;
+	public static final int MOVE_Y_PIXEL_SOUND_OFF = 300;
+	public static final int MOVE_Y_PIXEL_EXIT = 100;
+	public static final int MOVE_Y_PIXEL_CLOSE = 0;
+	public static final int CENTER_FOR_BUTTON = 723;
+	
+	public static final int POS_X_PIXEL = 900;
+	public static final int POS_Y_PIXEL = 0;
+	
+	public static final float DURATION = 0.5f;
 	
 	public static final int NOTHING_BIT = 0;
 	public static final int BLOCK_BIT = 1;

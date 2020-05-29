@@ -97,7 +97,7 @@ public void show() {
     	body.createFixture(fdef);
 //      for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
 //    	Circle circ= ((CircleMapObject) object).getCircle();
-//    	bdef.type=BodyDef.BodyType.StaticBody;
+//    	bdef.type=BodyDef.BodylType.StaticBody;
 //    	bdef.positLion.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
 //    	body=world.createBody(bdef);
 //    	circleShape.setRadius(400);
@@ -107,7 +107,7 @@ public void show() {
     }
 }
 	
-	
+
 	public void update(float delta) {
 //		handleInput(delta);
 		world.step(1/60f, 6, 2);
@@ -141,22 +141,11 @@ public void show() {
         
         
 	}
-
-	@Override
-	public void hide() {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void pause() {
-		// TODO Auto-generated method stub
-
-	}
 		//il render permette di visualizzare l'applicazione
 		// con clear color creiamo uno sfondo (red/green/blue/alpha) in questo caso rosso(di prova)
 		//con begin,draw,end creiamo la finestra,ci mettiamo la texture,e poi la chiudiamo"
 		//doesn't work.. :)
+	@Override
 	public void render(float delta){
 		update(delta);
 		
@@ -176,25 +165,33 @@ public void show() {
 		game.batch.end();
 		hud.stage.draw();
 		}
-
+	
+	@Override
 	public final void resize(final int width, final int height) {
         gamePort.update(width, height);
     }
+	
+	public TextureAtlas getAtlas() {
+		return atlas;
+	}
+	
+	public World getWorld() {
+		return world;
+	}
 
 
 	@Override
 	public void resume() {
-		// TODO Auto-generated method stub
 
 	}
 
-
-	public TextureAtlas getAtlas() {
-		return atlas;
+	@Override
+	public void hide() {
 	}
 
-	public World getWorld() {
-		return world;
+	@Override
+	public void pause() {
 	}
+
 
 }
