@@ -62,7 +62,10 @@ public class PlayScreen implements Screen {
 	public PlayScreen(Bounce game) {
 		this.game = game;
 		this.manager = Manager.managerInstance;
+		if(this.manager.getDisableAudio()) {
+			Manager.music.play();
 		}
+	}
         
 
 @Override
@@ -77,7 +80,7 @@ public void show() {
     world= new World(new Vector2 (0,-50),true);
     b2dr= new Box2DDebugRenderer();
     player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
-   // player=new Ball (world,this); dovrebbe essere ball imple
+ 
    
     world.setContactListener(new WorldListener());
     //Body della pallina da mettere in una classe createBody o cose similil

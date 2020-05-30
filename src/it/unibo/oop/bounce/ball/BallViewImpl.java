@@ -13,6 +13,9 @@ public class BallViewImpl extends Animations implements BallView {
 	
 	public World world;
 	public Body body;
+	
+	private static final int BOUNDS_WIDTH = 90;
+	private static final int BOUNDS_HEIGHT = 90;
 
 	public State currentState;
 	public State previousState;
@@ -23,8 +26,9 @@ public class BallViewImpl extends Animations implements BallView {
 	private boolean rollingRight;
 	
 	public BallViewImpl() {
-		ballStand = new TextureRegion(atlas.findRegion("animation_ball_small1"),0,0,120,120);
-		rollingBall = setAnimation(1,3,"animation_ball_small1",120,120);
+		ballStand = new TextureRegion(atlas.findRegion("Animation_light_ball-1"),0,0,120,120);
+		rollingBall = setAnimation(0,4,"Animation_light_ball-1",120,120);
+		setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT);
 	}
 	
 	 private TextureRegion setSprite(final float delta) {

@@ -72,12 +72,19 @@ public class Menu extends Game implements Screen {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
                    // Gdx.app.log("my app", "Pressed");
 
-            	 game.setScreen(new PlayScreen(game));
-
-
-                    return true;
+//            	 game.setScreen(new PlayScreen(game));
+           	 stage.clear();
+            	return true;
 
             }
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+              //  Gdx.app.log("my app", "Rggggggeleased");
+
+          ///and level
+                game.setScreen(new PlayScreen(game));
+                stage.clear();
+
+        }
 
         });
 		
@@ -98,13 +105,18 @@ public class Menu extends Game implements Screen {
 		settingButton.addListener(new InputListener() {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
                    // Gdx.app.log("my app", "Pressed");
-
-            	 game.setScreen(new Setting(game));
-
-
                     return true;
 
             }
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                //  Gdx.app.log("my app", "Rggggggeleased");
+
+            ///and level
+           	 game.setScreen(new Setting(game));
+           	 stage.clear();
+
+
+          }
 
         });
 		
@@ -124,11 +136,20 @@ public class Menu extends Game implements Screen {
 		exitButton.addListener(new InputListener() {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
                    // Gdx.app.log("my app", "Pressed");
-            	 Gdx.app.exit();
+//            	 Gdx.app.exit();
+//            	 stage.clear();
 
                     return true;
 
             }
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                //  Gdx.app.log("my app", "Rggggggeleased");
+
+            ///and level
+            	 Gdx.app.exit();
+            	 stage.clear();
+
+          }
 
         });
 		

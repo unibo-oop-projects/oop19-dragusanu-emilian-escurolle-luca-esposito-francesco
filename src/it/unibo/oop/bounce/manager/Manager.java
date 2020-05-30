@@ -1,6 +1,9 @@
 package it.unibo.oop.bounce.manager;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.backends.lwjgl.audio.Mp3.Music;
 import com.badlogic.gdx.utils.Disposable;
 
 import it.unibo.oop.bounce.game.Bounce;
@@ -10,6 +13,8 @@ public class Manager implements Disposable {
 	private final AssetManager assetManager;
 	public static Manager managerInstance;
 	public Bounce bounce;
+	public static Music music;
+	private static Preferences preferences;
 	
 	public static final int X_RESOLUTION = 1200;
 	public static final int Y_RESOLUTION = 624;
@@ -47,6 +52,13 @@ public class Manager implements Disposable {
 			managerInstance = this;
 		}
 		assetManager = new AssetManager();
+		preferences = Gdx.app.getPreferences("setting");
+		loadEffects();
+	}
+	
+	private void loadEffects() {
+		music = (Music) Gdx.audio.newMusic(Gdx.files.internal("audio/World_Music.mp3"));
+		assetManager.finishLoading();
 	}
 
 	
@@ -60,7 +72,10 @@ public class Manager implements Disposable {
 	public void dispose() {
 		assetManager.dispose();
 	}
-	
-	//TODO: fare il level con get current lvl
-	//TODO: load AUDIO;
+	public Preferences getSetting() {
+		return preferences;
+	}
+	public boolean getDisableAudio() {
+		return preferences.getBoolean("disableMusic");
+	}
 }

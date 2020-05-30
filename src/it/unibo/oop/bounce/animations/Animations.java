@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Array;
 
 public abstract class Animations extends Sprite {
 	
-	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_Packer.txt");
+	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");
 	
 	protected Body body;
 	
@@ -29,23 +29,22 @@ public abstract class Animations extends Sprite {
 
 	public Animations(final String nameRegion) {
 		setRegion(new TextureRegion(atlas.findRegion(nameRegion),0,0,120,120));
-		setBounds(getX(),getY(),BOUNDS_WIDTH,BOUNDS_HEIGHT);
-		//TODO: guardare implementazione di MarioViewImpl per setAnimations(characterAnimation) 
+		setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT); 
 	}
 	
 	
 	//utilizza la libreria gdx non è un costruttore della classe
-	public Animation setAnimation(final int nFrames,final String animationName,final float time) {
-		frames = new Array<>();
-		for (int i = 0; i< nFrames ; i++) {
-			frames.add(new TextureRegion(atlas.findRegion(animationName),i*120,0,120,120));
-		}
-		return new Animation(time,frames);
-		
-	}
+//	public Animation setAnimation(final int nFrames,final String animationName,final float time) {
+//		frames = new Array<>();
+//		for (int i = 0; i< nFrames ; i++) {
+//			frames.add(new TextureRegion(atlas.findRegion(animationName),i*120,0,120,120));
+//		}
+//		return new Animation(time,frames);
+//		
+//	}
 	public Animation setAnimation(final int startFrame, final int endFrame, final String animationName,
             final int height, final int width) {
-        final float duration = 0.1f;
+        final float duration = 0.15f;
         frames = new Array<>();
         for (int i = startFrame; i < endFrame; i++) {
             frames.add(new TextureRegion(atlas.findRegion(animationName), i * 120, 0, height, width));
