@@ -85,7 +85,7 @@
 </data>
  </layer>
  <objectgroup id="4" name="Block">
-  <object id="3" x="256" y="897.152" width="15742" height="141.696"/>
+  <object id="3" x="240.667" y="897.152" width="15757.3" height="141.696"/>
   <object id="10" x="15964" y="950"/>
   <object id="11" x="15744" y="0" width="256" height="640"/>
   <object id="12" x="15584" y="52"/>
