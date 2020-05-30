@@ -139,7 +139,9 @@ public class BallImpl extends Entity implements Ball {
 
 	@Override // ESCU
 	public void jump() {
-		 body.applyLinearImpulse(new Vector2(0, 4f), body.getWorldCenter(), true);
+		if (this.state != State.JUMPING && this.state != State.FALLING && this.state != State.DYING ) {
+			body.applyLinearImpulse(new Vector2(0, 1200f), body.getWorldCenter(), true);
+		}
 		
 	}
 
