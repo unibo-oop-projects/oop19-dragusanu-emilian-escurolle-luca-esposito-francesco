@@ -44,7 +44,7 @@ public abstract class Animations extends Sprite {
 //	}
 	public Animation setAnimation(final int startFrame, final int endFrame, final String animationName,
             final int height, final int width) {
-        final float duration = 0.15f;
+        final float duration = 0.12f;
         frames = new Array<>();
         for (int i = startFrame; i < endFrame; i++) {
             frames.add(new TextureRegion(atlas.findRegion(animationName), i * 120, 0, height, width));

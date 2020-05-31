@@ -19,6 +19,7 @@ public class BallViewImpl extends Animations implements BallView {
 
 	public State currentState;
 	public State previousState;
+	
 	private TextureRegion ballStand;
 	private Animation rollingBall;
 	private float stateTimer;
@@ -26,6 +27,7 @@ public class BallViewImpl extends Animations implements BallView {
 	private boolean rollingRight;
 	
 	public BallViewImpl() {
+		rollingRight= false;
 		ballStand = new TextureRegion(atlas.findRegion("Animation_light_ball-1"),0,0,120,120);
 		rollingBall = setAnimation(0,4,"Animation_light_ball-1",120,120);
 		setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT);
@@ -34,7 +36,7 @@ public class BallViewImpl extends Animations implements BallView {
 	 private TextureRegion setSprite(final float delta) {
 	        TextureRegion region = new TextureRegion();
 	        region = getFrame(delta);
-	        if (!rollingRight && !region.isFlipX()) {
+	        if ((body.getLinearVelocity().x < 0 || !rollingRight) && !region.isFlipX()) {
 	            region.flip(true, false);
 	            rollingRight = false;
 	        } else if (rollingRight && region.isFlipX()) {
@@ -60,11 +62,11 @@ public class BallViewImpl extends Animations implements BallView {
 	public void update(float dt) {
 		rollingRight = ball.isRolling();
 		setPosition(body.getPosition().x - getWidth()/2, body.getPosition().y - getHeight()/2);
-		setRegion(getFrame(dt));
+		setRegion(setSprite(dt));
 
 	}
 	
-	public TextureRegion getFrame(float dt) {
+	private TextureRegion getFrame(float dt) {
 		 previousState = currentState;
 		 currentState = ball.getState();  //ballimplement
 		 stateTimer = currentState == previousState ? stateTimer +dt : 0;
@@ -76,9 +78,9 @@ public class BallViewImpl extends Animations implements BallView {
 			 break;
 		 case FALLING:
 		 case STANDING:
-			 default:
-				 region = ballStand;
-				 break;
+		 default:
+			 region = ballStand;
+			 break;
 		 }
 		 
 		 return region;

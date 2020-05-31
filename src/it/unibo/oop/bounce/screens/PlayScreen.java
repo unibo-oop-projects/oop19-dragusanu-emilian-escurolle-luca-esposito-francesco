@@ -82,7 +82,7 @@ public void show() {
     player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
  
    
-    world.setContactListener(new WorldListener());
+   // world.setContactListener(new WorldListener());
     //Body della pallina da mettere in una classe createBody o cose similil
     BodyDef bdef= new BodyDef();
     PolygonShape shape= new PolygonShape();

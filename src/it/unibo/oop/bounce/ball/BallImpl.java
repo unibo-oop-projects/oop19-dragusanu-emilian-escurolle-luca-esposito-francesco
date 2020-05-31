@@ -14,7 +14,8 @@ import it.unibo.oop.bounce.manager.State;
 
 public class BallImpl extends Entity implements Ball {
 
-	private State state;
+	private State currentState;
+	private final State previousState;
 	private State size;
 	
 	public static final int X_POS = 128*3;
@@ -40,7 +41,8 @@ public class BallImpl extends Entity implements Ball {
 		getSmall=true;
 		dead=false;
 		jumping=false;
-		state=State.STANDING;
+		currentState=State.STANDING;
+		previousState=State.STANDING;;
 		size=State.SMALL;
 		//hud=sceen.getHud();
 		//assetmanager
@@ -139,7 +141,7 @@ public class BallImpl extends Entity implements Ball {
 
 	@Override // ESCU
 	public void jump() {
-		if (this.state != State.JUMPING && this.state != State.FALLING && this.state != State.DYING ) {
+		if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
 			body.applyLinearImpulse(new Vector2(0, 1200f), body.getWorldCenter(), true);
 		}
 		
@@ -148,12 +150,12 @@ public class BallImpl extends Entity implements Ball {
 	@Override // ESCU
 	public void movement(float direction) {
 		if (direction > 0) {
-            isRolling  = true;
+            rolling  = true;
             if (body.getLinearVelocity().x <= 2) {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
             }
         } else {
-            isRolling  = true;
+            rolling  = false;
             if (body.getLinearVelocity().x >= -2) {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
             }
@@ -187,7 +189,7 @@ public class BallImpl extends Entity implements Ball {
 	}
 	@Override // DRAG
 	public State getState() {
-		return this.state;
+		return this.currentState;
 	}
 	
 	private void setState() {
@@ -204,12 +206,13 @@ public class BallImpl extends Entity implements Ball {
 //			
 //		}*/
 		if(body.getLinearVelocity().y >0)
-			this.state=State.JUMPING;
+			this.currentState=State.JUMPING;
 		else if(body.getLinearVelocity().y <0)
-			this.state=State.FALLING;
+			this.currentState=State.FALLING;
 		else if(body.getLinearVelocity().x !=0)
-			this.state= State.ROLLING;
-		else this.state= State.STANDING;
+			this.currentState= State.ROLLING;
+		
+		else this.currentState= State.STANDING;
 	}
 	
 
