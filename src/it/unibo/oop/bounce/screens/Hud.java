@@ -1,11 +1,15 @@
 package it.unibo.oop.bounce.screens;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
@@ -16,19 +20,18 @@ public class Hud {
 	public Stage stage;
 	private Viewport viewport;
 	
-	private Integer worldTimer;
-	private Integer score;
-	private float timeCount;
+	private final Image lifes;
+	private final Image ring;
 	
-	Label countdownLabel;
-	Label scoreLabel;
-	Label timeLabel;
-	Label levelLabel;
-	Label worldLabel;
-	Label ballLabel;
+	Label lifesLabel;
+	Label ringLabel;
 	
 	public Hud(SpriteBatch sb) {
-		score = 0;
+		lifes = new Image();
+		lifes.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("sprites/Lifes_Ball1.png"))));
+		
+		ring = new Image();
+		ring.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("sprites/Bar_Ring.png"))));
 		
 		viewport = new FitViewport(Bounce.V_WIDTH,Bounce.V_HEIGHT,new OrthographicCamera());
 		stage = new Stage(viewport,sb);
@@ -37,18 +40,16 @@ public class Hud {
 		table.top();		
 		table.setFillParent(true);
 		
-		scoreLabel = new Label(String.format("%06d",score),new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		levelLabel = new Label("Level-",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		worldLabel = new Label("world",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		ballLabel =new Label("bounce",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		
-		table.add(ballLabel).expandX().padTop(15);
-		table.add(worldLabel).expandX().padTop(15);
+		lifesLabel = new Label(" LIFES : ",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
+		ringLabel = new Label(" RINGS : ",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
+		table.add(lifesLabel).expandX().padTop(10).padRight(1100);
 		table.row();
-		table.add(scoreLabel).expandX();
-		table.add(levelLabel).expandX();
-		table.add(countdownLabel).expandX();
-		
+		table.add(lifes).expandX().padTop(-30).padRight(1010);
+		table.add(ringLabel).expandX().padTop(10);
+		table.row();
+		table.add(ringLabel).expandX().padTop(-40).padRight(300);
+		table.row();
+		table.add(ring).expandX().padTop(-40).padRight(215).prefSize(18, 32);
 		stage.addActor(table);
 	}
 

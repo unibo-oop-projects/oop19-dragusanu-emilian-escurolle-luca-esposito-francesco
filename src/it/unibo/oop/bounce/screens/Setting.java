@@ -106,7 +106,7 @@ public class Setting implements Screen{
 				if(!preferences.getBoolean("disableMusic")) {
 					preferences.putBoolean("disableMusic", true);
 					preferences.flush();
-				}
+				} 
 				
 				//TODO METTERE IL SOUND OFF CON CHECKBOX
 				stage.clear();

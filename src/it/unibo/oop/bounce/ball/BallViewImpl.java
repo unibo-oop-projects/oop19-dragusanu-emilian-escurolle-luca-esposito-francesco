@@ -76,6 +76,9 @@ public class BallViewImpl extends Animations implements BallView {
 		 case ROLLING:
 			 region = rollingBall.getKeyFrame(stateTimer,true);
 			 break;
+//		 case GROWING: La pallina si setta grande,e la funzione che dice che può crescere diventa false
+//			 setBounds(0,0,BIG_BOUNDS_WIDTH,BIG_BOUNDS_HEIGHT);
+//			 ball.setGROWING_UP(false);
 		 case FALLING:
 		 case STANDING:
 		 default:
