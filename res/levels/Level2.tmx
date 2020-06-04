@@ -94,13 +94,8 @@
   <object id="5" x="128" y="2688" width="12800" height="128"/>
   <object id="6" x="14080" y="2688" width="2944" height="128"/>
   <object id="7" x="128" y="1920" height="768"/>
-  <object id="9" x="1920" y="2304" width="256" height="384"/>
-  <object id="11" x="1920" y="2176" width="1152" height="128"/>
-  <object id="12" x="2816" y="2304" width="256" height="128"/>
   <object id="13" x="3328" y="1920" width="256" height="512"/>
-  <object id="14" x="3840" y="2176" width="256" height="512"/>
   <object id="15" x="4352" y="1920" width="256" height="256"/>
-  <object id="18" x="5248" y="2176" width="640" height="512"/>
   <object id="19" x="8448" y="1920" width="256" height="512"/>
   <object id="22" x="9344" y="2688">
    <polygon points="0,0 512,-512 1024,0"/>
@@ -181,7 +176,5 @@
    <ellipse/>
   </object>
  </objectgroup>
- <objectgroup id="5" name="Pumper">
-  <object id="53" x="4218" y="2562" width="62" height="128"/>
- </objectgroup>
+ <objectgroup id="5" name="Pumper"/>
 </map>
