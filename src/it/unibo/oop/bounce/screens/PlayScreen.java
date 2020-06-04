@@ -115,7 +115,7 @@ public void show() {
 //		handleInput(delta);
 		world.step(1/60f, 6, 2);
 		player.update(delta);
-		//gameCam.position.x=player.b2body.getPosition().x;
+		gameCam.position.x=player.getBody().getPosition().x;
 		gameCam.update();
 		mapRenderer.setView(gameCam);
 		
@@ -180,6 +180,10 @@ public void show() {
 	
 	public World getWorld() {
 		return world;
+	}
+	
+	public TiledMap getMap() {
+		return map;
 	}
 
 
