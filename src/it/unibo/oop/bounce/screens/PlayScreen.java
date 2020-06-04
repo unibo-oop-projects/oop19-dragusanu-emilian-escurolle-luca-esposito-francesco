@@ -118,6 +118,7 @@ public void show() {
     	fdef.shape=shape;
     	body.createFixture(fdef);
     }
+    
 }
 
 	
