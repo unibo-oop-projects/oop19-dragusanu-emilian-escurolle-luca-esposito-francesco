@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.2" tiledversion="1.3.4" orientation="orthogonal" renderorder="right-down" width="133" height="22" tilewidth="128" tileheight="128" infinite="0" nextlayerid="10" nextobjectid="70">
+<map version="1.2" tiledversion="1.3.4" orientation="orthogonal" renderorder="right-down" width="133" height="22" tilewidth="128" tileheight="128" infinite="0" nextlayerid="11" nextobjectid="82">
  <tileset firstgid="1" name="Block" tilewidth="128" tileheight="128" tilecount="1" columns="1">
   <image source="../sprites/Everything (Medium)/ui_ground_block@2x.png" width="128" height="128"/>
  </tileset>
@@ -88,6 +88,20 @@
 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 </data>
  </layer>
+ <objectgroup id="5" name="Pumper"/>
+ <objectgroup id="10" name="Polygon">
+  <object id="70" x="9344" y="2688">
+   <polygon points="0,0 512,-512 1024,0"/>
+  </object>
+  <object id="71" x="1920" y="2304" width="256" height="384"/>
+  <object id="74" x="1920" y="2176" width="1152" height="128"/>
+  <object id="75" x="2816" y="2304" width="256" height="128"/>
+  <object id="77" x="3840" y="2176" width="256" height="512"/>
+  <object id="78" x="5248" y="2176" width="640" height="512"/>
+ </objectgroup>
+ <objectgroup id="8" name="deflater">
+  <object id="62" x="12928" y="2688" width="1152" height="128"/>
+ </objectgroup>
  <objectgroup id="3" name="Block">
   <object id="1" x="0" y="1792" width="128" height="1024"/>
   <object id="4" x="128" y="1792" width="16384" height="128"/>
@@ -97,9 +111,6 @@
   <object id="13" x="3328" y="1920" width="256" height="512"/>
   <object id="15" x="4352" y="1920" width="256" height="256"/>
   <object id="19" x="8448" y="1920" width="256" height="512"/>
-  <object id="22" x="9344" y="2688">
-   <polygon points="0,0 512,-512 1024,0"/>
-  </object>
   <object id="23" x="11264" y="1920" width="256" height="512"/>
   <object id="24" x="12672" y="1920" width="256" height="256"/>
   <object id="25" x="12672" y="2432" width="256" height="256"/>
@@ -112,7 +123,6 @@
   <object id="34" x="14592" y="896" width="2432" height="128"/>
   <object id="35" x="13952" y="0" width="256" height="1792"/>
   <object id="36" x="14208" y="0" width="2816" height="128"/>
-  <object id="37" x="16768" y="128" width="268" height="524"/>
   <object id="38" x="14208" y="512" width="1536" height="128"/>
   <object id="39" x="14208" y="1280" width="256" height="128"/>
   <object id="40" x="15232" y="1280" width="256" height="128"/>
@@ -125,11 +135,7 @@
   <object id="47" x="16128" y="1664" width="256" height="128"/>
   <object id="48" x="128" y="1920" width="128" height="768"/>
   <object id="50" x="16384" y="2176" width="384" height="128"/>
- </objectgroup>
- <objectgroup id="4" name="Thorn">
-  <object id="51" x="1664" y="2560" width="65.3333" height="128"/>
-  <object id="52" x="16512" y="2560" width="72" height="128"/>
-  <object id="54" x="15488" y="1664" width="67.3939" height="128"/>
+  <object id="81" x="16768" y="128" width="256" height="512"/>
  </objectgroup>
  <objectgroup id="6" name="Checkpoint">
   <object id="56" x="9724.5" y="1988">
@@ -142,16 +148,10 @@
    <polygon points="0,0 59.6061,-60.8182 118.939,0.515152 59.6061,60.1818"/>
   </object>
  </objectgroup>
- <objectgroup id="7" name="Life">
-  <object id="60" x="15102" y="2453.33" width="110.667" height="106.667">
-   <ellipse/>
-  </object>
-  <object id="61" x="2304" y="2450.67" width="109.333" height="109.333">
-   <ellipse/>
-  </object>
- </objectgroup>
- <objectgroup id="8" name="deflater">
-  <object id="62" x="12928" y="2688" width="1152" height="128"/>
+ <objectgroup id="4" name="Thorn">
+  <object id="51" x="1664" y="2560" width="65.3333" height="128"/>
+  <object id="52" x="16512" y="2560" width="72" height="128"/>
+  <object id="54" x="15488" y="1664" width="67.3939" height="128"/>
  </objectgroup>
  <objectgroup id="9" name="Ring">
   <object id="63" x="5248" y="1920" width="84" height="256">
@@ -176,5 +176,12 @@
    <ellipse/>
   </object>
  </objectgroup>
- <objectgroup id="5" name="Pumper"/>
+ <objectgroup id="7" name="Life">
+  <object id="60" x="15102" y="2453.33" width="110.667" height="106.667">
+   <ellipse/>
+  </object>
+  <object id="61" x="2304" y="2450.67" width="109.333" height="109.333">
+   <ellipse/>
+  </object>
+ </objectgroup>
 </map>
