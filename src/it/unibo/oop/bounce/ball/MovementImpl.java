@@ -16,7 +16,7 @@ public class MovementImpl implements Movement {
 
 
 
-	public MovementImpl(final Ball ball, final BallView ballView) {
+	public MovementImpl(final Ball ball,final BallView ballView) {
 		this.ball = ball;
 		this.ballView = ballView;
 		this.ballView.setBall(this.ball);

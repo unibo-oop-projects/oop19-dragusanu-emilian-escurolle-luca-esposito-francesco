@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Array;
 
 public abstract class Animations extends Sprite {
 	
-	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");
+	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");//("sprites/Animation_light_Ball.atlas");
 	
 	protected Body body;
 	
@@ -44,7 +44,7 @@ public abstract class Animations extends Sprite {
 //	}
 	public Animation setAnimation(final int startFrame, final int endFrame, final String animationName,
             final int height, final int width) {
-        final float duration = 0.12f;
+        final float duration = 0.1f;
         frames = new Array<>();
         for (int i = startFrame; i < endFrame; i++) {
             frames.add(new TextureRegion(atlas.findRegion(animationName), i * 120, 0, height, width));

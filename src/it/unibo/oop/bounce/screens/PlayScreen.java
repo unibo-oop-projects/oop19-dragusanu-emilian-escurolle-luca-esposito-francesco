@@ -212,4 +212,9 @@ public void show() {
 	}
 
 
+	public  Hud getHud() {
+		return hud;
+	}
+
+
 }
