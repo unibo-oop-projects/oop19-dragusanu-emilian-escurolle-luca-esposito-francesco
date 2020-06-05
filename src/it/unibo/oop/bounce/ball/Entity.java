@@ -9,7 +9,7 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 public abstract class Entity {
 	
-	private World world;
+	protected World world;
 	private PlayScreen playscreen;
 	
 	private boolean isTaken;

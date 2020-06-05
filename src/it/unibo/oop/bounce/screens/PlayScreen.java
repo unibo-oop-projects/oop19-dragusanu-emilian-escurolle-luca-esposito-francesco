@@ -35,6 +35,7 @@ import it.unibo.oop.bounce.ball.MovementImpl;
 import it.unibo.oop.bounce.game.Bounce;
 import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.maps.WorldListener;
+import it.unibo.oop.bounce.obstacles.ObstaclesCreatorImpl;
 
 public class PlayScreen implements Screen {
 	//Utilizziamo la "Orthograpic Camera" per proiettare lo schermo
@@ -80,6 +81,7 @@ public void show() {
     world= new World(new Vector2 (0,-50),true);
     b2dr= new Box2DDebugRenderer();
     player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
+    
  
    
    // world.setContactListener(new WorldListener());
@@ -89,35 +91,37 @@ public void show() {
     CircleShape circleShape = new CircleShape();
     FixtureDef fdef= new FixtureDef();
     Body body;
+    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this);
+    oci.createObstacles();
     
-    for (MapObject object:map.getLayers().get(5).getObjects().getByType(RectangleMapObject.class)) {
-    	Rectangle rect= ((RectangleMapObject)object).getRectangle();
-    	bdef.type=BodyDef.BodyType.StaticBody;
-    	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
-    	body=world.createBody(bdef);
-    	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
-    	fdef.shape=shape;
-    	body.createFixture(fdef);
-//      for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
-//    	Circle circ= ((CircleMapObject) object).getCircle();
-//    	bdef.type=BodyDef.BodylType.StaticBody;
-//    	bdef.positLion.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
+//    for (MapObject object:map.getLayers().get(5).getObjects().getByType(RectangleMapObject.class)) {
+//    	Rectangle rect= ((RectangleMapObject)object).getRectangle();
+//    	bdef.type=BodyDef.BodyType.StaticBody;
+//    	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
 //    	body=world.createBody(bdef);
-//    	circleShape.setRadius(400);
+//    	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
+//    	fdef.shape=shape;
+//    	body.createFixture(fdef);
+////      for (MapObject object:map.getLayers().get(7).getObjects().getByType(CircleMapObject.class)) {
+////    	Circle circ= ((CircleMapObject) object).getCircle();
+////    	bdef.type=BodyDef.BodylType.StaticBody;
+////    	bdef.positLion.set(circ.x + circ.radius/2,circ.y+circ.radius/2);
+////    	body=world.createBody(bdef);
+////    	circleShape.setRadius(400);
+////    	fdef.shape=shape;
+////    	body.createFixture(fdef);
+////    }
+//    }
+    
+//    for (MapObject object:map.getLayers().get(7).getObjects().getByType(RectangleMapObject.class)) {
+//    	Rectangle rect= ((RectangleMapObject)object).getRectangle();
+//    	bdef.type=BodyDef.BodyType.StaticBody;
+//    	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
+//    	body=world.createBody(bdef);
+//    	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
 //    	fdef.shape=shape;
 //    	body.createFixture(fdef);
 //    }
-    }
-    
-    for (MapObject object:map.getLayers().get(7).getObjects().getByType(RectangleMapObject.class)) {
-    	Rectangle rect= ((RectangleMapObject)object).getRectangle();
-    	bdef.type=BodyDef.BodyType.StaticBody;
-    	bdef.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
-    	body=world.createBody(bdef);
-    	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
-    	fdef.shape=shape;
-    	body.createFixture(fdef);
-    }
     
 }
 
