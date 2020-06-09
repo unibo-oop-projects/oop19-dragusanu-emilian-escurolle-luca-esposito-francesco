@@ -4,9 +4,11 @@ import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.objects.CircleMapObject;
 import com.badlogic.gdx.maps.objects.EllipseMapObject;
+import com.badlogic.gdx.maps.objects.PolygonMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.Circle;
 import com.badlogic.gdx.math.Ellipse;
+import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
@@ -44,15 +46,16 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	    FixtureDef fdef= new FixtureDef();
 	    Body body;
 		for (int i = 0; i < 10; i++) {
+			
             for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
             	final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
             	switch(i) {
             	case BLOCK:
             		new Block(playscreen, rectangle.getX(),rectangle.getY(),rObject);
             		break;
-            	case CHECKPOINT: 
-            		new Checkpoint(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
+//            	case CHECKPOINT: 
+//            		new Checkpoint(playscreen, rectangle.getX(),rectangle.getY(),rObject);
+//            		break;
             	case THORN:
             		new Thorn(playscreen, rectangle.getX(),rectangle.getY(),rObject);
             		break;
@@ -62,30 +65,45 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
             	case PUMPER:
             		new Pumper(playscreen, rectangle.getX(),rectangle.getY(),rObject);
             		break;
+            	case RING:
+            		new Ring(playscreen,rectangle.getX(),rectangle.getY(),rObject);
+            		break;
+            	}
 //            	case FINISH_BLOCK:
 //            		new FinishBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
 //            		break;
 //            	case END_BLOCK:
 //            		new EndBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
             	}
+            for(final MapObject obj: map.getLayers().get(i).getObjects().getByType(PolygonMapObject.class)){
+				final Polygon polygon = ((PolygonMapObject) obj).getPolygon();
+				switch(i) {
+				case CHECKPOINT:
+					new Checkpoint(playscreen, polygon.getX(),polygon.getY(),obj);
+					break;
+				}
             }
-            for (final MapObject cObject : map.getLayers().get(i).getObjects().getByType(CircleMapObject.class)) {
-            	final Circle circle = ((CircleMapObject) cObject).getCircle();
-            	switch (i) {
-            	case LIFE:
-            		new Life(playscreen,circle.x,circle.y,cObject);
-            		break;
-            	}
-            }
+//            for (final MapObject cObject : map.getLayers().get(i).getObjects().getByType(CircleMapObject.class)) {
+//            	final Circle circle = ((CircleMapObject) cObject).getCircle();
+//            	switch (i) {
+//            	case LIFE:
+//            		new Life(playscreen,circle.x,circle.y,cObject);
+//            		break;
+//            	}
+//            }
             for (final MapObject eObject : map.getLayers().get(i).getObjects().getByType(EllipseMapObject.class)) {
             	final Ellipse ellipse = ((EllipseMapObject)eObject).getEllipse();
             	switch (i) {
-            	case RING:
-            		new Ring(playscreen,ellipse.x,ellipse.y,eObject);
-            	
+//            	case RING:
+//            		new Ring(playscreen,ellipse.x,ellipse.y,eObject);
+//            	
+//            		break;
+            	case LIFE:
+            		new Life(playscreen,ellipse.x,ellipse.y,eObject);
             		break;
+//            	}
             	}
             }
 		}
-	}
-}
+	}}
+

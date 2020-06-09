@@ -8,7 +8,7 @@ public class Life {
 
 	public Life(PlayScreen playscreen, float x, float y, MapObject cObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, cObject);
-		typeDef.setEntity(2);
+		typeDef.setEntity(3);
 	}
 
 }

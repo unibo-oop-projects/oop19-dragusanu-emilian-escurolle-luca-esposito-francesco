@@ -7,8 +7,9 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 public class Checkpoint {
 
 	public Checkpoint(PlayScreen playscreen, float x, float y, MapObject rObject) {
-		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, y, y, rObject);
-		typeDef.setEntity(1);
+		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
+		typeDef.setEntity(4);
+		
 	}
 
 }
