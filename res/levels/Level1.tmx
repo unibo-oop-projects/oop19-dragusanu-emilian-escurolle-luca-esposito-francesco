@@ -124,7 +124,7 @@
   </object>
   <object id="106" x="7165.17" y="451.911" width="88.6682" height="88.9662" rotation="314.943"/>
  </objectgroup>
- <objectgroup id="6" name="Thorn">
+ <objectgroup id="6" name="Thorn" visible="0">
   <object id="55" x="2176" y="768" width="64" height="128"/>
   <object id="57" x="3866" y="768" width="64" height="128"/>
   <object id="59" x="4632" y="768" width="66" height="128"/>
