@@ -16,6 +16,8 @@ public abstract class Entity {
 	protected Body body;
 	private MapObject object;
 	private Vector2 placement;
+	private int ballShapeType;
+	private int shapeType;
 	
 	
 	protected static final float RADIUS = 42 ;
@@ -26,7 +28,7 @@ public abstract class Entity {
         this.placement = new Vector2(x, y);
         //toDestroy = false;
         isTaken = false;
-        setEntity();
+        setEntity(ballShapeType);
 	}
 	
 	public Entity(final PlayScreen playscreen, final float x, final float y, final MapObject object) {
@@ -36,11 +38,11 @@ public abstract class Entity {
         this.object = object;
         //toDestroy = false;
         isTaken = false;
-        setEntity();
+        setEntity(shapeType);
     }
 
 	
-	public abstract void setEntity();
+	public abstract void setEntity(int shape);
 	
 	public PlayScreen getPlayScreen(){
         return playscreen;
@@ -74,5 +76,7 @@ public abstract class Entity {
 	public boolean getTaken() {
 		return isTaken;
 	}
+
+	
 	
 }

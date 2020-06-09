@@ -17,6 +17,7 @@ public class BallImpl extends Entity implements Ball {
 	private State currentState;
 	private final State previousState;
 	private State size;
+	private final int SHAPE = 0;
 	
 	public static final int X_POS = 128*3;
 	public static final int Y_POS = 130;
@@ -55,7 +56,7 @@ public class BallImpl extends Entity implements Ball {
 	}
 	
 	@Override
-	public final void setEntity() {
+	public final void setEntity(int SHAPETYPE) {
 		final BodyDef setEnt = new BodyDef();
 		this.radius=42;
 		setEnt.position.set(X_POS,Y_POS);
@@ -220,6 +221,8 @@ public class BallImpl extends Entity implements Ball {
 	public void update(float dt) {
 		setState();
 	}
+
+	
 	
 	
 

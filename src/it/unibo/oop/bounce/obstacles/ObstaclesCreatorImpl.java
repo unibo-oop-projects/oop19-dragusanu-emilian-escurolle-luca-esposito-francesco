@@ -82,6 +82,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
             	switch (i) {
             	case RING:
             		new Ring(playscreen,ellipse.x,ellipse.y,eObject);
+            	
             		break;
             	}
             }

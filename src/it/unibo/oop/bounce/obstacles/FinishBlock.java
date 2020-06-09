@@ -7,7 +7,8 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 public class FinishBlock {
 
 	public FinishBlock(PlayScreen playscreen, float x, float y, MapObject rObject) {
-		// TODO Auto-generated constructor stub
+		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, y, y, rObject);
+		typeDef.setEntity(1);
 	}
 
 }

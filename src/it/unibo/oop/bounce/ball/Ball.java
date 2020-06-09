@@ -35,6 +35,8 @@ public interface Ball {
 	Vector2 getPosition();
 	
 	void small();
+
+
 	
 	
 
