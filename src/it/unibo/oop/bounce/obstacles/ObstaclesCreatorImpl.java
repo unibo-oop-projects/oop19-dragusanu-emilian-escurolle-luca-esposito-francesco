@@ -45,7 +45,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //	    CircleShape circleShape = new CircleShape();
 //	    FixtureDef fdef= new FixtureDef();
 //	    Body body;
-		for (int i = 0; i < 10; i++) {
+		for (int i = 0; i < 9; i++) {
 			
             for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
             	final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
@@ -56,9 +56,9 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //            	case CHECKPOINT: 
 //            		new Checkpoint(playscreen, rectangle.getX(),rectangle.getY(),rObject);
 //            		break;
-//            	case THORN:
-//            		new Thorn(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-//            		break;
+            	case THORN:
+            		new Thorn(playscreen, rectangle.getX(),rectangle.getY(),rObject);
+            		break;
 //            	case DEFLATER:
 //            		new Deflater(playscreen, rectangle.getX(),rectangle.getY(),rObject);
 //            		break;
