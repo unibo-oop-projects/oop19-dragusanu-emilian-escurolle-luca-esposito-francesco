@@ -15,7 +15,7 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 
 
-public class Block  {
+public class Block implements Obstacles  {
 	 
 	//private final TiledMap map;
 	private Fixture fixture;

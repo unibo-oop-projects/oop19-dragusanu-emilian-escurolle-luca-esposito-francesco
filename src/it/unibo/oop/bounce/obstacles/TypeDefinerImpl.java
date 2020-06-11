@@ -16,6 +16,7 @@ import com.badlogic.gdx.maps.objects.EllipseMapObject;
 import com.badlogic.gdx.maps.objects.PolygonMapObject;
 
 
+
 import it.unibo.oop.bounce.ball.Entity;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
@@ -23,9 +24,9 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	
 	private Fixture fixture;
 	private final int RECTANGLE=1;
-	private final int CIRCLE=2;
-	private final int ELLIPSE=3;
-	private final int CHECK = 4;
+	//private final int CIRCLE=2;
+	//private final int ELLIPSE=3;
+	private final int POLYGON = 2;
 
 	public TypeDefinerImpl(PlayScreen playscreen, float x, float y, MapObject object) {
 		super(playscreen, x, y, object);
@@ -36,7 +37,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	@Override
 	public void setEntity(int shapeType) {
 		final BodyDef bdf = new BodyDef();
-		final CircleShape cShape= new CircleShape();
+		//final CircleShape cShape= new CircleShape();
 		
         final PolygonShape shape = new PolygonShape();
         final FixtureDef fixDef = new FixtureDef();
@@ -50,41 +51,35 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	    	fixDef.shape=shape;
 	    	fixture=body.createFixture(fixDef);
 	    	
-		}else if(shapeType==CIRCLE) {
-			final Circle circle = ((CircleMapObject) getObject()).getCircle();
-//			bdf.position.set(circle.x+circle.radius/2, circle.y+circle.radius/2);
+//		}else if(shapeType==CIRCLE) {
+//			final Circle circle = ((CircleMapObject) getObject()).getCircle();
+////			bdf.position.set(circle.x+circle.radius/2, circle.y+circle.radius/2);
+////			body=world.createBody(bdf);
+////			shape.setAsBox(circle., hy);
+//			
+//	    	
+//	    	bdf.position.set(circle.x + circle.radius/2,circle.y+circle.radius/2);
+//	    	body=world.createBody(bdf);
+//	    	cShape.setRadius(circle.radius);
+//	    	fixDef.shape=cShape;
+//	    	
+//	    	
+//	    	body.createFixture(fixDef);
+//		}else if(shapeType==ELLIPSE) {
+//			final Ellipse ellipse = ((EllipseMapObject) getObject()).getEllipse();
+//			bdf.position.set(ellipse.x,ellipse.y);
 //			body=world.createBody(bdf);
-//			shape.setAsBox(circle., hy);
-			
-	    	
-	    	bdf.position.set(circle.x + circle.radius/2,circle.y+circle.radius/2);
-	    	body=world.createBody(bdf);
-	    	cShape.setRadius(circle.radius);
-	    	fixDef.shape=cShape;
-	    	
-	    	
-	    	body.createFixture(fixDef);
-		}else if(shapeType==ELLIPSE) {
-			final Ellipse ellipse = ((EllipseMapObject) getObject()).getEllipse();
-			bdf.position.set(ellipse.x,ellipse.y);
-			body=world.createBody(bdf);
-			cShape.getRadius();
-			fixDef.shape=cShape;
-			body.createFixture(fixDef);
-		}else if(shapeType==CHECK) {
+//			
+//			
+//			fixDef.shape=cShape;
+//			body.createFixture(fixDef);
+		}else if(shapeType==POLYGON) {
 			final Polygon polygon = ((PolygonMapObject) getObject()).getPolygon();
 	        bdf.position.set(polygon.getX(),polygon.getY());
 	    	body=world.createBody(bdf);
 	    	shape.setAsBox(polygon.getScaleX(),polygon.getScaleY());
 	    	
 	    	fixDef.shape=shape;
-//	    	fixture=body.createFixture(fixDef);
-//			final Rectangle rect = ((RectangleMapObject) getObject()).getRectangle();
-//	        bdf.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
-//	    	body=world.createBody(bdf);
-//	    	shape.setAsBox(rect.getX(), rect.getY(), rect.getCenter(getPlacement()),polygon.getRotation() );
-//	    	
-//	    	fixDef.shape=shape;
 	    	fixture=body.createFixture(fixDef);
 			
 		}

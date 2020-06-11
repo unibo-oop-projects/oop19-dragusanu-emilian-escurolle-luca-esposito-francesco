@@ -4,7 +4,7 @@ import com.badlogic.gdx.maps.MapObject;
 
 import it.unibo.oop.bounce.screens.PlayScreen;
 
-public class Deflater {
+public class Deflater implements Obstacles{
 
 	public Deflater(PlayScreen playscreen, float x, float y, MapObject rObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, y, y, rObject);

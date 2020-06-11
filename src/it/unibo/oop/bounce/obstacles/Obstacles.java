@@ -1,5 +1,5 @@
 package it.unibo.oop.bounce.obstacles;
 
-public class Obstacles {
-
+public interface Obstacles {
+//collision
 }
