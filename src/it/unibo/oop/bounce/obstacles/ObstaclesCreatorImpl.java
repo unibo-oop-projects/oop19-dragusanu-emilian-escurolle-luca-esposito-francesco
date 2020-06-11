@@ -21,12 +21,12 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 
 	private final TiledMap map;
 	private final PlayScreen playscreen; 
-	private static final int BLOCK = 5;
+	private static final int BLOCK = 4;
 	private static final int HALF_BLOCK = 3;
-	private static final int CHECKPOINT = 6;
-	private static final int THORN = 7;
-	private static final int RING = 8;
-	private static final int LIFE  = 9;
+	private static final int CHECKPOINT = 5;
+	private static final int THORN = 6;
+	private static final int RING = 7;
+	private static final int LIFE  = 8;
 	private static final int DEFLATER = 4;
 	private static final int PUMPER = 2;
 	//private static final int FINISH_BLOCK;
@@ -40,11 +40,11 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	
 	@Override
 	public void createObstacles() {
-		BodyDef bdef= new BodyDef();
-	    //PolygonShape shape= new PolygonShape();
-	    CircleShape circleShape = new CircleShape();
-	    FixtureDef fdef= new FixtureDef();
-	    Body body;
+//		BodyDef bdef= new BodyDef();
+//	    //PolygonShape shape= new PolygonShape();
+//	    CircleShape circleShape = new CircleShape();
+//	    FixtureDef fdef= new FixtureDef();
+//	    Body body;
 		for (int i = 0; i < 10; i++) {
 			
             for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
@@ -56,12 +56,12 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //            	case CHECKPOINT: 
 //            		new Checkpoint(playscreen, rectangle.getX(),rectangle.getY(),rObject);
 //            		break;
-            	case THORN:
-            		new Thorn(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
-            	case DEFLATER:
-            		new Deflater(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
+//            	case THORN:
+//            		new Thorn(playscreen, rectangle.getX(),rectangle.getY(),rObject);
+//            		break;
+//            	case DEFLATER:
+//            		new Deflater(playscreen, rectangle.getX(),rectangle.getY(),rObject);
+//            		break;
             	case PUMPER:
             		new Pumper(playscreen, rectangle.getX(),rectangle.getY(),rObject);
             		break;
@@ -81,29 +81,13 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 				case CHECKPOINT:
 					new Checkpoint(playscreen, polygon.getX(),polygon.getY(),obj);
 					break;
+				case LIFE:
+					new Life(playscreen, polygon.getX(),polygon.getY(),obj);
+					break;
 				}
             }
-//            for (final MapObject cObject : map.getLayers().get(i).getObjects().getByType(CircleMapObject.class)) {
-//            	final Circle circle = ((CircleMapObject) cObject).getCircle();
-//            	switch (i) {
-//            	case LIFE:
-//            		new Life(playscreen,circle.x,circle.y,cObject);
-//            		break;
-//            	}
-//            }
-            for (final MapObject eObject : map.getLayers().get(i).getObjects().getByType(EllipseMapObject.class)) {
-            	final Ellipse ellipse = ((EllipseMapObject)eObject).getEllipse();
-            	switch (i) {
-//            	case RING:
-//            		new Ring(playscreen,ellipse.x,ellipse.y,eObject);
-//            	
-//            		break;
-            	case LIFE:
-            		new Life(playscreen,ellipse.x,ellipse.y,eObject);
-            		break;
-//            	}
-            	}
-            }
+//            
+            
 		}
 	}}
 
