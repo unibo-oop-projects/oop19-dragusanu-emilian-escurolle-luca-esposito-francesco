@@ -74,7 +74,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //            		break;
 //            	case END_BLOCK:
 //            		new EndBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            	}
+            }
             for(final MapObject obj: map.getLayers().get(i).getObjects().getByType(PolygonMapObject.class)){
 				final Polygon polygon = ((PolygonMapObject) obj).getPolygon();
 				switch(i) {
@@ -89,5 +89,6 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //            
             
 		}
-	}}
+	}
+}
 
