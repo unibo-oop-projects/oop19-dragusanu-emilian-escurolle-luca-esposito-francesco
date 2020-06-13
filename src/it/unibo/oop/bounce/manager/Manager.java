@@ -36,17 +36,17 @@ public class Manager implements Disposable {
 	
 	public static final float DURATION = 0.5f;
 	
-	public static final int NOTHING_ID = 100;
-	public static final int BLOCK_ID = 101;
-	public static final int BOUNCE_ID = 102;
-	public static final int RING_ID = 103;
-	public static final int CHECKPOINT_ID = 104;
-	public static final int THORN_ID = 105;
-	public static final int LIFE_ID = 106;
-	public static final int PUMPER_ID = 107;
-	public static final int DEFLATER_ID =108;
-	public static final int FINISH_BLOCK_ID =109;
-	public static final int END_BLOCK_ID =110;
+	public static final int NOTHING_ID = 0;
+	public static final int BLOCK_ID = 1;
+	public static final int BOUNCE_ID = 2;
+	public static final int RING_ID = 4;
+	public static final int CHECKPOINT_ID = 8;
+	public static final int THORN_ID = 16;
+	public static final int LIFE_ID = 32;
+	public static final int PUMPER_ID = 64;
+	public static final int DEFLATER_ID = 128;
+	public static final int FINISH_BLOCK_ID = 256;
+	public static final int END_BLOCK_ID = 512;
 	
 	
 	
