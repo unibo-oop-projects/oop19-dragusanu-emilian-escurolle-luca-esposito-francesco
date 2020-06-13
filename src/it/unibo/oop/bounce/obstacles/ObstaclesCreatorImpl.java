@@ -45,7 +45,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //	    CircleShape circleShape = new CircleShape();
 //	    FixtureDef fdef= new FixtureDef();
 //	    Body body;
-		for (int i = 0; i < 9; i++) {
+		for (int i = 0; i < 5; i++) {
 			
             for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
             	final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
@@ -79,7 +79,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //            
             
 		}
-		for (int i=0; i<9;i++) {
+		for (int i=0; i<5 ;i++) {
 			for(final MapObject obj: map.getLayers().get(i).getObjects().getByType(PolygonMapObject.class)){
 				final Polygon polygon = ((PolygonMapObject) obj).getPolygon();
 				switch(i) {

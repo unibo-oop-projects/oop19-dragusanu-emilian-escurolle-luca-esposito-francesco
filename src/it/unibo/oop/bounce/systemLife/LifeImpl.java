@@ -40,6 +40,10 @@ public class LifeImpl implements Life {
 		return this.lives;
 	}
 	
+	public void checkpoint() {
+		
+	}
+	
 	
 
 }

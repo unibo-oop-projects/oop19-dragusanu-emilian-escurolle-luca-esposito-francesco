@@ -14,8 +14,8 @@ public class BallViewImpl extends Animations implements BallView {
 	public World world;
 	public Body body;
 	
-	private static final int BOUNDS_WIDTH = 90;
-	private static final int BOUNDS_HEIGHT = 90;
+	private static final int BOUNDS_WIDTH = 16;
+	private static final int BOUNDS_HEIGHT = 16;
 
 	public State currentState;
 	public State previousState;
