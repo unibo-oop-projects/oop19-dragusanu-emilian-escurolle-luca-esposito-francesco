@@ -63,9 +63,9 @@ public class PlayScreen implements Screen {
 	public PlayScreen(Bounce game) {
 		this.game = game;
 		this.manager = Manager.managerInstance;
-		if(this.manager.getDisableAudio()) {
+		//if(this.manager.getDisableAudio()) {
 			Manager.music.play();
-		}
+		//}
 	}
         
 
