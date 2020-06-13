@@ -6,6 +6,7 @@ import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.physics.box2d.MassData;
 
 import it.unibo.oop.bounce.obstacles.Obstacles;
 import it.unibo.oop.bounce.screens.PlayScreen;
@@ -27,7 +28,7 @@ public class BallImpl extends Entity implements Ball {
 	private boolean getBig;
 	private boolean getSmall;
 	private boolean dead;
-	
+//	private MassData mass;	
 	//private int lifes=3;
 	//private final Hud hud; chiedi con francesco
 	
@@ -45,6 +46,7 @@ public class BallImpl extends Entity implements Ball {
 		currentState=State.STANDING;
 		previousState=State.STANDING;;
 		size=State.SMALL;
+		
 		//hud=sceen.getHud();
 		//assetmanager
 		
@@ -143,7 +145,9 @@ public class BallImpl extends Entity implements Ball {
 	@Override // ESCU
 	public void jump() {
 		//if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
-			body.applyLinearImpulse(new Vector2(0, 1200f), body.getWorldCenter(), true);
+			body.applyLinearImpulse(new Vector2(0,100000), body.getLocalCenter(), true);
+//			body.applyForceToCenter(0,10000, true);
+//			body.applyForceToCenter(new Vector2(0,1000), true);
 		//}
 		
 	}
@@ -152,12 +156,12 @@ public class BallImpl extends Entity implements Ball {
 	public void movement(float direction) {
 		if (direction > 0) {
             rolling  = true;
-            if (body.getLinearVelocity().x <= 2) {
+            if (body.getLinearVelocity().x <= 200) {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
             }
         } else {
             rolling  = false;
-            if (body.getLinearVelocity().x >= -2) {
+            if (body.getLinearVelocity().x >= -200) {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
             }
         }

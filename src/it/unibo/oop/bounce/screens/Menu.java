@@ -46,7 +46,8 @@ public class Menu extends Game implements Screen {
 	public Menu(final Bounce game) {
 		manager = Manager.managerInstance;
 		this.game = game;
-		viewport = new FitViewport(Manager.X_RESOLUTION,Manager.Y_RESOLUTION,new OrthographicCamera());
+		//guardare playscreen per renderizzare schermo intero
+		viewport = new FitViewport(Manager.X_RESOLUTION ,Manager.Y_RESOLUTION,new OrthographicCamera());
 		viewport.apply();
 		stage = new Stage(viewport,game.batch);
 		camera = new OrthographicCamera();
@@ -184,6 +185,9 @@ public class Menu extends Game implements Screen {
 	public final void dispose() {
 		stage.dispose();
 		game.batch.dispose();
+	}
+	public void resize(final int width, final int height) {
+		Gdx.graphics.setDisplayMode(Manager.X_RESOLUTION ,Manager.Y_RESOLUTION,false);
 	}
 
 
