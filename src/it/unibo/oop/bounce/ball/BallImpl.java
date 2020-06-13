@@ -66,7 +66,7 @@ public class BallImpl extends Entity implements Ball {
 		body=getWorld().createBody(setEnt);
 		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(42);
+		shape.setRadius(8);
 		
 		fixDef.shape = shape;
 		//parte dei bits
