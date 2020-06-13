@@ -10,5 +10,5 @@ public class EndBlock implements Obstacles{
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, y, y, rObject);
 		typeDef.setEntity(1);
 	}
-
+ 
 }

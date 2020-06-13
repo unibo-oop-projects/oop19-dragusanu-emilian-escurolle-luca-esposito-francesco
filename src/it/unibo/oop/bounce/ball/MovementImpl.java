@@ -10,7 +10,7 @@ public class MovementImpl implements Movement {
 	private final Ball ball;
 	private final BallView ballView;
 	private boolean blockBall;
-	private final static float ROLLING = 100000f;
+	private final static float ROLLING = 100000;
 	
 	
 
@@ -51,11 +51,13 @@ public class MovementImpl implements Movement {
 	
 	private void handleInput() {
 		if(!ball.isDead() && !blockBall) {
-			if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+			if(Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
 				ball.jump();
+				
 			}
 			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
 				ball.movement(ROLLING);
+			
 			}
 			if(Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
 				ball.movement(-ROLLING);
