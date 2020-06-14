@@ -13,6 +13,12 @@ public class Checkpoint implements Obstacles {
 		
 		
 	}
+	public float getX(TypeDefinerImpl typeDef) {
+		return typeDef.getPlacement().x;
+	}
+	public float getY(TypeDefinerImpl typeDef) {
+		return typeDef.getPlacement().y;
+	}
 
 	@Override
 	public void onCollide(Ball userData) {
