@@ -149,34 +149,29 @@ public class BallImpl extends Entity implements Ball {
 		
 	}
 
-	@Override // ESCU
+	@Override 
 	public void jump() {
-		//if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
-			body.applyLinearImpulse(new Vector2(0,10000), body.getLocalCenter(), true);
-//			body.applyForceToCenter(0,10000, true);
-//			body.applyForceToCenter(new Vector2(0,1000), true);
-
-		//}
+		if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
+			body.applyLinearImpulse(new Vector2(0,110), body.getLocalCenter(), true);
+		}
 		
 	}
 
-	@Override // ESCU
+	@Override 
 	public void movement(float direction) {
 		if (direction > 0) {
             rolling  = true;
-            if (body.getLinearVelocity().x <= 200) {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
-            }
         } else {
-            rolling  = false;
-            if (body.getLinearVelocity().x >= -200) {
+            rolling  = true;
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
-            }
         }
+		//if(this.currentState == State.JUMPING)
+        	//body.applyAngularImpulse(-20, true);
 		
 	}
 
-	@Override // ESCU
+	@Override
 	public boolean isRolling() {
 		return this.rolling;
 	}
@@ -220,8 +215,10 @@ public class BallImpl extends Entity implements Ball {
 //		}*/
 		if(body.getLinearVelocity().y >0)
 			this.currentState=State.JUMPING;
-		else if(body.getLinearVelocity().y <0)
+		else if(body.getLinearVelocity().y <0) {
 			this.currentState=State.FALLING;
+			body.applyLinearImpulse(new Vector2(0,-10000), body.getLocalCenter(), true);
+		}
 		else if(body.getLinearVelocity().x !=0)
 			this.currentState= State.ROLLING;
 		

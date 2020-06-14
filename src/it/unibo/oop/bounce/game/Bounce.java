@@ -19,7 +19,6 @@ public class Bounce extends Game{
 	private Manager manager;
 	public static final int V_WIDTH = 1200;
 	public static final int V_HEIGHT = 624;
-	private GameOver gameOver;
 	
 	
 	@Override
