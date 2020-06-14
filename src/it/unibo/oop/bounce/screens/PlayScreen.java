@@ -57,14 +57,13 @@ public class PlayScreen implements Screen {
 	private Box2DDebugRenderer b2dr;
 	
 	private MovementImpl player;
-	public static final float GAMEPPM = (float) 1.75;
-	public static final float PPM = (float) 1.75;
+	public static final float GAMEPPM = (float)0.4;
 	
 	public PlayScreen(Bounce game) {
 		this.game = game;
 		this.manager = Manager.managerInstance;
 		//if(this.manager.getDisableAudio()) {
-			Manager.music.play();
+			//Manager.music.play();
 		//}
 	}
         
@@ -72,13 +71,13 @@ public class PlayScreen implements Screen {
 @Override
 public void show() {
 	gameCam = new OrthographicCamera();
-    gamePort = new FitViewport(Bounce.V_WIDTH*0.45F,Bounce.V_HEIGHT*0.45F, gameCam);
+    gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
     hud = new Hud(game.batch);
     
-    map = new TmxMapLoader().load("levels/dioporco.tmx");
+    map = new TmxMapLoader().load("levels/LVL1.tmx");
     mapRenderer = new OrthogonalTiledMapRenderer(map,1);
     gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-    world= new World((new Vector2 (0,-10)),true);
+    world= new World((new Vector2 (0,-43)),true);
     b2dr= new Box2DDebugRenderer();
     player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
   

@@ -1,13 +1,10 @@
 package it.unibo.oop.bounce.ball;
 
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
-import com.badlogic.gdx.physics.box2d.MassData;
-
 import it.unibo.oop.bounce.obstacles.Obstacles;
 import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Entity;
@@ -20,8 +17,8 @@ public class BallImpl extends Entity implements Ball {
 	private State size;
 	private final int SHAPE = 0;
 	
-	public static final int X_POS = 128*3;
-	public static final int Y_POS = 130;
+	public static final int X_POS = 64;
+	public static final int Y_POS = 64;
 	private int radius;
 	private boolean rolling;
 	private boolean jumping;
@@ -66,7 +63,7 @@ public class BallImpl extends Entity implements Ball {
 		body=getWorld().createBody(setEnt);
 		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(8);
+		shape.setRadius(11);
 		
 		fixDef.shape = shape;
 		//parte dei bits
@@ -145,7 +142,7 @@ public class BallImpl extends Entity implements Ball {
 	@Override // ESCU
 	public void jump() {
 		//if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
-			body.applyLinearImpulse(new Vector2(0,100000), body.getLocalCenter(), true);
+			body.applyLinearImpulse(new Vector2(0,10000), body.getLocalCenter(), true);
 //			body.applyForceToCenter(0,10000, true);
 //			body.applyForceToCenter(new Vector2(0,1000), true);
 
