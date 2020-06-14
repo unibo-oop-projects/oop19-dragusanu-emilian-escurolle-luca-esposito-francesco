@@ -17,8 +17,8 @@ public class BallImpl extends Entity implements Ball {
 	private State size;
 	private final int SHAPE = 0;
 	
-	public static final int X_POS = 64;
-	public static final int Y_POS = 64;
+	public static final int X_POS = 500;
+	public static final int Y_POS = 400;
 	public float RESPAWN_X=X_POS;
 	public float RESPAWN_Y=Y_POS;
 	private static float SMALL_RADIUS=11;
@@ -70,30 +70,57 @@ public class BallImpl extends Entity implements Ball {
 		
 		fixDef.shape = shape;
 
-	body.createFixture(fixDef).setUserData(this);
-
+		body.createFixture(fixDef).setUserData(this);
+		if(this.size==State.SMALL)
+			smallBall();
+		else
+			bigBall();
 	}
 	
-	private void smallBall() {
-		final Vector2 position = body.getPosition();
-		final Vector2 movSpeed = body.getLinearVelocity();
+	private void bigBall() {
+		// TODO Auto-generated method stub
 		
-		this.size=State.SMALL;
+		
+		
+		this.size=State.BIG;
 		getWorld().destroyBody(body);
-		setEntity(SHAPE);
-		//final BodyDef setEnt = new BodyDef();
-		//setEnt.position.set(position);
-		//setEnt.linearVelocity.set(movSpeed);
-		//setEnt.type = BodyDef.BodyType.DynamicBody;
-		//body = getWorld().createBody(setEnt);
+		
+		final BodyDef setEnt = new BodyDef();
+		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
+		
+		setEnt.type = BodyDef.BodyType.DynamicBody;
+		body = getWorld().createBody(setEnt);
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(this.radius);
+		shape.setRadius(BIG_RADIUS);
 		
 		fixDef.shape = shape;
 		
 		//fixtures
-		body.createFixture(fixDef);
+		//body.createFixture(fixDef);
+		body.createFixture(fixDef).setUserData(this);
+	}
+
+	private void smallBall() {
+		
+		
+		this.size=State.SMALL;
+		getWorld().destroyBody(body);
+		
+		final BodyDef setEnt = new BodyDef();
+		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
+		
+		setEnt.type = BodyDef.BodyType.DynamicBody;
+		body = getWorld().createBody(setEnt);
+		final FixtureDef fixDef = new FixtureDef();
+		final CircleShape shape = new CircleShape();
+		shape.setRadius(SMALL_RADIUS);
+		
+		fixDef.shape = shape;
+		
+		//fixtures
+		//body.createFixture(fixDef);
+		body.createFixture(fixDef).setUserData(this);
 	}
 	
 
