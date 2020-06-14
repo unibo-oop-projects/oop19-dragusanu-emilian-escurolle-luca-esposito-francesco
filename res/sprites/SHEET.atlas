@@ -1,0 +1,40 @@
+SHEET.png
+size: 768, 184
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Animation_light_ball-1
+  rotate: false
+  xy: 0, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-2
+  rotate: false
+  xy: 120, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-3
+  rotate: false
+  xy: 240, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+Animation_light_ball-4
+  rotate: false
+  xy: 360, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+portal_sheet@3x-1.png
+  rotate: false
+  xy: 0, 120
+  size: 768, 64
+  orig: 768, 64
+  offset: 0, 0
+  index: -1

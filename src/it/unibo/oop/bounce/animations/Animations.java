@@ -10,8 +10,8 @@ import com.badlogic.gdx.utils.Array;
 
 public abstract class Animations extends Sprite {
 	
-	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");//("sprites/Animation_light_Ball.atlas");
-	
+	protected TextureAtlas atlas = new TextureAtlas("sprites/SHEET.atlas");
+
 	protected Body body;
 	
 	protected TextureRegion ballStand;
