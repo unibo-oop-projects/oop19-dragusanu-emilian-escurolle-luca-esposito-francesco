@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -21,7 +22,7 @@ public class GameOver implements Screen {
 	
 	private final Stage stage;
 	
-	private final Bounce game;
+	private Bounce game;
 	
 	private final Viewport viewport; 
     private final OrthographicCamera OrtoCamera; 
@@ -87,6 +88,13 @@ public class GameOver implements Screen {
 
 	@Override
 	public void show() {
+	}
+	
+	public void newScreen(final Bounce game, final float x, final float y) {
+		this.game = game;
+		final BodyDef setEnt = new BodyDef();
+		setEnt.position.set(x, y);
+		game.setScreen(new PlayScreen(game));
 	}
 
 }
