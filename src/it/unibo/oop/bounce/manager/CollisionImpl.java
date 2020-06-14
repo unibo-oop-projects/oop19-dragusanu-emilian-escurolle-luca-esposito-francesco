@@ -24,48 +24,36 @@ public class CollisionImpl implements ContactListener {
         switch(collisionAB) {
         case Manager.BOUNCE_ID|Manager.BLOCK_ID:
         case Manager.BOUNCE_ID|Manager.CHECKPOINT_ID:
-        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
-                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
-            } else {
-                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
-            }
+        	contact(fixtureA, fixtureB);
         	break;
         case Manager.BOUNCE_ID|Manager.THORN_ID:
-        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
-                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
-            } else {
-                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
-            }
+        	contact(fixtureA, fixtureB);
         	break;
         case Manager.BOUNCE_ID|Manager.LIFE_ID:
-        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
-                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
-            } else {
-                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
-            }
+        	contact(fixtureA, fixtureB);
         	break;
         case Manager.BOUNCE_ID|Manager.DEFLATER_ID:
-        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
-                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
-            } else {
-                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
-            }
+        	contact(fixtureA, fixtureB);
         	break;
         case Manager.BOUNCE_ID|Manager.PUMPER_ID:
+        	contact(fixtureA, fixtureB);
+        	break;
         case Manager.BOUNCE_ID|Manager.RING_ID:
+        	contact(fixtureA, fixtureB);
+        	break;
         case Manager.BOUNCE_ID|Manager.END_BLOCK_ID:
         case Manager.BOUNCE_ID|Manager.FINISH_BLOCK_ID:
+        	contact(fixtureA, fixtureB);
+        	break;
         }
 	}
-	private void contat() {
-		final Fixture fixtureA = collision.getFixtureA();
-        final Fixture fixtureB = collision.getFixtureB();
+	private void contact(Fixture fixtureA, Fixture fixtureB) {
 		if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
             ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
         } else {
             ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
         }
-    	break;
+    	
 	}
 
 	@Override
