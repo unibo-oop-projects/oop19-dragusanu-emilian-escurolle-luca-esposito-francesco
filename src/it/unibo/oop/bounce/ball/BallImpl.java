@@ -19,6 +19,10 @@ public class BallImpl extends Entity implements Ball {
 	
 	public static final int X_POS = 64;
 	public static final int Y_POS = 64;
+	public float RESPAWN_X=X_POS;
+	public float RESPAWN_Y=Y_POS;
+	private static float SMALL_RADIUS=11;
+	private static float BIG_RADIUS=17;
 	private int radius;
 	private boolean rolling;
 	private boolean jumping;
@@ -57,62 +61,41 @@ public class BallImpl extends Entity implements Ball {
 	@Override
 	public final void setEntity(int SHAPETYPE) {
 		final BodyDef setEnt = new BodyDef();
-		this.radius=42;
-		setEnt.position.set(X_POS,Y_POS);
+		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
 		body=getWorld().createBody(setEnt);
 		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(11);
+		
 		
 		fixDef.shape = shape;
-		//parte dei bits
-		
-		
-		
-		//fine bits
+
 	body.createFixture(fixDef).setUserData(this);
-//		final Vector2 position = body.getPosition();
-//		final Vector2 movSpeed = body.getLinearVelocity();
-//		
-//		this.size=State.SMALL;
-//		getWorld().destroyBody(body);
-//		final BodyDef setEnt = new BodyDef();
-//		setEnt.position.set(position);
-//		setEnt.linearVelocity.set(movSpeed);
-//		setEnt.type = BodyDef.BodyType.DynamicBody;
-//		body = getWorld().createBody(setEnt);
-//		final FixtureDef fixDef = new FixtureDef();
-//		final CircleShape shape = new CircleShape();
-//		shape.setRadius(this.radius);
-//		
-//		fixDef.shape = shape;
-//		
-//		//fixtures
-//		body.createFixture(fixDef);
-//	}
-	
-//	private void smallBall() {
-//		final Vector2 position = body.getPosition();
-//		final Vector2 movSpeed = body.getLinearVelocity();
-//		
-//		this.size=State.SMALL;
-//		getWorld().destroyBody(body);
-//		final BodyDef setEnt = new BodyDef();
-//		setEnt.position.set(position);
-//		setEnt.linearVelocity.set(movSpeed);
-//		setEnt.type = BodyDef.BodyType.DynamicBody;
-//		body = getWorld().createBody(setEnt);
-//		final FixtureDef fixDef = new FixtureDef();
-//		final CircleShape shape = new CircleShape();
-//		shape.setRadius(this.radius);
-//		
-//		fixDef.shape = shape;
-//		
-//		//fixtures
-//		body.createFixture(fixDef);
-//	}
+
 	}
+	
+	private void smallBall() {
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
+		
+		this.size=State.SMALL;
+		getWorld().destroyBody(body);
+		setEntity(SHAPE);
+		//final BodyDef setEnt = new BodyDef();
+		//setEnt.position.set(position);
+		//setEnt.linearVelocity.set(movSpeed);
+		//setEnt.type = BodyDef.BodyType.DynamicBody;
+		//body = getWorld().createBody(setEnt);
+		final FixtureDef fixDef = new FixtureDef();
+		final CircleShape shape = new CircleShape();
+		shape.setRadius(this.radius);
+		
+		fixDef.shape = shape;
+		
+		//fixtures
+		body.createFixture(fixDef);
+	}
+	
 
 	@Override // DRAGU
 	public boolean isBig() {
@@ -222,6 +205,17 @@ public class BallImpl extends Entity implements Ball {
 	@Override
 	public void update(float dt) {
 		setState();
+	}
+
+	@Override
+	public void setRespawnX(float X) {
+		RESPAWN_X=X;
+	}
+
+	@Override
+	public void setRespawnY(float Y) {
+		RESPAWN_Y=Y;
+		
 	}
 
 	

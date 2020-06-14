@@ -24,8 +24,9 @@ public class Checkpoint implements Obstacles {
 	}
 
 	@Override
-	public void onCollide(Ball userData) {
-		// TODO Auto-generated method stub
+	public void onCollide(Ball ball) {
+		ball.setRespawnX(x);
+		ball.setRespawnY(y);
 		
 	}
 

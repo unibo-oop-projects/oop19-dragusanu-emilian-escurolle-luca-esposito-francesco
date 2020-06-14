@@ -24,7 +24,7 @@ public class Block implements Obstacles  {
 	
 	public Block(PlayScreen playscreen, float x, float y, MapObject rObject) {
 //		
-		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, y, y, rObject);
+		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
 		typeDef.setEntity(1);
 //		super(playscreen, x, y, rObject);
 //		//setEntity();
@@ -35,11 +35,8 @@ public class Block implements Obstacles  {
 	}
 
 
-
 	@Override
-	public void onCollide(Ball userData) {
-		// TODO Auto-generated method stub
-		
+	public void onCollide(Ball ball) {
 	}
 
 //	@Override

@@ -35,7 +35,10 @@ public interface Ball {
 	Vector2 getPosition();
 	
 	void small();
-
+	
+	void setRespawnX(float X);
+	
+	void setRespawnY(float Y);
 
 	
 	
