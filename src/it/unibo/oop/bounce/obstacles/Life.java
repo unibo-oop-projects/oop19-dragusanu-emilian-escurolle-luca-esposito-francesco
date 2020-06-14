@@ -2,6 +2,7 @@ package it.unibo.oop.bounce.obstacles;
 
 import com.badlogic.gdx.maps.MapObject;
 
+import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class Life implements Obstacles{
@@ -9,6 +10,12 @@ public class Life implements Obstacles{
 	public Life(PlayScreen playscreen, float x, float y, MapObject pObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, pObject);
 		typeDef.setEntity(2);
+	}
+
+	@Override
+	public void onCollide(Ball userData) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

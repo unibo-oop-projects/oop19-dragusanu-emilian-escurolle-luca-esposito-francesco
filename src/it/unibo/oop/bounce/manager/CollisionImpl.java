@@ -31,13 +31,41 @@ public class CollisionImpl implements ContactListener {
             }
         	break;
         case Manager.BOUNCE_ID|Manager.THORN_ID:
+        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
+                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+            } else {
+                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+            }
+        	break;
         case Manager.BOUNCE_ID|Manager.LIFE_ID:
+        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
+                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+            } else {
+                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+            }
+        	break;
         case Manager.BOUNCE_ID|Manager.DEFLATER_ID:
+        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
+                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+            } else {
+                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+            }
+        	break;
         case Manager.BOUNCE_ID|Manager.PUMPER_ID:
         case Manager.BOUNCE_ID|Manager.RING_ID:
         case Manager.BOUNCE_ID|Manager.END_BLOCK_ID:
         case Manager.BOUNCE_ID|Manager.FINISH_BLOCK_ID:
         }
+	}
+	private void contat() {
+		final Fixture fixtureA = collision.getFixtureA();
+        final Fixture fixtureB = collision.getFixtureB();
+		if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
+            ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+        } else {
+            ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+        }
+    	break;
 	}
 
 	@Override

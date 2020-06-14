@@ -9,7 +9,7 @@ import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import it.unibo.oop.bounce.screens.PlayScreen;
-
+import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.ball.Entity;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
@@ -32,6 +32,14 @@ public class Block implements Obstacles  {
 //        getFixture().setUserData(this);
 //        //assetManager = GameManager.instance.getAssetManager();
 //        
+	}
+
+
+
+	@Override
+	public void onCollide(Ball userData) {
+		// TODO Auto-generated method stub
+		
 	}
 
 //	@Override
