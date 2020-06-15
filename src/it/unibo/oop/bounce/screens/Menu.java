@@ -187,7 +187,7 @@ public class Menu extends Game implements Screen {
 		game.batch.dispose();
 	}
 	public void resize(final int width, final int height) {
-		Gdx.graphics.setDisplayMode(Manager.X_RESOLUTION ,Manager.Y_RESOLUTION,false);
+		Gdx.graphics.getDesktopDisplayMode();
 	}
 
 

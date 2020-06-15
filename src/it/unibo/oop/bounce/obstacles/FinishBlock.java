@@ -15,5 +15,6 @@ public class FinishBlock  implements Obstacles{
 	@Override
 	public void onCollide(Ball ball) {
 		
+		
 	}
 }
