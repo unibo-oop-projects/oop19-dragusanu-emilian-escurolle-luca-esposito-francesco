@@ -66,34 +66,57 @@ public class BallImpl extends Entity implements Ball {
 		body=getWorld().createBody(setEnt);
 		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		
-		shape.setRadius(11);
+
+		shape.setRadius(SMALL_RADIUS);
 		fixDef.shape = shape;
 
-	body.createFixture(fixDef).setUserData(this);
-
+		body.createFixture(fixDef).setUserData(this);
 	}
 	
-	private void smallBall() {
+	public void bigBall() {
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
+ 		
+		
+		
+		this.size=State.BIG;
+		getWorld().destroyBody(body);
+		
+		final BodyDef setEnt = new BodyDef();
+		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
+		
+		setEnt.type = BodyDef.BodyType.DynamicBody;
+		body = getWorld().createBody(setEnt);
+		final FixtureDef fixDef = new FixtureDef();
+		final CircleShape shape = new CircleShape();
+		shape.setRadius(BIG_RADIUS);
+		
+		fixDef.shape = shape;
+		body.createFixture(fixDef).setUserData(this);
+	}
+
+	public void smallBall() {
+		
 		final Vector2 position = body.getPosition();
 		final Vector2 movSpeed = body.getLinearVelocity();
 		
 		this.size=State.SMALL;
 		getWorld().destroyBody(body);
-		setEntity(SHAPE);
-		//final BodyDef setEnt = new BodyDef();
-		//setEnt.position.set(position);
-		//setEnt.linearVelocity.set(movSpeed);
-		//setEnt.type = BodyDef.BodyType.DynamicBody;
-		//body = getWorld().createBody(setEnt);
+		
+		final BodyDef setEnt = new BodyDef();
+		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
+		
+		setEnt.type = BodyDef.BodyType.DynamicBody;
+		body = getWorld().createBody(setEnt);
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(this.radius);
+		shape.setRadius(SMALL_RADIUS);
 		
 		fixDef.shape = shape;
 		
 		//fixtures
-		body.createFixture(fixDef);
+		//body.createFixture(fixDef);
+		body.createFixture(fixDef).setUserData(this);
 	}
 	
 
@@ -111,8 +134,7 @@ public class BallImpl extends Entity implements Ball {
 
 	@Override // DRAGU
 	public void setBig(boolean value) {
-		// TODO Auto-generated method stub
-		
+		bigBall();
 	}
 
 	@Override // DRAGU
@@ -137,7 +159,7 @@ public class BallImpl extends Entity implements Ball {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
         } else {
             rolling  = true;
-                body.applyLinearImpulse(new Vector2(-direction, 0), body.getWorldCenter(), true);
+                body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
         }
 		//if(this.currentState == State.JUMPING)
         	//body.applyAngularImpulse(-20, true);
@@ -163,11 +185,7 @@ public class BallImpl extends Entity implements Ball {
 		return this.body.getPosition();
 	}
 
-	@Override // DRAGU
-	public void small() {
-		
-		
-	}
+	
 	@Override // DRAG
 	public State getState() {
 		return this.currentState;
