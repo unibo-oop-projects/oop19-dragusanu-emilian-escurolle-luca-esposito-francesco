@@ -17,8 +17,8 @@ public class BallImpl extends Entity implements Ball {
 	private State size;
 	private final int SHAPE = 0;
 	
-	public static final int X_POS = 500;
-	public static final int Y_POS = 400;
+	public static final int X_POS = 64;
+	public static final int Y_POS = 64;
 	public float RESPAWN_X=X_POS;
 	public float RESPAWN_Y=Y_POS;
 	private static float SMALL_RADIUS=11;
@@ -61,25 +61,22 @@ public class BallImpl extends Entity implements Ball {
 	@Override
 	public final void setEntity(int SHAPETYPE) {
 		final BodyDef setEnt = new BodyDef();
-		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
+		setEnt.position.set(X_POS,Y_POS);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
 		body=getWorld().createBody(setEnt);
 		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		
+		shape.setRadius(SMALL_RADIUS);
 		
 		fixDef.shape = shape;
 
 		body.createFixture(fixDef).setUserData(this);
-		if(this.size==State.SMALL)
-			smallBall();
-		else
-			bigBall();
 	}
 	
-	private void bigBall() {
-		// TODO Auto-generated method stub
-		
+	public void bigBall() {
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
+ 		
 		
 		
 		this.size=State.BIG;
@@ -95,14 +92,13 @@ public class BallImpl extends Entity implements Ball {
 		shape.setRadius(BIG_RADIUS);
 		
 		fixDef.shape = shape;
-		
-		//fixtures
-		//body.createFixture(fixDef);
 		body.createFixture(fixDef).setUserData(this);
 	}
 
-	private void smallBall() {
+	public void smallBall() {
 		
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
 		
 		this.size=State.SMALL;
 		getWorld().destroyBody(body);
@@ -138,8 +134,7 @@ public class BallImpl extends Entity implements Ball {
 
 	@Override // DRAGU
 	public void setBig(boolean value) {
-		// TODO Auto-generated method stub
-		
+		bigBall();
 	}
 
 	@Override // DRAGU
@@ -190,11 +185,7 @@ public class BallImpl extends Entity implements Ball {
 		return this.body.getPosition();
 	}
 
-	@Override // DRAGU
-	public void small() {
-		
-		
-	}
+	
 	@Override // DRAG
 	public State getState() {
 		return this.currentState;
