@@ -25,12 +25,12 @@ public class GameOver implements Screen {
 	private Bounce game;
 	
 	private final Viewport viewport; 
-    private final OrthographicCamera OrtoCamera; 
+    private final OrthographicCamera Cam; 
     
     public GameOver(final Bounce game) {
     	 this.game = game;
-         OrtoCamera = new OrthographicCamera();
-         viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), OrtoCamera);
+         Cam = new OrthographicCamera();
+         viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), Cam);
          stage = new Stage(viewport, new SpriteBatch());
          
          final Label.LabelStyle font = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
@@ -79,7 +79,7 @@ public class GameOver implements Screen {
 	@Override
 	public void resize(final int width, final int height) {
 		viewport.update(width,height);
-        OrtoCamera.update();
+        Cam.update();
 	}
 
 	@Override

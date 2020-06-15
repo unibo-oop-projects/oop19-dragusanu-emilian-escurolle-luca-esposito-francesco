@@ -13,6 +13,7 @@ public class Manager implements Disposable {
 	private final AssetManager assetManager;
 	public static Manager managerInstance;
 	public Bounce bounce;
+	private int level = 1;
 	public static Music music;
 	private static Preferences preferences;
 	
@@ -82,5 +83,11 @@ public class Manager implements Disposable {
 	}
 	public boolean getDisableAudio() {
 		return preferences.getBoolean("disableMusic");
+	}
+	public int getLevel() {
+		return level ;
+	}
+	public int setLevel() {
+		return this.level++;
 	}
 }

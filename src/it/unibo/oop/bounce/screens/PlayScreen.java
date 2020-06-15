@@ -74,7 +74,7 @@ public void show() {
     gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
     hud = new Hud(game.batch);
     
-    map = new TmxMapLoader().load("levels/LVL1.tmx");
+    map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel()+".tmx");
     mapRenderer = new OrthogonalTiledMapRenderer(map,1);
     gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
     world= new World((new Vector2 (0,-43)),true);

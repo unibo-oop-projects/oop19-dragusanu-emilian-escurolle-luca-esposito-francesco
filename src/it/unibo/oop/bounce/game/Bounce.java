@@ -9,6 +9,7 @@ import it.unibo.oop.bounce.screens.GameOver;
 //import it.unibo.oop.bounce.screens.GameOver;
 import it.unibo.oop.bounce.screens.Menu;
 import it.unibo.oop.bounce.screens.PlayScreen;
+import it.unibo.oop.bounce.screens.WinScreen;
 //import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class Bounce extends Game{
@@ -29,7 +30,7 @@ public class Bounce extends Game{
 		}else {
 			manager = new Manager(this);
 		}
-		setScreen(new Menu(this));
+		setScreen(new WinScreen(this));
 		
 	}
 	
