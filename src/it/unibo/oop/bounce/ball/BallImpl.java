@@ -61,13 +61,13 @@ public class BallImpl extends Entity implements Ball {
 	@Override
 	public final void setEntity(int SHAPETYPE) {
 		final BodyDef setEnt = new BodyDef();
-		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
+		setEnt.position.set(X_POS,Y_POS);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
 		body=getWorld().createBody(setEnt);
 		final FixtureDef fixDef= new FixtureDef();
 		final CircleShape shape = new CircleShape();
 		
-		
+		shape.setRadius(11);
 		fixDef.shape = shape;
 
 	body.createFixture(fixDef).setUserData(this);
@@ -137,7 +137,7 @@ public class BallImpl extends Entity implements Ball {
                 body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
         } else {
             rolling  = true;
-                body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
+                body.applyLinearImpulse(new Vector2(-direction, 0), body.getWorldCenter(), true);
         }
 		//if(this.currentState == State.JUMPING)
         	//body.applyAngularImpulse(-20, true);

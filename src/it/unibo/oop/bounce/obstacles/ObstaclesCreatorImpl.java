@@ -29,7 +29,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	private static final int LIFE  = 8;
 	private static final int DEFLATER = 4;
 	private static final int PUMPER = 2;
-	//private static final int FINISH_BLOCK;
+	private static final int FINISH_BLOCK = 9;
 	//private static final int END_BLOCK;
 	
 	public ObstaclesCreatorImpl(final PlayScreen playscreen) {
@@ -45,7 +45,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //	    CircleShape circleShape = new CircleShape();
 //	    FixtureDef fdef= new FixtureDef();
 //	    Body body;
-		for (int i = 0; i < 9; i++) {
+		for (int i = 0; i < 10; i++) {
 			
             for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
             	final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
@@ -68,10 +68,11 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
             	case RING:
             		new Ring(playscreen,rectangle.getX(),rectangle.getY(),rObject);
             		break;
+            	case FINISH_BLOCK:
+            		new FinishBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
+            		break;
             	}
-//            	case FINISH_BLOCK:
-//            		new FinishBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-//            		break;
+            	
 //            	case END_BLOCK:
 //            		new EndBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
             }
@@ -79,7 +80,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //            
             
 		}
-		for (int i=0; i< 9;i++) {
+		for (int i=0; i< 10;i++) {
 			for(final MapObject obj: map.getLayers().get(i).getObjects().getByType(PolygonMapObject.class)){
 				final Polygon polygon = ((PolygonMapObject) obj).getPolygon();
 				switch(i) {
