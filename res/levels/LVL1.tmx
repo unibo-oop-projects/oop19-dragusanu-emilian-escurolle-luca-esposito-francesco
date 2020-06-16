@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.2" tiledversion="1.3.4" orientation="orthogonal" renderorder="right-down" width="125" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="133">
+<map version="1.2" tiledversion="1.3.4" orientation="orthogonal" renderorder="right-down" width="125" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="135">
  <tileset firstgid="1" name="background" tilewidth="32" tileheight="32" tilecount="1" columns="1">
   <image source="../sprites/SHEETs/background.png" width="32" height="32"/>
  </tileset>
@@ -121,6 +121,7 @@
   <object id="32" x="448" y="96" width="64" height="128"/>
   <object id="33" x="160" y="32" width="192" height="128"/>
   <object id="34" x="1056" y="32" width="64" height="32"/>
+  <object id="134" x="3997.75" y="160" width="2.25" height="64"/>
  </objectgroup>
  <objectgroup id="8" name="Checkpoint">
   <object id="108" x="1792.36" y="111.727">
@@ -226,5 +227,7 @@
    <polygon points="0,0 -6.63636,0.0909091 -14.9091,-6.54545 -17.4545,-12.7273 -17.3636,-17.4545 -12.7273,-24.6364 -6.09091,-27.8182 0,-28 4.18182,-25.5455 9.63636,-19 10,-10.7273 5.54545,-3.27273"/>
   </object>
  </objectgroup>
- <objectgroup id="12" name="Finish"/>
+ <objectgroup id="12" name="Finish">
+  <object id="133" x="3936" y="224" width="64" height="32"/>
+ </objectgroup>
 </map>
