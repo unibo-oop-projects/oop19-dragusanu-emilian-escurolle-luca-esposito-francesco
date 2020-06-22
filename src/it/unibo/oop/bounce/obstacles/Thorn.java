@@ -1,21 +1,31 @@
 package it.unibo.oop.bounce.obstacles;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
+
 
 import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.screens.PlayScreen;
+import it.unibo.oop.bounce.systemLife.LifeImpl;
 
 public class Thorn implements Obstacles{
-
+	private LifeImpl life;
+	Obstacles obstacle;
+	
 	public Thorn(PlayScreen playscreen, float x, float y, MapObject rObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
 		typeDef.setEntity(1);
+		 life = new LifeImpl(playscreen); 
+		 
+		
 	}
 
 	@Override
-	public void onCollide(Ball userData) {
-		// TODO Auto-generated method stub
+	public void onCollide(Ball ball) {
 		
+		
+		Gdx.app.log("Thorn","Touched");
+		life.lessLife();
 	}
 
 }

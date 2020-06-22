@@ -5,6 +5,8 @@ import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.physics.box2d.MassData;
+
 import it.unibo.oop.bounce.obstacles.Obstacles;
 import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Entity;
@@ -60,6 +62,7 @@ public class BallImpl extends Entity implements Ball {
 	
 	@Override
 	public final void setEntity(int SHAPETYPE) {
+		
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(X_POS,Y_POS);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
@@ -74,8 +77,8 @@ public class BallImpl extends Entity implements Ball {
 	}
 	
 	public void bigBall() {
-		final Vector2 position = body.getPosition();
-		final Vector2 movSpeed = body.getLinearVelocity();
+//		final Vector2 position = body.getPosition();
+//		final Vector2 movSpeed = body.getLinearVelocity();
  		
 		
 		

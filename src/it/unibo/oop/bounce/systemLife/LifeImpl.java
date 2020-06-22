@@ -22,23 +22,23 @@ public class LifeImpl implements Life {
 
 	@Override
 	public void extraLife() {
-		lives++;
+		this.lives++;
 		
 
 	}
 
 	@Override
 	public void lessLife() {
-		lives--;
+		this.lives--;
 		hud.lessLives();
-		if(lives == 0) {
-			gameOver.dispose();
-			gameOver.newScreen(this.game, checkpoint.getX(checkpoint), checkpoint.getY(checkpoint));
-			
-		}
-		else{
-			gameOver.newScreen(this.game, checkpoint.getX(checkpoint), checkpoint.getY(checkpoint));
-		}
+//		if(this.lives == 0) {
+//			gameOver.dispose();
+//			gameOver.newScreen(this.game, checkpoint.getX(checkpoint), checkpoint.getY(checkpoint));
+//			
+//		}
+//		else{
+//			gameOver.newScreen(this.game, checkpoint.getX(checkpoint), checkpoint.getY(checkpoint));
+//		}
 
 	}
 	

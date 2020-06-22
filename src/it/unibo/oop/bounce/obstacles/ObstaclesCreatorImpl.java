@@ -22,15 +22,15 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	private final TiledMap map;
 	private final PlayScreen playscreen; 
 	private static final int BLOCK = 4;
-	private static final int HALF_BLOCK = 3;
+	private static final int HALF_BLOCK = 10;
 	private static final int CHECKPOINT = 5;
 	private static final int THORN = 6;
 	private static final int RING = 7;
 	private static final int LIFE  = 8;
-	private static final int DEFLATER = 4;
-	private static final int PUMPER = 2;
+	private static final int DEFLATER = 12;
+	private static final int PUMPER = 11;
 	private static final int FINISH_BLOCK = 9;
-	//private static final int END_BLOCK;
+	private static final int END_BLOCK = 13;
 	
 	public ObstaclesCreatorImpl(final PlayScreen playscreen) {
 		this.playscreen = playscreen;
