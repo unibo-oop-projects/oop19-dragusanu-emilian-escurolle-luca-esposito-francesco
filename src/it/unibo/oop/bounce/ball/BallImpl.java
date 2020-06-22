@@ -149,21 +149,16 @@ public class BallImpl extends Entity implements Ball {
 		if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
 			body.applyLinearImpulse(new Vector2(0,110), body.getLocalCenter(), true);
 		}
-		
 	}
 
 	@Override 
-	public void movement(float direction) {
-		if (direction > 0) {
-            rolling  = true;
-                body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
+	public void movement(final float speed) {
+		this.rolling = true;
+		if (speed > 0) {
+                body.applyLinearImpulse(new Vector2(speed, 0), body.getWorldCenter(), true);
         } else {
-            rolling  = true;
-                body.applyLinearImpulse(new Vector2(direction, 0), body.getWorldCenter(), true);
+                body.applyLinearImpulse(new Vector2(speed, 0), body.getWorldCenter(), true);
         }
-		//if(this.currentState == State.JUMPING)
-        	//body.applyAngularImpulse(-20, true);
-		
 	}
 
 	@Override
