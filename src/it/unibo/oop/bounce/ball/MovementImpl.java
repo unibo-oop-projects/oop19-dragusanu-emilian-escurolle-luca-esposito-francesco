@@ -10,7 +10,7 @@ public class MovementImpl implements Movement {
 	private final Ball ball;
 	private final BallView ballView;
 	private boolean blockBall;
-	private final static float ROLLING = 20;
+	private final static float ROLLING = 10000f;
 	
 	
 
@@ -40,8 +40,6 @@ public class MovementImpl implements Movement {
 	@Override
 	public void draw(final Batch batch) {
 		ballView.draw(batch);
-		
-		
 	}
 
 	@Override

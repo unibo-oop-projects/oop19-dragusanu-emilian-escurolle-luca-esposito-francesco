@@ -30,7 +30,11 @@ public class Bounce extends Game{
 		}else {
 			manager = new Manager(this);
 		}
+
+		
 		setScreen(new Menu(this));
+		setScreen(new PlayScreen(this));
+
 		
 	}
 	
