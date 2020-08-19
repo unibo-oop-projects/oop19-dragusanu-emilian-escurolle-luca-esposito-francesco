@@ -79,4 +79,7 @@ public class Hud {
 	public int getLifeCounter() {
 		return lifeCounter;
 	}
+	 public void update(final float dt) {
+	       
+}
 }

@@ -33,7 +33,6 @@ public class Bounce extends Game{
 
 		
 		setScreen(new Menu(this));
-		setScreen(new PlayScreen(this));
 
 		
 	}
