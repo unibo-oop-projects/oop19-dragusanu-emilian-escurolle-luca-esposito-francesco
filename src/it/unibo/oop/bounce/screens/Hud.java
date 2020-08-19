@@ -30,11 +30,11 @@ public class Hud {
 	Label ringLabel;
 	private LifeImpl life;
 	private int lifeCounter;
-	private int ringCounter;
+	private int ringCounter = 6;
 	
 	public Hud(SpriteBatch sb) {
 		lifeCounter = 3;
-		ringCounter = 6;
+		//ringCounter = 6;
 		lifeImage = new Image();
 		lifeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("sprites/Lifes_Ball1.png"))));
 		
@@ -78,5 +78,14 @@ public class Hud {
 
 	public int getLifeCounter() {
 		return lifeCounter;
+	}
+	
+	public void lessRings() {
+		ringCounter= getRingCounter() -1;
+		ringLabel.setText(String.format("X %d", ringCounter));
+	}
+	
+	public int getRingCounter() {
+		return ringCounter;
 	}
 }
