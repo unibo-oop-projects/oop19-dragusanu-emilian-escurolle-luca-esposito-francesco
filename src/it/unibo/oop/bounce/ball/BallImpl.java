@@ -61,7 +61,7 @@ public class BallImpl extends Entity implements Ball {
 	}
 	
 	@Override
-	public final void setEntity(int SHAPETYPE) {
+	public final void setEntity(int SHAPETYPE, int SHAPET ) {
 		
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(X_POS,Y_POS);
@@ -230,6 +230,7 @@ public class BallImpl extends Entity implements Ball {
 		RESPAWN_Y=Y;
 		
 	}
+
 
 	
 	

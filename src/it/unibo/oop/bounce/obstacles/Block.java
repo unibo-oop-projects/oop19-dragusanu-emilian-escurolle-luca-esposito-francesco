@@ -11,6 +11,8 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.ball.Entity;
+import it.unibo.oop.bounce.manager.Manager;
+import it.unibo.oop.bounce.manager.State;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 
@@ -22,10 +24,15 @@ public class Block implements Obstacles  {
 	
 	
 	
+	
 	public Block(PlayScreen playscreen, float x, float y, MapObject rObject) {
 //		
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
-		typeDef.setEntity(1);
+		typeDef.setEntity(1,4);
+//		final FixtureDef fixDef = new FixtureDef();
+//		fixDef.filter.categoryBits=Manager.BLOCK_ID;
+//		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+		
 //		super(playscreen, x, y, rObject);
 //		//setEntity();
 //        //final TiledMap map = playscreen.getMap();
@@ -37,6 +44,9 @@ public class Block implements Obstacles  {
 
 	@Override
 	public void onCollide(Ball ball) {
+		if (ball.getState()==State.FALLING) {
+			this.fixture.setRestitution(0.2f);
+		}
 	}
 
 //	@Override

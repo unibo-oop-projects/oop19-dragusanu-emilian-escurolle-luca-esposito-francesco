@@ -18,6 +18,7 @@ import com.badlogic.gdx.maps.objects.PolygonMapObject;
 
 
 import it.unibo.oop.bounce.ball.Entity;
+import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class TypeDefinerImpl extends Entity implements TypeDefiner {
@@ -27,6 +28,16 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	//private final int CIRCLE=2;
 	//private final int ELLIPSE=3;
 	private final int POLYGON = 2;
+	private static final int BLOCK = 4;
+	private static final int CHECKPOINT = 5;
+	private static final int THORN = 6;
+	private static final int RING = 7;
+	private static final int LIFE  = 8;
+	private static final int FINISH_BLOCK = 9;
+	//private static final int HALF_BLOCK = 10;
+	private static final int DEFLATER = 12;
+	private static final int PUMPER = 11;
+	private static final int END_BLOCK = 13;
 
 	public TypeDefinerImpl(PlayScreen playscreen, float x, float y, MapObject object) {
 		super(playscreen, x, y, object);
@@ -35,7 +46,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	
 	
 	@Override
-	public void setEntity(int shapeType) {
+	public void setEntity(int shapeType, int obstacleId) {
 		final BodyDef bdf = new BodyDef();
 		//final CircleShape cShape= new CircleShape();
 		
@@ -47,7 +58,28 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	        bdf.position.set(rect.getX()+rect.getWidth()/2,rect.getY()+rect.getHeight()/2);
 	    	body=world.createBody(bdf);
 	    	shape.setAsBox(rect.getWidth()/2, rect.getHeight()/2);
-	    	
+	    	if (obstacleId==BLOCK) {
+	    		fixDef.filter.categoryBits=Manager.BLOCK_ID;
+//	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==THORN){
+	    		fixDef.filter.categoryBits=Manager.THORN_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==RING){
+	    		fixDef.filter.categoryBits=Manager.RING_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==FINISH_BLOCK){
+	    		fixDef.filter.categoryBits=Manager.FINISH_BLOCK_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==DEFLATER){
+	    		fixDef.filter.categoryBits=Manager.DEFLATER_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==PUMPER){
+	    		fixDef.filter.categoryBits=Manager.PUMPER_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==END_BLOCK){
+	    		fixDef.filter.categoryBits=Manager.END_BLOCK_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}
 	    	fixDef.shape=shape;
 	    	fixture=body.createFixture(fixDef);
 	    	
@@ -78,7 +110,13 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	        bdf.position.set(polygon.getX(),polygon.getY());
 	    	body=world.createBody(bdf);
 	    	shape.setAsBox(polygon.getScaleX(),polygon.getScaleY());
-	    	
+	    	if(obstacleId==CHECKPOINT){
+	    		fixDef.filter.categoryBits=Manager.CHECKPOINT_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==LIFE){
+	    		fixDef.filter.categoryBits=Manager.LIFE_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}
 	    	fixDef.shape=shape;
 	    	fixture=body.createFixture(fixDef);
 			
@@ -90,5 +128,6 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	public Fixture getFixture() {
 		return fixture;
 	}
+
 
 }
