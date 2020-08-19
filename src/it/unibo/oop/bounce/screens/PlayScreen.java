@@ -93,6 +93,10 @@ public void show() {
 		world.step(1/60f, 6, 2);
 		player.update(delta);
 		gameCam.position.x=player.getBody().getPosition().x;
+		//gameCam.position.y= player.getBody().getPosition().y;
+		if (player.getBody().getPosition().y > gamePort.getWorldHeight()/2) {
+			gameCam.position.y = player.getBody().getPosition().y;
+		}
 		gameCam.update();
 		mapRenderer.setView(gameCam);
 		
