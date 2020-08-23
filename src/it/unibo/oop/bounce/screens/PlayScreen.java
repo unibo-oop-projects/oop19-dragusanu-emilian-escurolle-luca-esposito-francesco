@@ -65,25 +65,25 @@ public class PlayScreen implements Screen {
 		//if(this.manager.getDisableAudio()) {
 			//Manager.music.play();
 		//}
+
 	}
         
 
 @Override
 public void show() {
 	gameCam = new OrthographicCamera();
-    gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
-    hud = new Hud(game.batch);
-    
-    map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel()+".tmx");
-    mapRenderer = new OrthogonalTiledMapRenderer(map,1);
-    gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-    world= new World((new Vector2 (0,-43)),true);
-    b2dr= new Box2DDebugRenderer();
-    player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
-  
-    
-    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this);
-    oci.createObstacles();
+	gamePort = new FitViewport(Bounce.V_WIDTH * GAMEPPM, Bounce.V_HEIGHT * GAMEPPM, gameCam);
+	hud = new Hud(game.batch);
+
+	map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel() + ".tmx");
+	mapRenderer = new OrthogonalTiledMapRenderer(map, 1);
+	gameCam.position.set(gamePort.getWorldWidth() / 2, gamePort.getWorldHeight() / 2, 0);
+	world = new World((new Vector2(0, -43)), true);
+	b2dr = new Box2DDebugRenderer();
+	player = new MovementImpl(new BallImpl(this, 128, 128), new BallViewImpl());
+
+	ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this);
+	oci.createObstacles();
 }
 
 	
