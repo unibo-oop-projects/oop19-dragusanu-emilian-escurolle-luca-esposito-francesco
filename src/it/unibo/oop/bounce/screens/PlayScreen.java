@@ -79,8 +79,6 @@ public void show() {
 	public void update(float delta) {
 		world.step(FREQUENCY, VEL_ITERETION,POS_ITERETION);
 		hud.update(delta);
-		world.step(1/60f, 6, 2);
-		//hud.update(delta);
 		player.update(delta);
 		gameCam.position.x=player.getBody().getPosition().x;
 		if (player.getBody().getPosition().y > gamePort.getWorldHeight()/2) {
