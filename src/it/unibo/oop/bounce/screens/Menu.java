@@ -39,12 +39,8 @@ public class Menu extends Game implements Screen {
 	
 
 	private final Bounce game;
-	private final Manager manager;
-	
-	
 	
 	public Menu(final Bounce game) {
-		manager = Manager.managerInstance;
 		this.game = game;
 		//guardare playscreen per renderizzare schermo intero
 		viewport = new FitViewport(Manager.X_RESOLUTION ,Manager.Y_RESOLUTION,new OrthographicCamera());
@@ -71,22 +67,14 @@ public class Menu extends Game implements Screen {
 		//addiamo un Listener e un input listener per l'evento da effetuare se il bottone è premuto
 		playButton.addListener(new InputListener() {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-                   // Gdx.app.log("my app", "Pressed");
-
-//            	 game.setScreen(new PlayScreen(game));
            	 stage.clear();
             	return true;
 
             }
             public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
-              //  Gdx.app.log("my app", "Rggggggeleased");
-
-          ///and level
                 game.setScreen(new PlayScreen(game));
                 stage.clear();
-
         }
-
         });
 		
 		movePlay = new MoveToAction();//Add dynamic movement effects to button
@@ -105,20 +93,12 @@ public class Menu extends Game implements Screen {
 		settingButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
 		settingButton.addListener(new InputListener() {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-                   // Gdx.app.log("my app", "Pressed");
                     return true;
-
             }
             public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
-                //  Gdx.app.log("my app", "Rggggggeleased");
-
-            ///and level
            	 game.setScreen(new Setting(game));
            	 stage.clear();
-
-
           }
-
         });
 		
 		moveSetting = new MoveToAction();//Add dynamic movement effects to button
@@ -136,22 +116,12 @@ public class Menu extends Game implements Screen {
 		exitButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
 		exitButton.addListener(new InputListener() {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-                   // Gdx.app.log("my app", "Pressed");
-//            	 Gdx.app.exit();
-//            	 stage.clear();
-
-                    return true;
-
+            	return true;
             }
             public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
-                //  Gdx.app.log("my app", "Rggggggeleased");
-
-            ///and level
             	 Gdx.app.exit();
             	 stage.clear();
-
           }
-
         });
 		
 		moveExit = new MoveToAction();//Add dynamic movement effects to button
@@ -161,15 +131,11 @@ public class Menu extends Game implements Screen {
         exitButton.addAction(moveExit);
         
         stage.addActor(exitButton);
-	
-		
 	}
 	
 	
 	@Override
 	public void hide() {
-		// TODO Auto-generated method stub
-		
 	}
 
 	@Override

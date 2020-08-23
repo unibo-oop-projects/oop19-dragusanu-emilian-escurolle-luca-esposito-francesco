@@ -5,16 +5,12 @@ import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.MoveToAction;
-import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -28,15 +24,10 @@ public class Setting implements Screen{
 	private final Bounce game;
 	private final Manager manager;
 	private final Preferences preferences;
-	private int currentItem;
-	
-	
 	private final TextureRegion backgroundTexture;
 	private final TextureRegion soundOn;
 	private final TextureRegion soundOff;
-	private final TextureRegion close;
-//	private final TextureRegion check;
-	
+	private final TextureRegion close;	
 	private final ImageButton soundOnButton;
 	private final ImageButton soundOffButton;
 	private final ImageButton closeButton;
@@ -55,8 +46,6 @@ public class Setting implements Screen{
 		manager = Manager.managerInstance;
 		this.game = game;
 		this.preferences = manager.getSetting();
-		currentItem =1;
-		
 		viewport = new FitViewport(1200,624,new OrthographicCamera());
 		viewport.apply();
 		stage = new Stage(viewport,game.batch);
@@ -64,7 +53,6 @@ public class Setting implements Screen{
 		camera.position.set(camera.viewportWidth / 2, camera.viewportHeight / 2, 0);
 		camera.update();
 		backgroundTexture = new TextureRegion(new Texture("sprites/fontbounce2.jpg"));
-		//check = new TextureRegion(new Texture("sprites/Selected.png"));
 		
 		//puliamo lo schermo per evitare eventuali problemi
 		stage.clear();
@@ -79,9 +67,6 @@ public class Setting implements Screen{
 		soundOnButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
 		soundOnButton.addListener(new InputListener() {
 			public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-				
-				//TODO METTERE IL SOUND ON CON CHECKBOX
-				stage.clear();
 				return true;
 			}
 		});
@@ -106,10 +91,7 @@ public class Setting implements Screen{
 				if(!preferences.getBoolean("disableMusic")) {
 					preferences.putBoolean("disableMusic", true);
 					preferences.flush();
-				} 
-				
-				//TODO METTERE IL SOUND OFF CON CHECKBOX
-				stage.clear();
+				}
 				return true;
 			}
 		});
@@ -131,12 +113,12 @@ public class Setting implements Screen{
 		closeButton.setPosition(Manager.POS_X_PIXEL,Manager.POS_Y_PIXEL);
 		closeButton.addListener(new InputListener() {
             public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-                   // Gdx.app.log("my app", "Pressed");
-            	 game.setScreen(new Menu(game));
-
                     return true;
-
             }
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+            	game.setScreen(new Menu(game));
+                stage.clear();
+        }
 
         });
 		

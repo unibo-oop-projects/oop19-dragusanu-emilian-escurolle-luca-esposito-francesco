@@ -26,6 +26,7 @@ public class GameOver implements Screen {
 	
 	private final Viewport viewport; 
     private final OrthographicCamera Cam; 
+    public static final int EXPAND_X = 10;
     
     public GameOver(final Bounce game) {
     	 this.game = game;
@@ -45,7 +46,7 @@ public class GameOver implements Screen {
 
          table.add(gameOver).expandX();
          table.row();
-         table.add(exit).expandX().padTop(10);
+         table.add(exit).expandX().padTop(EXPAND_X);
          stage.addActor(table);
     	
     }
@@ -71,7 +72,7 @@ public class GameOver implements Screen {
             game.setScreen(new PlayScreen(game));
             this.dispose();
         }
-        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClearColor(0, 0, 0, 1);	//(red/green/blue/alpha)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         stage.draw();
 	}
