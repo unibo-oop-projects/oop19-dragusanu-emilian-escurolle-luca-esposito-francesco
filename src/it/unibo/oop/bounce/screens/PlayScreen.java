@@ -18,6 +18,7 @@ import it.unibo.oop.bounce.ball.BallImpl;
 import it.unibo.oop.bounce.ball.BallViewImpl;
 import it.unibo.oop.bounce.ball.MovementImpl;
 import it.unibo.oop.bounce.game.Bounce;
+import it.unibo.oop.bounce.manager.CollisionImpl;
 import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.obstacles.ObstaclesCreatorImpl;
 
@@ -49,10 +50,13 @@ public class PlayScreen implements Screen {
 	public PlayScreen(Bounce game) {
 		this.game = game;
 		this.manager = Manager.managerInstance;
+
 		if(this.manager.getDisableAudio()) {
 			Manager.music.play();
 		//NON WORKA
+		
 		} 
+
 	}
         
 
@@ -68,10 +72,11 @@ public void show() {
     world= new World((new Vector2 (0,-GRAVITY)),true);
     b2dr= new Box2DDebugRenderer();
     player = new MovementImpl(new BallImpl(this,X_AXIS,Y_AXIS), new BallViewImpl());
-  
+    world.setContactListener(new CollisionImpl());
     
     ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this);
     oci.createObstacles();
+   
 }
 
 	
