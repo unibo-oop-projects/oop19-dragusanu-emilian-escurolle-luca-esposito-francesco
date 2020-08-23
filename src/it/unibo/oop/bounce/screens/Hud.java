@@ -82,7 +82,7 @@ public class Hud {
 	
 	public void lessRings() {
 		ringCounter= getRingCounter() -1;
-		ringLabel.setText(String.format("X %d", ringCounter));
+		ringLabel  = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(),Color.WHITE));
 	}
 	
 	public int getRingCounter() {

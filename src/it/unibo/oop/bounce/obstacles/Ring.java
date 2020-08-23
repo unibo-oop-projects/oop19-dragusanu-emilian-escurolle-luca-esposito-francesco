@@ -8,13 +8,14 @@ import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
-public class Ring implements Obstacles{
-	 private final Hud hud;
+public class Ring implements Obstacles {
+	private final Hud hud;
+	private TypeDefinerImpl typeDef;
 
 	public Ring(PlayScreen playscreen, float x, float y, MapObject rObject) {
-		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
+		typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
 		typeDef.setEntity(1, 7);
-//		final FixtureDef fixDef = new FixtureDef();
+//	final FixtureDef fixDef = new FixtureDef();
 //		fixDef.filter.categoryBits=Manager.RING_ID;
 //		fixDef.filter.maskBits=Manager.BOUNCE_ID;
 		hud = playscreen.getHud();
@@ -23,6 +24,8 @@ public class Ring implements Obstacles{
 	@Override
 	public void onCollide(Ball ball) {
 		hud.lessRings();
+		typeDef.getBody().setActive(false);
+
 	}
 
 }

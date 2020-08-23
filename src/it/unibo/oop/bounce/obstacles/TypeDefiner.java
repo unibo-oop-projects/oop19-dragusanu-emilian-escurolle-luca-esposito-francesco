@@ -1,7 +1,8 @@
 package it.unibo.oop.bounce.obstacles;
 
-import com.badlogic.gdx.physics.box2d.Fixture;
+import com.badlogic.gdx.physics.box2d.Body;
+
 
 public interface TypeDefiner {
-	Fixture getFixture();
+	Body getBody();
 }
