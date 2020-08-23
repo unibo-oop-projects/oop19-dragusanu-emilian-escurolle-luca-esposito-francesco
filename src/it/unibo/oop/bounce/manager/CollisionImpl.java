@@ -23,6 +23,13 @@ public class CollisionImpl implements ContactListener {
         
         switch(collisionAB) {
         case Manager.BOUNCE_ID|Manager.BLOCK_ID:
+        	//contact(fixtureA, fixtureB);
+        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
+                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+            } else {
+                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+            }
+        	break;
         case Manager.BOUNCE_ID|Manager.CHECKPOINT_ID:
         	contact(fixtureA, fixtureB);
         	break;

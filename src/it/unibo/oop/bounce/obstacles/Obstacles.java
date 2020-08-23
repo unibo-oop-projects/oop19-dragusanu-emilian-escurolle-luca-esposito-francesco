@@ -4,6 +4,5 @@ import it.unibo.oop.bounce.ball.Ball;
 
 public interface Obstacles {
 
-	void onCollide(Ball userData);
-
+	void onCollide(Ball ball);
 }
