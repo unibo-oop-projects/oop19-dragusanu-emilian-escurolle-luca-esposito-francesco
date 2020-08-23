@@ -14,7 +14,6 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 import it.unibo.oop.bounce.game.Bounce;
-import it.unibo.oop.bounce.systemLife.LifeImpl;
 
 public class Hud {
 	
@@ -28,13 +27,24 @@ public class Hud {
 	Label ringImageLabel;
 	Label lifeLabel;
 	Label ringLabel;
-	private LifeImpl life;
-	private int lifeCounter;
-	private int ringCounter = 6;
+	public int ringCounter = 6;
+	public int lifeCounter = 3;
+	
+	public static final int  IMAGE_LIFE_PAD_RIGHT = 1100;
+	public static final int  LIFE_PAD_RIGHT = 1010;
+	public static final int  IMAGE_RING_PAD_RIGHT = 300;
+	public static final int  RING_PAD_RIGHT = 215;
+	public static final int  LABEL_LIFE_PAD_RIGHT = 950;
+	public static final int  LABEL_RING_PAD_RIGHT = 160;
+	public static final int PAD_10 = 10;
+	public static final int PAD_30 = 30;
+	public static final int PAD_40 = 40;
+	public static final int SIZE_X = 18;
+	public static final int SIZE_Y = 32;
+	
+	
 	
 	public Hud(SpriteBatch sb) {
-		lifeCounter = 3;
-		//ringCounter = 6;
 		lifeImage = new Image();
 		lifeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("sprites/Lifes_Ball1.png"))));
 		
@@ -52,18 +62,18 @@ public class Hud {
 		ringImageLabel = new Label(" RINGS : ",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
 		lifeLabel = new Label(String.format("X %d", lifeCounter), new Label.LabelStyle(new BitmapFont(),Color.WHITE));
 		ringLabel = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		table.add(lifeImageLabel).expandX().padTop(10).padRight(1100);
+		table.add(lifeImageLabel).expandX().padTop(PAD_10).padRight(IMAGE_LIFE_PAD_RIGHT);
 		table.row();
-		table.add(lifeImage).expandX().padTop(-30).padRight(1010);
-		table.add(ringImageLabel).expandX().padTop(10);
+		table.add(lifeImage).expandX().padTop(-PAD_30).padRight(LIFE_PAD_RIGHT);
+		table.add(ringImageLabel).expandX().padTop(PAD_10);
 		table.row();
-		table.add(ringImageLabel).expandX().padTop(-40).padRight(300);
+		table.add(ringImageLabel).expandX().padTop(-PAD_40).padRight(IMAGE_RING_PAD_RIGHT);
 		table.row();
-		table.add(ringImage).expandX().padTop(-40).padRight(215).prefSize(18, 32);
+		table.add(ringImage).expandX().padTop(-PAD_40).padRight(RING_PAD_RIGHT).prefSize(SIZE_X, SIZE_Y);
 		table.row();
-		table.add(lifeLabel).expandX().padTop(-40).padRight(950);
+		table.add(lifeLabel).expandX().padTop(-PAD_40).padRight(LABEL_LIFE_PAD_RIGHT);
 		table.row();
-		table.add(ringLabel).expandX().padTop(-40).padRight(160);
+		table.add(ringLabel).expandX().padTop(-PAD_40).padRight(LABEL_RING_PAD_RIGHT);
 		stage.addActor(table);
 	}
 
@@ -81,11 +91,14 @@ public class Hud {
 	}
 	
 	public void lessRings() {
-		ringCounter= getRingCounter() -1;
+		ringCounter --;
 		ringLabel.setText(String.format("X %d", ringCounter));
 	}
 	
 	public int getRingCounter() {
 		return ringCounter;
+	}
+
+	public void update(float delta) {
 	}
 }

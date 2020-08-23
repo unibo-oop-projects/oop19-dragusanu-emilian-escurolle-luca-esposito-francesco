@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Array;
 
 public abstract class Animations extends Sprite {
 	
-	protected TextureAtlas atlas = new TextureAtlas("sprites/SHEET.atlas");
+	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");
 
 	protected Body body;
 	
@@ -22,32 +22,25 @@ public abstract class Animations extends Sprite {
 	protected float stateTimer;
 	private static final int BOUNDS_WIDTH = 90;
 	private static final int BOUNDS_HEIGHT = 90;
+	private static final int WIDTH = 120;
+	private static final int HEIGHT = 120;
+	private static final int PIXEL = 120;
 	
 	public Animations() {
 	}
 
 
 	public Animations(final String nameRegion) {
-		setRegion(new TextureRegion(atlas.findRegion(nameRegion),0,0,120,120));
+		setRegion(new TextureRegion(atlas.findRegion(nameRegion),0,0,WIDTH,HEIGHT));
 		setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT); 
 	}
 	
-	
-	//utilizza la libreria gdx non è un costruttore della classe
-//	public Animation setAnimation(final int nFrames,final String animationName,final float time) {
-//		frames = new Array<>();
-//		for (int i = 0; i< nFrames ; i++) {
-//			frames.add(new TextureRegion(atlas.findRegion(animationName),i*120,0,120,120));
-//		}
-//		return new Animation(time,frames);
-//		
-//	}
 	public Animation setAnimation(final int startFrame, final int endFrame, final String animationName,
             final int height, final int width) {
         final float duration = 0.1f;
         frames = new Array<>();
         for (int i = startFrame; i < endFrame; i++) {
-            frames.add(new TextureRegion(atlas.findRegion(animationName), i * 120, 0, height, width));
+            frames.add(new TextureRegion(atlas.findRegion(animationName), i * PIXEL, 0, height, width));
         }
         return new Animation(duration, frames);
 	}

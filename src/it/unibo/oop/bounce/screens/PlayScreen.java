@@ -1,30 +1,15 @@
 package it.unibo.oop.bounce.screens;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.maps.MapObject;
-import com.badlogic.gdx.maps.objects.RectangleMapObject;
-import com.badlogic.gdx.maps.objects.CircleMapObject;
-import com.badlogic.gdx.maps.objects.EllipseMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.math.Circle;
-import com.badlogic.gdx.math.Ellipse;
-import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.Body;
-import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
-import com.badlogic.gdx.physics.box2d.CircleShape;
-import com.badlogic.gdx.physics.box2d.FixtureDef;
-import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -34,15 +19,9 @@ import it.unibo.oop.bounce.ball.BallViewImpl;
 import it.unibo.oop.bounce.ball.MovementImpl;
 import it.unibo.oop.bounce.game.Bounce;
 import it.unibo.oop.bounce.manager.Manager;
-import it.unibo.oop.bounce.maps.WorldListener;
 import it.unibo.oop.bounce.obstacles.ObstaclesCreatorImpl;
 
 public class PlayScreen implements Screen {
-	//Utilizziamo la "Orthograpic Camera" per proiettare lo schermo
-	//Potremmo utilizzare altre View port come "StretchViewport" oppure "ScreenViewPort"
-	//ma ci interessa una Gui portatile su più dispositivi
-	// la Fit port permette di settare uno schermo con bordi neri e permette di mantenere una 
-	//qualità alta per diverse tipologie di monitor
 	
 	private final Manager manager;
 	private Bounce game;
@@ -58,13 +37,22 @@ public class PlayScreen implements Screen {
 	
 	private MovementImpl player;
 	public static final float GAMEPPM = (float)0.4;
+	public static final float SCALE = 1;
+	public static final int GRAVITY = 43;
+	public static final int X_AXIS = 128;
+	public static final int Y_AXIS = 128;
+	public static final float FREQUENCY = (float) 1/60;
+	public static final int VEL_ITERETION = 1;
+	public static final int POS_ITERETION = 1;
+	
 	
 	public PlayScreen(Bounce game) {
 		this.game = game;
 		this.manager = Manager.managerInstance;
-		//if(this.manager.getDisableAudio()) {
-			//Manager.music.play();
-		//}
+		if(this.manager.getDisableAudio()) {
+			Manager.music.play();
+		//NON WORKA
+		} 
 	}
         
 
@@ -75,11 +63,11 @@ public void show() {
     hud = new Hud(game.batch);
     
     map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel()+".tmx");
-    mapRenderer = new OrthogonalTiledMapRenderer(map,1);
+    mapRenderer = new OrthogonalTiledMapRenderer(map,SCALE);
     gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-    world= new World((new Vector2 (0,-43)),true);
+    world= new World((new Vector2 (0,-GRAVITY)),true);
     b2dr= new Box2DDebugRenderer();
-    player = new MovementImpl(new BallImpl(this,128,128), new BallViewImpl());
+    player = new MovementImpl(new BallImpl(this,X_AXIS,Y_AXIS), new BallViewImpl());
   
     
     ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this);
@@ -90,11 +78,10 @@ public void show() {
 
 	public void update(float delta) {
 	
-		world.step(1/60f, 6, 2);
+		world.step(FREQUENCY, VEL_ITERETION,POS_ITERETION);
 		hud.update(delta);
 		player.update(delta);
 		gameCam.position.x=player.getBody().getPosition().x;
-		//gameCam.position.y= player.getBody().getPosition().y;
 		if (player.getBody().getPosition().y > gamePort.getWorldHeight()/2) {
 			gameCam.position.y = player.getBody().getPosition().y;
 		}
@@ -109,31 +96,22 @@ public void show() {
         map.dispose();
         hud.dispose();
         b2dr.dispose();
-        
-        
 	}
-		//il render permette di visualizzare l'applicazione
-		// con clear color creiamo uno sfondo (red/green/blue/alpha) in questo caso nero(di prova)
-		//con begin,draw,end creiamo la finestra,ci mettiamo la texture,e poi la chiudiamo"
-		//doesn't work.. :)
+	
 	@Override
 	public void render(float delta){
 		update(delta);
 		
-		Gdx.gl.glClearColor(0, 0, 0, 1);
+		Gdx.gl.glClearColor(0, 0, 0, 1);//(red/green/blue/alpha)
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		
 		mapRenderer.render();
-		b2dr.render(world, gameCam.combined);
-		
-		
+		//b2dr.render(world, gameCam.combined); 	Renderizza Le Box 2d della tiled Map, da attivare in caso di prove future per hitbox 
 		game.batch.setProjectionMatrix(hud.stage.getCamera().combined);
-		
-		//TODO: Non credo serva, ma teniamolo buono qui, forse serve dopo
 		game.batch.setProjectionMatrix(gameCam.combined);
-		game.batch.begin();
-		player.draw(game.batch);
-		game.batch.end();
+		game.batch.begin(); 		//creiamo la finestra
+		player.draw(game.batch);	//utilizziamo la finestra per la texture
+		game.batch.end();			//chiudiamo la finestra
 		hud.stage.draw();
 		}
 	

@@ -38,10 +38,10 @@ public class BallViewImpl extends Animations implements BallView {
 	        region = getFrame(delta);
 	        if ((body.getLinearVelocity().x < 0 || !rollingRight) && !region.isFlipX()) {
 	            region.flip(true, false);
-	            rollingRight = false;
-	        } else if (rollingRight && region.isFlipX()) {
-	            region.flip(true, false);
 	            rollingRight = true;
+	        }else if (rollingRight && region.isFlipX()) {
+	            region.flip(true, false);
+	            rollingRight = false;
 	        }
 	        return region;
 	    }
