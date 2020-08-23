@@ -10,6 +10,7 @@ import com.badlogic.gdx.physics.box2d.MassData;
 import it.unibo.oop.bounce.obstacles.Obstacles;
 import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Entity;
+import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.manager.State;
 
 public class BallImpl extends Entity implements Ball {
@@ -71,6 +72,8 @@ public class BallImpl extends Entity implements Ball {
 		final CircleShape shape = new CircleShape();
 
 		shape.setRadius(SMALL_RADIUS);
+		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
+		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID |Manager.DEFLATER_ID |Manager.END_BLOCK_ID| Manager.FINISH_BLOCK_ID| Manager.LIFE_ID| Manager.PUMPER_ID| Manager.RING_ID| Manager.THORN_ID;
 		fixDef.shape = shape;
 
 		body.createFixture(fixDef).setUserData(this);
