@@ -32,6 +32,9 @@ public class Block implements Obstacles  {
 //		
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
 		typeDef.setEntity(1,4);
+		typeDef.setCategoryFilter(Manager.BLOCK_ID);
+        fixture = typeDef.getFixture();
+        fixture.setUserData(this);
 //		final FixtureDef fixDef = new FixtureDef();
 //		fixDef.filter.categoryBits=Manager.BLOCK_ID;
 //		fixDef.filter.maskBits=Manager.BOUNCE_ID;
@@ -47,12 +50,12 @@ public class Block implements Obstacles  {
 
 
 	@Override
-	public void onCollide(Ball ball) {
+	public void onCollide(final Ball ball) {
 		if (ball.getState()==State.FALLING) {
 			this.fixture.setRestitution(0.2f);
 		}
-		hud.lessRings();
-		Gdx.app.log("my app", "Pressed");
+		//hud.lessRings();
+		//Gdx.app.log("my app", "Pressed");
 		
 	}
 

@@ -47,35 +47,35 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //	    Body body;
 		for (int i = 0; i < 10; i++) {
 			
-            for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
-            	final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
-            	switch(i) {
-            	case BLOCK:
-            		new Block(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
+			for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
+				final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
+				switch (i) {
+				case BLOCK:
+					new Block(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
 //            	case CHECKPOINT: 
 //            		new Checkpoint(playscreen, rectangle.getX(),rectangle.getY(),rObject);
 //            		break;
-            	case THORN:
-            		new Thorn(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
+				case THORN:
+					new Thorn(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
 //            	case DEFLATER:
 //            		new Deflater(playscreen, rectangle.getX(),rectangle.getY(),rObject);
 //            		break;
-            	case PUMPER:
-            		new Pumper(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
-            	case RING:
-            		new Ring(playscreen,rectangle.getX(),rectangle.getY(),rObject);
-            		break;
-            	case FINISH_BLOCK:
-            		new FinishBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            		break;
-            	}
-            	
+				case PUMPER:
+					new Pumper(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
+				case RING:
+					new Ring(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
+				case FINISH_BLOCK:
+					new FinishBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
+				}
+
 //            	case END_BLOCK:
 //            		new EndBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-            }
+			}
             
 //            
             
