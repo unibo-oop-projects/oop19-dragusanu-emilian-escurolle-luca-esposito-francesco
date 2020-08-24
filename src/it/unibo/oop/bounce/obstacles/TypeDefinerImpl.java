@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.Filter;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
@@ -37,6 +38,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	private static final int DEFLATER = 12;
 	private static final int PUMPER = 11;
 	private static final int END_BLOCK = 13;
+	private Fixture fixture;
 
 	public TypeDefinerImpl(PlayScreen playscreen, float x, float y, MapObject object) {
 		super(playscreen, x, y, object);
@@ -81,7 +83,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 			}
 			fixDef.shape = shape;
 
-			body.createFixture(fixDef).setUserData(this);
+			fixture=body.createFixture(fixDef);
 			body2 = body;
 	    	
 //		}else if(shapeType==CIRCLE) {
@@ -119,7 +121,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
 	    	}
 	    	fixDef.shape=shape;
-	    	body.createFixture(fixDef).setUserData(this);
+	    	fixture=body.createFixture(fixDef);
 	    	body2=body;
 		}
 //			
@@ -129,6 +131,16 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	public Body getBody() {
 		return body2;
 	}
+	
+	public void setCategoryFilter(final int filterID) {
+        final Filter filter = new Filter();
+        filter.categoryBits = (short) filterID;
+        fixture.setFilterData(filter);
+    }
+	
+	public Fixture getFixture() {
+        return fixture;
+    }
 
 
 }

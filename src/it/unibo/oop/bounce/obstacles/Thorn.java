@@ -2,6 +2,7 @@ package it.unibo.oop.bounce.obstacles;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 
 import it.unibo.oop.bounce.ball.Ball;
@@ -12,6 +13,7 @@ import it.unibo.oop.bounce.systemLife.LifeImpl;
 public class Thorn implements Obstacles{
 	private LifeImpl life;
 	Obstacles obstacle;
+	private Fixture fixture;
 	
 	public Thorn(PlayScreen playscreen, float x, float y, MapObject rObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
@@ -20,6 +22,9 @@ public class Thorn implements Obstacles{
 //		final FixtureDef fixDef = new FixtureDef();
 //		fixDef.filter.categoryBits=Manager.THORN_ID;
 //		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+		typeDef.setCategoryFilter(Manager.RING_ID);
+        fixture = typeDef.getFixture();
+        fixture.setUserData(this);
 		
 	}
 

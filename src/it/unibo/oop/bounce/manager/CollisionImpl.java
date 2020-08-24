@@ -8,6 +8,7 @@ import com.badlogic.gdx.physics.box2d.Manifold;
 
 import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.obstacles.Obstacles;
+import it.unibo.oop.bounce.obstacles.*;
 
 
 
@@ -15,7 +16,7 @@ import it.unibo.oop.bounce.obstacles.Obstacles;
 public class CollisionImpl implements ContactListener {
 
 	@Override
-	public void beginContact(Contact collision) {
+	public final void beginContact(final Contact collision) {
 		final Fixture fixtureA = collision.getFixtureA();
         final Fixture fixtureB = collision.getFixtureB();
 		
@@ -24,11 +25,7 @@ public class CollisionImpl implements ContactListener {
         switch(collisionAB) {
         case Manager.BOUNCE_ID|Manager.BLOCK_ID:
         	//contact(fixtureA, fixtureB);
-        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
-                ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
-            } else {
-                ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
-            }
+        	
         	break;
         case Manager.BOUNCE_ID|Manager.CHECKPOINT_ID:
         	contact(fixtureA, fixtureB);
@@ -46,12 +43,18 @@ public class CollisionImpl implements ContactListener {
         	contact(fixtureA, fixtureB);
         	break;
         case Manager.BOUNCE_ID|Manager.RING_ID:
-        	contact(fixtureA, fixtureB);
+        	if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
+                ((Ring) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+            } else {
+                ((Ring) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+            }
         	break;
         case Manager.BOUNCE_ID|Manager.END_BLOCK_ID:
         case Manager.BOUNCE_ID|Manager.FINISH_BLOCK_ID:
         	contact(fixtureA, fixtureB);
         	break;
+		default:
+			break;
         }
 	}
 	private void contact(Fixture fixtureA, Fixture fixtureB) {
