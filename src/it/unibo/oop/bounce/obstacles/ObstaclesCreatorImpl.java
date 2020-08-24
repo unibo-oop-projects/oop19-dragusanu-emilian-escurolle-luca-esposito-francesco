@@ -15,11 +15,13 @@ import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 
+import it.unibo.oop.bounce.game.Bounce;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class ObstaclesCreatorImpl implements ObstaclesCreator {
 
 	private final TiledMap map;
+	private final Bounce game;
 	private final PlayScreen playscreen; 
 	private static final int BLOCK = 4;
 	private static final int HALF_BLOCK = 10;
@@ -32,7 +34,9 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	private static final int FINISH_BLOCK = 9;
 	private static final int END_BLOCK = 13;
 	
+	
 	public ObstaclesCreatorImpl(final PlayScreen playscreen) {
+		this.game = new Bounce();
 		this.playscreen = playscreen;
 		this.map= playscreen.getMap();//Francesco
 	}
@@ -69,7 +73,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 					new Ring(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
 				case FINISH_BLOCK:
-					new FinishBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					new FinishBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject, game);
 					break;
 				}
 

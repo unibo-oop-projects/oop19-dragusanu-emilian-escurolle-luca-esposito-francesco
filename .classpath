@@ -3,11 +3,6 @@
 	<classpathentry kind="src" path="src"/>
 	<classpathentry excluding="level/" kind="src" path="res"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
-	<classpathentry exported="true" kind="lib" path="lib/jbox2d.jar" sourcepath="D:/ProgettoEsameOOP/oop19-bounce-emilian-dragusanu-luca-escurolle-francesco/lib/jbox2d.jar">
-		<attributes>
-			<attribute name="source_encoding" value="UTF-8"/>
-		</attributes>
-	</classpathentry>
 	<classpathentry kind="lib" path="lib/gdx-backend-jglfw-natives.jar"/>
 	<classpathentry kind="lib" path="lib/gdx-backend-jglfw-sources.jar"/>
 	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl-natives.jar"/>

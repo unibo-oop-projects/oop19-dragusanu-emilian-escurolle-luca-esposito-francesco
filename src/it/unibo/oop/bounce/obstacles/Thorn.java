@@ -22,7 +22,7 @@ public class Thorn implements Obstacles{
 //		final FixtureDef fixDef = new FixtureDef();
 //		fixDef.filter.categoryBits=Manager.THORN_ID;
 //		fixDef.filter.maskBits=Manager.BOUNCE_ID;
-		typeDef.setCategoryFilter(Manager.RING_ID);
+		typeDef.setCategoryFilter(Manager.THORN_ID);
         fixture = typeDef.getFixture();
         fixture.setUserData(this);
 		

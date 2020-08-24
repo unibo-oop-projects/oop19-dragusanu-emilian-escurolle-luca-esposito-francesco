@@ -24,7 +24,7 @@ public class WinScreen implements Screen {
 	
 	private  Bounce game;
 	private final Manager manager;
-	
+	private float stateTime;
 	private final Viewport viewport; 
     private final OrthographicCamera Cam; 
     
@@ -69,6 +69,8 @@ public class WinScreen implements Screen {
 
 	@Override
 	public void render(final float delta) {
+		
+		stateTime += delta;
         if (Gdx.input.isKeyPressed(Input.Keys.ENTER)) {
         	   if (this.manager.getLevel() == 1) {
                    this.manager.setLevel();

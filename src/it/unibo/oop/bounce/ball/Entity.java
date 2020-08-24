@@ -13,7 +13,7 @@ public abstract class Entity {
 	private PlayScreen playscreen;
 	
 	private boolean isTaken;
-	protected Body body;
+	//protected Body body;
 	private MapObject object;
 	private Vector2 placement;
 	private int ballShapeType;
@@ -49,9 +49,9 @@ public abstract class Entity {
         return playscreen;
     }
 	
-	public Body getBody(){
-		return body;
-	}
+//	public Body getBody(){
+//		return body;
+//	}
 	
 	public World getWorld(){
 		return world;
@@ -65,7 +65,7 @@ public abstract class Entity {
 		return placement;
 	}
 	
-	public void destroyEntity() {
+	public final void destroyEntity(final Body body) {
 		world.destroyBody(body);
 		taken();
 	}
