@@ -68,9 +68,9 @@ public class CollisionImpl implements ContactListener {
 			break;
 		case Manager.BOUNCE_ID | Manager.FINISH_BLOCK_ID:
 			if (fixtureB.getFilterData().categoryBits == Manager.FINISH_BLOCK_ID) {
-				((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+				((FinishBlock) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
 			} else {
-				((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+				((FinishBlock) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
 			}
 			break;
 		default:

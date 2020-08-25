@@ -22,6 +22,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 
 	private final TiledMap map;
 	private final PlayScreen playscreen; 
+	private Bounce game;
 	private static final int BLOCK = 4;
 	private static final int HALF_BLOCK = 10;
 	private static final int CHECKPOINT = 5;
@@ -34,9 +35,10 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	private static final int END_BLOCK = 13;
 	
 	
-	public ObstaclesCreatorImpl(final PlayScreen playscreen) {
+	public ObstaclesCreatorImpl(final PlayScreen playscreen, final Bounce game) {
 		this.playscreen = playscreen;
 		this.map= playscreen.getMap();//Francesco
+		this.game=game;
 	}
 	
 	
@@ -71,7 +73,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 					new Ring(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
 				case FINISH_BLOCK:
-					new FinishBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					new FinishBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject, game);
 					break;
 				}
 

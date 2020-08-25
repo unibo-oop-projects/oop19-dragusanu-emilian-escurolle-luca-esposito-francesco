@@ -28,7 +28,7 @@ public class Ring implements Obstacles {
 		typeDef.setCategoryFilter(Manager.RING_ID);
         fixture = typeDef.getFixture();
         fixture.setUserData(this);
-        typeDef.getBody().setActive(true);
+        typeDef.getBody().setActive(false);
         body=typeDef.getBody();
         this.world = playscreen.getWorld();
         //fixture.setUserData(this);
@@ -43,7 +43,7 @@ public class Ring implements Obstacles {
 		Gdx.app.log("Ring", "Touched");
 		touched=true;
 		//typeDef.cell().setTile(typeDef.getTileSet().getTile(RING));
-		typeDef.getWorld().destroyBody(body);
+		//typeDef.getWorld().destroyBody(body);
 		//typeDef.getBody().setActive(false);
 		
 	}

@@ -22,7 +22,7 @@ public class WinScreen implements Screen {
 	
 	private final Stage stage;
 	
-	private  Bounce game;
+	private  Bounce games;
 	private final Manager manager;
 	private float stateTime;
 	private final Viewport viewport; 
@@ -30,7 +30,7 @@ public class WinScreen implements Screen {
     
     public WinScreen(final Bounce game) {
     	 this.manager = Manager.managerInstance;
-		this.game = game;
+    	 this.games = game;
          Cam = new OrthographicCamera();
          viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), Cam);
          stage = new Stage(viewport, new SpriteBatch());
@@ -74,9 +74,9 @@ public class WinScreen implements Screen {
         if (Gdx.input.isKeyPressed(Input.Keys.ENTER)) {
         	   if (this.manager.getLevel() == 1) {
                    this.manager.setLevel();
-                   game.setScreen(new PlayScreen(game));
+                   games.setScreen(new PlayScreen(games));
                } else {
-                   game.setScreen(new Menu(game));
+                   games.setScreen(new Menu(games));
                }
             this.dispose();
         }
@@ -100,7 +100,7 @@ public class WinScreen implements Screen {
 	}
 	
 	public void newScreen(final Bounce game, final float x, final float y) {
-		this.game = game;
+		this.games = game;
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(x, y);
 		game.setScreen(new PlayScreen(game));

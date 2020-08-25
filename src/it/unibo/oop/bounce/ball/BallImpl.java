@@ -21,7 +21,7 @@ public class BallImpl extends Entity implements Ball {
 	private State size;
 	private final int SHAPE = 0;
 	
-	public static final int X_POS = 3920;
+	public static final int X_POS = 128;
 	public static final int Y_POS = 64;
 	public float RESPAWN_X=X_POS;
 	public float RESPAWN_Y=Y_POS;
