@@ -47,7 +47,7 @@ public class PlayScreen implements Screen {
 	public static final int POS_ITERATION = 1;
 	
 	
-	public PlayScreen(Bounce game) {
+	public PlayScreen(final Bounce game) {
 		this.game = game;
 		this.manager = Manager.managerInstance;
 
@@ -74,7 +74,7 @@ public void show() {
     player = new MovementImpl(new BallImpl(this,X_AXIS,Y_AXIS), new BallViewImpl());
     world.setContactListener(new CollisionImpl());
     
-    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this);
+    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this,this.game);
     oci.createObstacles();
    
 }

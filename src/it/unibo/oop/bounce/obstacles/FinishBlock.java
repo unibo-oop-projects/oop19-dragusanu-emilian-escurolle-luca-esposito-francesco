@@ -17,9 +17,10 @@ public class FinishBlock  implements Obstacles{
 	private Fixture fixture;
 	private final Hud hud;
 	private Bounce game;
+	private WinScreen ws; 
 
 
-	public FinishBlock(final PlayScreen playscreen, float x, float y, MapObject rObject) {
+	public FinishBlock(final PlayScreen playscreen, float x, float y, MapObject rObject, Bounce game) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
 		typeDef.setEntity(1, 9);
 //		final FixtureDef fixDef = new FixtureDef();
@@ -29,15 +30,22 @@ public class FinishBlock  implements Obstacles{
         fixture = typeDef.getFixture();
         fixture.setUserData(this);
         this.hud=playscreen.getHud();
-        this.game=new Bounce();
+        this.game=game;
+
+        
 	}
 
 	@Override
 	public void onCollide(final Ball ball) {
 		Gdx.app.log("collision", "finish block");
-		ball.bigBall();
+		Gdx.app.log("new bounce", "finish block");
+		Gdx.app.log("win", "finish block");
+		game.setScreen(new WinScreen(game));
+
+		Gdx.app.log("new win", "finish block");
 		
 		
 		
 	}
+
 }
