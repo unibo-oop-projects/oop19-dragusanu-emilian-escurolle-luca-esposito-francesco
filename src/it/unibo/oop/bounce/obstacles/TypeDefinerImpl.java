@@ -2,6 +2,9 @@ package it.unibo.oop.bounce.obstacles;
 
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
+import com.badlogic.gdx.maps.tiled.TiledMapTileSet;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
@@ -39,10 +42,12 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	private static final int PUMPER = 11;
 	private static final int END_BLOCK = 13;
 	private Fixture fixture;
+	private final TiledMapTileSet tileSet;
 
 	public TypeDefinerImpl(PlayScreen playscreen, float x, float y, MapObject object) {
 		super(playscreen, x, y, object);
-		// getFixture().setUserData(this);
+		final TiledMap map = playscreen.getMap();
+		tileSet = map.getTileSets().getTileSet("tileset");
 	}
 
 	@Override
@@ -56,7 +61,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 		if (shapeType == RECTANGLE) {
 			final Rectangle rect = ((RectangleMapObject) getObject()).getRectangle();
 			bdf.position.set(rect.getX() + rect.getWidth() / 2, rect.getY() + rect.getHeight() / 2);
-			body = world.createBody(bdf);
+			body = getPlayScreen().getWorld().createBody(bdf);
 			shape.setAsBox(rect.getWidth() / 2, rect.getHeight() / 2);
 			if (obstacleId == BLOCK) {
 				fixDef.filter.categoryBits = Manager.BLOCK_ID;
@@ -110,7 +115,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 		}else if(shapeType==POLYGON) {
 			final Polygon polygon = ((PolygonMapObject) getObject()).getPolygon();
 	        bdf.position.set(polygon.getX(),polygon.getY());
-	    	body=world.createBody(bdf);
+	    	body=getPlayScreen().getWorld().createBody(bdf);
 	    	shape.setAsBox(polygon.getScaleX(),polygon.getScaleY());
 	    	if(obstacleId==CHECKPOINT){
 	    		fixDef.filter.categoryBits=Manager.CHECKPOINT_ID;
@@ -130,10 +135,19 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 		return body;
 	}
 	
-	public void setCategoryFilter(final int filterID) {
+	public final void setCategoryFilter(final int filterID) {
         final Filter filter = new Filter();
         filter.categoryBits = (short) filterID;
         fixture.setFilterData(filter);
+    }
+	
+	public final TiledMapTileLayer.Cell cell() {
+        final TiledMapTileLayer layer = (TiledMapTileLayer) getPlayScreen().getMap().getLayers().get(1);
+        return layer.getCell((int) (body.getPosition().x ),
+                (int) (body.getPosition().y));
+    }
+	public TiledMapTileSet getTileSet() {
+        return tileSet;
     }
 
 	@Override
