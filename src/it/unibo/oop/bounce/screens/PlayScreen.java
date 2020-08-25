@@ -43,8 +43,8 @@ public class PlayScreen implements Screen {
 	public static final int X_AXIS = 128;
 	public static final int Y_AXIS = 128;
 	public static final float FREQUENCY = (float) 1/60;
-	public static final int VEL_ITERETION = 1;
-	public static final int POS_ITERETION = 1;
+	public static final int VEL_ITERATION = 1;
+	public static final int POS_ITERATION = 1;
 	
 	
 	public PlayScreen(Bounce game) {
@@ -82,7 +82,7 @@ public void show() {
 	
 
 	public void update(float delta) {
-		world.step(FREQUENCY, VEL_ITERETION,POS_ITERETION);
+		world.step(FREQUENCY, VEL_ITERATION,POS_ITERATION);
 		hud.update(delta);
 		player.update(delta);
 		gameCam.position.x=player.getBody().getPosition().x;

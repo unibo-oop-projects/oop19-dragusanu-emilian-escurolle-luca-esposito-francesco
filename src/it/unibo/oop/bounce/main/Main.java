@@ -8,7 +8,7 @@ import it.unibo.oop.bounce.game.Bounce;
 public final class Main {
 
 	private Main() {
-	}
+		}
 	
 	//creare classe per tutte le costanti
 	public static void main(final String[] args) {
