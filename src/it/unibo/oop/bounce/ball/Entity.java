@@ -9,11 +9,11 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 public abstract class Entity {
 	
-	protected World world;
+	private World world;
 	private PlayScreen playscreen;
 	
 	private boolean isTaken;
-	//protected Body body;
+	protected Body body;
 	private MapObject object;
 	private Vector2 placement;
 	private int ballShapeType;
@@ -49,9 +49,9 @@ public abstract class Entity {
         return playscreen;
     }
 	
-//	public Body getBody(){
-//		return body;
-//	}
+	public Body getBody(){
+		return body;
+	}
 	
 	public World getWorld(){
 		return world;
@@ -65,7 +65,7 @@ public abstract class Entity {
 		return placement;
 	}
 	
-	public final void destroyEntity(final Body body) {
+	public final void destroyEntity() {
 		world.destroyBody(body);
 		taken();
 	}

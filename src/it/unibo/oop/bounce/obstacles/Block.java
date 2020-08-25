@@ -30,7 +30,7 @@ public class Block implements Obstacles  {
 	
 	public Block(PlayScreen playscreen, float x, float y, MapObject rObject) {
 //		
-		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
+		final TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
 		typeDef.setEntity(1,4);
 		typeDef.setCategoryFilter(Manager.BLOCK_ID);
         fixture = typeDef.getFixture();

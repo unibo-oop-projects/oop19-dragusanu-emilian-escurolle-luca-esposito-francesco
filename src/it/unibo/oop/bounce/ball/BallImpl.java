@@ -8,6 +8,7 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.MassData;
 
 import it.unibo.oop.bounce.obstacles.Obstacles;
+import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Entity;
 import it.unibo.oop.bounce.manager.Manager;
@@ -32,7 +33,7 @@ public class BallImpl extends Entity implements Ball {
 	private boolean getBig;
 	private boolean getSmall;
 	private boolean dead;
-	private Body body;
+	private final Hud hud;
 //	private MassData mass;	
 	//private int lifes=3;
 	//private final Hud hud; chiedi con francesco
@@ -41,35 +42,34 @@ public class BallImpl extends Entity implements Ball {
 	
 	private boolean isRolling;
 
-	public BallImpl(PlayScreen playscreen, float x, float y) {
+	public BallImpl(final PlayScreen playscreen, final float x, final float y) {
 		super(playscreen, x, y);
-		rolling=false;
-		getBig=false;
-		getSmall=true;
-		dead=false;
-		jumping=false;
-		currentState=State.STANDING;
-		previousState=State.STANDING;;
-		size=State.SMALL;
-		
-		//hud=sceen.getHud();
-		//assetmanager
-		
+		rolling = false;
+		getBig = false;
+		getSmall = true;
+		dead = false;
+		jumping = false;
+		currentState = State.STANDING;
+		previousState = State.STANDING;
+		size = State.SMALL;
+		hud = playscreen.getHud();
+		// assetmanager
+
 	}
 
 	@Override // DRAGU
 	public Body getBody() {
-		return body;
+		return this.body;
 	}
-	
+
 	@Override
-	public final void setEntity(int SHAPETYPE, int SHAPET ) {
-		
+	public final void setEntity(final int shapet, final int shapetype) {
+
 		final BodyDef setEnt = new BodyDef();
-		setEnt.position.set(X_POS,Y_POS);
+		setEnt.position.set(X_POS, Y_POS);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
-		body=getWorld().createBody(setEnt);
-		final FixtureDef fixDef= new FixtureDef();
+		body = getWorld().createBody(setEnt);
+		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
 
 		shape.setRadius(SMALL_RADIUS);
@@ -83,24 +83,29 @@ public class BallImpl extends Entity implements Ball {
 	}
 	
 	public void bigBall() {
-//		final Vector2 position = body.getPosition();
-//		final Vector2 movSpeed = body.getLinearVelocity();
- 		
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
+		getWorld().destroyBody(body);
 		
 		
 		this.size=State.BIG;
-		getWorld().destroyBody(body);
+		
 		
 		final BodyDef setEnt = new BodyDef();
-		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
-		
+		setEnt.position.set(position);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
+		setEnt.linearVelocity.set(movSpeed);
 		body = getWorld().createBody(setEnt);
+		
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
 		shape.setRadius(BIG_RADIUS);
-		
+		shape.setPosition(new Vector2(0, 0));
 		fixDef.shape = shape;
+		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
+		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
+				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
+		
 		body.createFixture(fixDef).setUserData(this);
 	}
 
@@ -122,6 +127,10 @@ public class BallImpl extends Entity implements Ball {
 		shape.setRadius(SMALL_RADIUS);
 		
 		fixDef.shape = shape;
+		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
+		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
+				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
+		
 		
 		//fixtures
 		//body.createFixture(fixDef);

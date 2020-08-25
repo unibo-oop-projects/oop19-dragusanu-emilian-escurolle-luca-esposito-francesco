@@ -2,6 +2,7 @@ package it.unibo.oop.bounce.obstacles;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.World;
@@ -11,12 +12,15 @@ import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
+
 public class Ring implements Obstacles {
 	private final Hud hud;
 	private Fixture fixture;
 	private final TypeDefinerImpl typeDef;
 	private World world;
 	public boolean touched = false;
+	private static final int RING = 16;
+	private final Body body;
 
 	public Ring(PlayScreen playscreen, float x, float y, MapObject rObject) {
 		typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
@@ -25,6 +29,7 @@ public class Ring implements Obstacles {
         fixture = typeDef.getFixture();
         fixture.setUserData(this);
         typeDef.getBody().setActive(true);
+        body=typeDef.getBody();
         this.world = playscreen.getWorld();
         //fixture.setUserData(this);
 //		final FixtureDef fixDef = new FixtureDef();
@@ -37,7 +42,8 @@ public class Ring implements Obstacles {
 	public void onCollide(final Ball ball) {
 		Gdx.app.log("Ring", "Touched");
 		touched=true;
-		world.destroyBody(typeDef.getBody());
+		//typeDef.cell().setTile(typeDef.getTileSet().getTile(RING));
+		typeDef.getWorld().destroyBody(body);
 		//typeDef.getBody().setActive(false);
 		
 	}
