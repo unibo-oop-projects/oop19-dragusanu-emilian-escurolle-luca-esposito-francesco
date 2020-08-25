@@ -20,7 +20,7 @@ public class BallImpl extends Entity implements Ball {
 	private State size;
 	private final int SHAPE = 0;
 	
-	public static final int X_POS = 128;
+	public static final int X_POS = 3920;
 	public static final int Y_POS = 64;
 	public float RESPAWN_X=X_POS;
 	public float RESPAWN_Y=Y_POS;
@@ -32,6 +32,7 @@ public class BallImpl extends Entity implements Ball {
 	private boolean getBig;
 	private boolean getSmall;
 	private boolean dead;
+	private Body body;
 //	private MassData mass;	
 	//private int lifes=3;
 	//private final Hud hud; chiedi con francesco
@@ -72,9 +73,11 @@ public class BallImpl extends Entity implements Ball {
 		final CircleShape shape = new CircleShape();
 
 		shape.setRadius(SMALL_RADIUS);
-		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
-		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID |Manager.DEFLATER_ID |Manager.END_BLOCK_ID| Manager.FINISH_BLOCK_ID| Manager.LIFE_ID| Manager.PUMPER_ID| Manager.RING_ID| Manager.THORN_ID;
 		fixDef.shape = shape;
+		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
+		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
+				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
+		
 
 		body.createFixture(fixDef).setUserData(this);
 	}

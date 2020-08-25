@@ -23,7 +23,7 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class TypeDefinerImpl extends Entity implements TypeDefiner {
 
-	private Body body2;
+	private Body body;
 	private final int RECTANGLE = 1;
 	// private final int CIRCLE=2;
 	// private final int ELLIPSE=3;
@@ -84,7 +84,6 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 			fixDef.shape = shape;
 
 			fixture=body.createFixture(fixDef);
-			body2 = body;
 	    	
 //		}else if(shapeType==CIRCLE) {
 //			final Circle circle = ((CircleMapObject) getObject()).getCircle();
@@ -122,14 +121,13 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	    	}
 	    	fixDef.shape=shape;
 	    	fixture=body.createFixture(fixDef);
-	    	body2=body;
 		}
 //			
 //		}
 		
 	}
 	public Body getBody() {
-		return body2;
+		return body;
 	}
 	
 	public void setCategoryFilter(final int filterID) {
@@ -137,10 +135,12 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
         filter.categoryBits = (short) filterID;
         fixture.setFilterData(filter);
     }
-	
+
+	@Override
 	public Fixture getFixture() {
-        return fixture;
-    }
+		
+		return fixture;
+	}
 
 
 }
