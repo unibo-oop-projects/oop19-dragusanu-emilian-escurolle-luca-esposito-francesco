@@ -36,45 +36,45 @@ public class PlayScreenTest {
 
     }
 
-//    @Test
-//    public void testTimeStep() {
-//        assertNotNull(playscreen.TIME_STEP);
-//    }
-//    
-//    @Test
-//    public void testUpdate() {
-//        Gdx.app.postRunnable(new Runnable() {
-//            public void run() {
-//        assertNotNull(playscreen.getCamera());
-//        assertNotNull( playscreen.getMap());
-//            }
-//        });
-//    }
-//    
-//    @Test
-//    public void testGetWorld() {
-//        Gdx.app.postRunnable(new Runnable() {
-//            public void run() {
-//        assertNotNull(playscreen.getWorld());
-//            }
-//        });
-//    }
-//    
-//    @Test
-//    public void testGetMap() {
-//        Gdx.app.postRunnable(new Runnable() {
-//            public void run() {
-//        assertNotNull(playscreen.getMap());
-//            }
-//        });
-//    }
-//    
-//    @Test
-//    public void testGetMarioController() {
-//        Gdx.app.postRunnable(new Runnable() {
-//            public void run() {
-//        assertNotNull(playscreen.getMarioController());
-//    }
-//});
-//    }
+    @Test
+    public void testTimeStep() {
+        assertNotNull(playscreen.FREQUENCY);
+    }
+    
+    @Test
+    public void testUpdate() {
+        Gdx.app.postRunnable(new Runnable() {
+            public void run() {
+        assertNotNull(playscreen.getCamera());
+        assertNotNull( playscreen.getMap());
+            }
+        });
+    }
+    
+    @Test
+    public void testGetWorld() {
+        Gdx.app.postRunnable(new Runnable() {
+            public void run() {
+        assertNotNull(playscreen.getWorld());
+            }
+        });
+    }
+    
+    @Test
+    public void testGetMap() {
+        Gdx.app.postRunnable(new Runnable() {
+            public void run() {
+        assertNotNull(playscreen.getMap());
+            }
+        });
+    }
+    
+    @Test
+    public void testGetMarioController() {
+        Gdx.app.postRunnable(new Runnable() {
+            public void run() {
+        assertNotNull(playscreen.getMarioController());
+    }
+});
+    }
 }
