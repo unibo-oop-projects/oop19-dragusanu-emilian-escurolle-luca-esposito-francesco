@@ -1,6 +1,6 @@
 package it.unibo.oop.bounce.test;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.*;
 
 import org.junit.*;
 
@@ -70,10 +70,10 @@ public class PlayScreenTest {
     }
     
     @Test
-    public void testGetMarioController() {
+    public void testGetPlayer() {
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
-        assertNotNull(playscreen.getMarioController());
+        assertNotNull(playscreen.getPlayer());
     }
 });
     }

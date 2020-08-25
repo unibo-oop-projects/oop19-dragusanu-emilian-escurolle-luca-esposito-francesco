@@ -136,7 +136,13 @@ public void show() {
 		return map;
 	}
 
-
+	public OrthographicCamera getCamera() {
+        return this.gameCam;
+    }
+	
+	public MovementImpl getPlayer() {
+        return player;
+    }
 	@Override
 	public void resume() {
 
