@@ -27,9 +27,9 @@ public class Pumper implements Obstacles{
 
 	@Override
 	public void onCollide(final Ball ball)  {
-		//ball.getBody().setActive(false);
-		Gdx.app.log("ball", "collide");
 		
+		Gdx.app.log("ball", "collide");
+		ball.big();
 		
 	}
 

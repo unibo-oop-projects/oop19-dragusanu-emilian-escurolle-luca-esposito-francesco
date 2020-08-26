@@ -93,12 +93,8 @@ public class BallImpl extends Entity implements Ball {
 	public void bigBall() {
 		final Vector2 position = body.getPosition();
 		final Vector2 movSpeed = body.getLinearVelocity();
-		for (final Fixture fixture : body.getFixtureList()) {
-            final Filter filter = fixture.getFilterData();
-            filter.maskBits = Manager.BLOCK_ID ;
-            fixture.setFilterData(filter);
-        }
-		destroyEntity();
+		
+		getWorld().destroyBody(body);
 		
 		
 		this.size=State.BIG;
@@ -145,9 +141,6 @@ public class BallImpl extends Entity implements Ball {
 		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
 				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
 		
-		
-		//fixtures
-		//body.createFixture(fixDef);
 		this.body.createFixture(fixDef).setUserData(this);
 	}
 	
@@ -249,6 +242,9 @@ public class BallImpl extends Entity implements Ball {
 		if (body.getPosition().x <= -0.01f) {
             body.setTransform(body.getPosition().x + 0.01f, body.getPosition().y, 0);
             body.setLinearVelocity(new Vector2(0, 0));
+		}
+		if (getBig) {
+			setBig(true);
 		}
 		setState();
 	}

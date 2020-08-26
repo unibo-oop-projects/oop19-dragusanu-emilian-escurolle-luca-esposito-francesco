@@ -7,6 +7,7 @@ public enum State {
 	JUMPING,
 	DYING,
 	BIG,
-	SMALL;
+	SMALL,
+	GROWING;
 	
 }
