@@ -29,4 +29,6 @@ public class Deflater implements Obstacles{
 		
 	}
 
+
+
 }

@@ -60,6 +60,8 @@ public class HalfBlock implements Obstacles  {
 		
 	}
 
+
+
 //	@Override
 //	public void setEntity() {
 //		final Rectangle rect = ((RectangleMapObject) getObject()).getRectangle();

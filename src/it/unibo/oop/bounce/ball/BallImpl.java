@@ -4,6 +4,8 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.Filter;
+import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.MassData;
 
@@ -11,6 +13,7 @@ import it.unibo.oop.bounce.obstacles.Obstacles;
 import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
 import it.unibo.oop.bounce.ball.Entity;
+import it.unibo.oop.bounce.game.Bounce;
 import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.manager.State;
 
@@ -34,6 +37,9 @@ public class BallImpl extends Entity implements Ball {
 	private boolean getSmall;
 	private boolean dead;
 	private final Hud hud;
+	private Bounce game;
+	private PlayScreen playscreen;
+
 //	private MassData mass;	
 	//private int lifes=3;
 	//private final Hud hud; chiedi con francesco
@@ -42,7 +48,7 @@ public class BallImpl extends Entity implements Ball {
 	
 	private boolean isRolling;
 
-	public BallImpl(final PlayScreen playscreen, final float x, final float y) {
+	public BallImpl(final PlayScreen playscreen, final float x, final float y, final Bounce game) {
 		super(playscreen, x, y);
 		rolling = false;
 		getBig = false;
@@ -53,6 +59,9 @@ public class BallImpl extends Entity implements Ball {
 		previousState = State.STANDING;
 		size = State.SMALL;
 		hud = playscreen.getHud();
+		this.game=game;
+		this.playscreen=playscreen;
+		
 		// assetmanager
 
 	}
@@ -64,15 +73,14 @@ public class BallImpl extends Entity implements Ball {
 
 	@Override
 	public final void setEntity(final int shapet, final int shapetype) {
-
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(X_POS, Y_POS);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
 		body = getWorld().createBody(setEnt);
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
-
 		shape.setRadius(SMALL_RADIUS);
+		
 		fixDef.shape = shape;
 		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
 		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
@@ -85,7 +93,12 @@ public class BallImpl extends Entity implements Ball {
 	public void bigBall() {
 		final Vector2 position = body.getPosition();
 		final Vector2 movSpeed = body.getLinearVelocity();
-		getWorld().destroyBody(body);
+		for (final Fixture fixture : body.getFixtureList()) {
+            final Filter filter = fixture.getFilterData();
+            filter.maskBits = Manager.BLOCK_ID ;
+            fixture.setFilterData(filter);
+        }
+		destroyEntity();
 		
 		
 		this.size=State.BIG;
@@ -111,17 +124,18 @@ public class BallImpl extends Entity implements Ball {
 
 	public void smallBall() {
 		
-		final Vector2 position = body.getPosition();
-		final Vector2 movSpeed = body.getLinearVelocity();
+		final Vector2 position = this.body.getPosition();
+		final Vector2 movSpeed = this.body.getLinearVelocity();
 		
 		this.size=State.SMALL;
-		getWorld().destroyBody(body);
+		
+		getWorld().destroyBody(this.body);
 		
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
 		
 		setEnt.type = BodyDef.BodyType.DynamicBody;
-		body = getWorld().createBody(setEnt);
+		this.body = getWorld().createBody(setEnt);
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
 		shape.setRadius(SMALL_RADIUS);
@@ -134,7 +148,7 @@ public class BallImpl extends Entity implements Ball {
 		
 		//fixtures
 		//body.createFixture(fixDef);
-		body.createFixture(fixDef).setUserData(this);
+		this.body.createFixture(fixDef).setUserData(this);
 	}
 	
 
@@ -151,7 +165,7 @@ public class BallImpl extends Entity implements Ball {
 	}
 
 	@Override // DRAGU
-	public void setBig(boolean value) {
+	public void setBig(final boolean value) {
 		bigBall();
 	}
 
@@ -165,7 +179,7 @@ public class BallImpl extends Entity implements Ball {
 	@Override 
 	public void jump() {
 		if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
-			body.applyLinearImpulse(new Vector2(0,110), body.getLocalCenter(), true);
+			this.body.applyLinearImpulse(new Vector2(0,110), this.body.getLocalCenter(), true);
 		}
 	}
 
@@ -173,9 +187,9 @@ public class BallImpl extends Entity implements Ball {
 	public void movement(final float speed) {
 		this.rolling = true;
 		if (speed > 0) {
-                body.applyLinearImpulse(new Vector2(speed, 0), body.getWorldCenter(), true);
+                this.body.applyLinearImpulse(new Vector2(speed, 0), this.body.getWorldCenter(), true);
         } else {
-                body.applyLinearImpulse(new Vector2(speed, 0), body.getWorldCenter(), true);
+                this.body.applyLinearImpulse(new Vector2(speed, 0), this.body.getWorldCenter(), true);
         }
 	}
 
@@ -221,7 +235,7 @@ public class BallImpl extends Entity implements Ball {
 			this.currentState=State.JUMPING;
 		else if(body.getLinearVelocity().y <0) {
 			this.currentState=State.FALLING;
-			body.applyLinearImpulse(new Vector2(0,-10000), body.getLocalCenter(), true);
+			this.body.applyLinearImpulse(new Vector2(0,-10000), this.body.getLocalCenter(), true);
 		}
 		else if(body.getLinearVelocity().x !=0)
 			this.currentState= State.ROLLING;
@@ -231,7 +245,11 @@ public class BallImpl extends Entity implements Ball {
 	
 
 	@Override
-	public void update(float dt) {
+	public void update(final float dt) {
+		if (body.getPosition().x <= -0.01f) {
+            body.setTransform(body.getPosition().x + 0.01f, body.getPosition().y, 0);
+            body.setLinearVelocity(new Vector2(0, 0));
+		}
 		setState();
 	}
 

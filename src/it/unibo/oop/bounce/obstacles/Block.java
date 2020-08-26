@@ -59,6 +59,7 @@ public class Block implements Obstacles  {
 		
 	}
 
+
 //	@Override
 //	public void setEntity() {
 //		final Rectangle rect = ((RectangleMapObject) getObject()).getRectangle();
