@@ -8,7 +8,6 @@ import com.badlogic.gdx.physics.box2d.Manifold;
 
 import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.obstacles.Obstacles;
-import it.unibo.oop.bounce.obstacles.*;
 
 public class CollisionImpl implements ContactListener {
 
@@ -68,9 +67,9 @@ public class CollisionImpl implements ContactListener {
 			break;
 		case Manager.BOUNCE_ID | Manager.FINISH_BLOCK_ID:
 			if (fixtureB.getFilterData().categoryBits == Manager.FINISH_BLOCK_ID) {
-				((FinishBlock) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
+				((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
 			} else {
-				((FinishBlock) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
+				((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
 			}
 			break;
 		case Manager.BOUNCE_ID | Manager.HALFBLOCK:
@@ -79,14 +78,6 @@ public class CollisionImpl implements ContactListener {
 			break;
 		}
 	}
-//	private void contact(Fixture fixtureA, Fixture fixtureB) {
-//		if (fixtureA.getFilterData().categoryBits == Manager.BOUNCE_ID) {
-//            ((Obstacles) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
-//        } else {
-//            ((Obstacles) fixtureB.getUserData()).onCollide((Ball) fixtureA.getUserData());
-//        }
-//    	
-//	}
 
 	@Override
 	public void endContact(final Contact collision) {

@@ -6,17 +6,13 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.physics.box2d.Body;
 
 public class MovementImpl implements Movement {
-	
+
 	private final Ball ball;
 	private final BallView ballView;
 	private boolean blockBall;
-	private final static float ROLLING = 10000f;
-	
-	
+	private static final float ROLLING = 10000f;
 
-
-
-	public MovementImpl(final Ball ball,final BallView ballView) {
+	public MovementImpl(final Ball ball, final BallView ballView) {
 		this.ball = ball;
 		this.ballView = ballView;
 		this.ballView.setBall(this.ball);
@@ -24,45 +20,44 @@ public class MovementImpl implements Movement {
 	}
 
 	@Override
-	public Body getBody() {
+	public final Body getBody() {
 		return this.ball.getBody();
-	}
-	
-	@Override
-	public void update(float dt) {
-		handleInput();
-		ball.update(dt);
-		ballView.update(dt);
-		
-		
 	}
 
 	@Override
-	public void draw(final Batch batch) {
+	public final void update(final float dt) {
+		handleInput();
+		ball.update(dt);
+		ballView.update(dt);
+
+	}
+
+	@Override
+	public final void draw(final Batch batch) {
 		ballView.draw(batch);
 	}
 
 	@Override
-	public void setBlockBall() {
+	public final void setBlockBall() {
 		this.blockBall = true;
 	}
-	
+
 	private void handleInput() {
-		if(!ball.isDead() && !blockBall) {
-			if(Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+		if (!ball.isDead() && !blockBall) {
+			if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
 				ball.jump();
-				
+
 			}
-			if(Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+			if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
 				ball.movement(ROLLING);
-			
+
 			}
-			if(Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+			if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
 				ball.movement(-ROLLING);
 			}
 		}
 	}
-	
+
 	final boolean isLocked() {
 		return this.blockBall;
 	}

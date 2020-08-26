@@ -9,29 +9,21 @@ import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
-public class EndBlock implements Obstacles{
-	//private final Hud hud;
-	private PlayScreen playScreen;
+public class EndBlock implements Obstacles {
+	
 	private Fixture fixture;
+	private static final int TYPE = 13;
 
 	public EndBlock(final PlayScreen playscreen, final float x, final float y, final MapObject rObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
-		typeDef.setEntity(1, 13);
+		typeDef.setEntity(1, TYPE);
 		typeDef.setCategoryFilter(Manager.END_BLOCK_ID);
-        fixture = typeDef.getFixture();
-        fixture.setUserData(this);
-//		final FixtureDef fixDef = new FixtureDef();
-//		fixDef.filter.categoryBits=Manager.END_BLOCK_ID;
-//		fixDef.filter.maskBits=Manager.BOUNCE_ID;
-		//hud = playscreen.getHud();
-		playScreen = playscreen;
+		fixture = typeDef.getFixture();
+		fixture.setUserData(this);
 	}
 
 	@Override
 	public void onCollide(final Ball ball) {
-		// bisogna richiamare la funzione per endgame
-
 	}
-
 
 }

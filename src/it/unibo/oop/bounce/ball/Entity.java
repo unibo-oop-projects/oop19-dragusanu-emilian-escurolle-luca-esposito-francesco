@@ -11,7 +11,7 @@ public abstract class Entity {
 	
 	private World world;
 	private PlayScreen playscreen;
-	
+
 	private boolean isTaken;
 	protected Body body;
 	private MapObject object;
@@ -19,66 +19,59 @@ public abstract class Entity {
 	private int ballShapeType;
 	private int shapeType;
 	private int obstacleId;
-	
-	
-	protected static final float RADIUS = 42 ;
-	
-	public Entity (final PlayScreen playscreen, final float x, final float y) {
+
+	public Entity(final PlayScreen playscreen, final float x, final float y) {
 		this.playscreen = playscreen;
-        this.world = playscreen.getWorld();
-        this.placement = new Vector2(x, y);
-        //toDestroy = false;
-        isTaken = false;
-        setEntity(ballShapeType, ballShapeType);
+		this.world = playscreen.getWorld();
+		this.placement = new Vector2(x, y);
+		// toDestroy = false;
+		isTaken = false;
+		setEntity(ballShapeType, ballShapeType);
 	}
-	
+
 	public Entity(final PlayScreen playscreen, final float x, final float y, final MapObject object) {
 		this.playscreen = playscreen;
-        this.world = playscreen.getWorld();
-        this.placement = new Vector2(x, y);
-        this.object = object;
-        //toDestroy = false;
-        isTaken = false;
-        setEntity(shapeType, obstacleId);
-    }
+		this.world = playscreen.getWorld();
+		this.placement = new Vector2(x, y);
+		this.object = object;
+		// toDestroy = false;
+		isTaken = false;
+		setEntity(shapeType, obstacleId);
+	}
 
-	
 	public abstract void setEntity(int shape, int obstacleId);
-	
-	public PlayScreen getPlayScreen(){
-        return playscreen;
-    }
-	
-	public Body getBody(){
+
+	public final PlayScreen getPlayScreen() {
+		return playscreen;
+	}
+
+	public Body getBody() {
 		return body;
 	}
-	
-	public World getWorld(){
+
+	public final World getWorld() {
 		return world;
 	}
-	
-	public MapObject getObject(){
+
+	public final MapObject getObject() {
 		return object;
 	}
-	
-	public Vector2 getPlacement() {
+
+	public final Vector2 getPlacement() {
 		return placement;
 	}
-	
+
 	public final void destroyEntity() {
 		world.destroyBody(body);
 		taken();
 	}
-	
-	public void taken() {
-		isTaken=true;
+
+	public final void taken() {
+		isTaken = true;
 	}
-	
-	public boolean getTaken() {
+
+	public final boolean getTaken() {
 		return isTaken;
 	}
 
-
-	
-	
 }

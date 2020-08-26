@@ -9,15 +9,15 @@ import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
 public abstract class Animations extends Sprite {
-	
+
 	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");
 
 	protected Body body;
-	
+
 	protected TextureRegion ballStand;
-	
+
 	protected Array<TextureRegion> frames;
-	
+
 	protected float radius = 42;
 	protected float stateTimer;
 	private static final int BOUNDS_WIDTH = 90;
@@ -25,17 +25,16 @@ public abstract class Animations extends Sprite {
 	private static final int WIDTH = 120;
 	private static final int HEIGHT = 120;
 	private static final int PIXEL = 120;
-	
+
 	public Animations() {
 	}
 
-
 	public Animations(final String nameRegion) {
-		setRegion(new TextureRegion(atlas.findRegion(nameRegion),0,0,WIDTH,HEIGHT));
-		setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT); 
+		setRegion(new TextureRegion(atlas.findRegion(nameRegion), 0, 0, WIDTH, HEIGHT));
+		setBounds(0, 0, BOUNDS_WIDTH, BOUNDS_HEIGHT);
 	}
-	
-	public Animation setAnimation(final int startFrame, final int endFrame, final String animationName,
+
+	public final Animation setAnimation(final int startFrame, final int endFrame, final String animationName,
             final int height, final int width) {
         final float duration = 0.1f;
         frames = new Array<>();
@@ -45,11 +44,11 @@ public abstract class Animations extends Sprite {
         return new Animation(duration, frames);
 	}
 	
-	public void cleanFrames() {
+	public final void cleanFrames() {
 		frames.clear();
 	}
 	
-	public void dispose() {
+	public final void dispose() {
 		atlas.dispose();
 	}
 	

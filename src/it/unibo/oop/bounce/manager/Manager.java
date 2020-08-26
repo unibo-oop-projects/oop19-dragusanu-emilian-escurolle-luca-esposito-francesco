@@ -9,21 +9,20 @@ import com.badlogic.gdx.utils.Disposable;
 import it.unibo.oop.bounce.game.Bounce;
 
 public class Manager implements Disposable {
-	
+
 	private final AssetManager assetManager;
 	public static Manager managerInstance;
 	public Bounce bounce;
 	private int level = 1;
 	public static Music music;
 	private static Preferences preferences;
-	
+
 	public static final int X_RESOLUTION = 1200;
 	public static final int Y_RESOLUTION = 624;
-	
-	
+
 	public static final int MOVE_X_PIXEL = 700;
 	public static final int MOVE_X_PIXEL_CLOSE = 700;
-	
+
 	public static final int MOVE_Y_PIXEL_PLAY = 480;
 	public static final int MOVE_Y_PIXEL_SOUND_ON = 480;
 	public static final int MOVE_Y_PIXEL_SETTING = 300;
@@ -31,12 +30,12 @@ public class Manager implements Disposable {
 	public static final int MOVE_Y_PIXEL_EXIT = 100;
 	public static final int MOVE_Y_PIXEL_CLOSE = 0;
 	public static final int CENTER_FOR_BUTTON = 723;
-	
+
 	public static final int POS_X_PIXEL = 900;
 	public static final int POS_Y_PIXEL = 0;
-	
+
 	public static final float DURATION = 0.5f;
-	
+
 	public static final int NOTHING_ID = 0;
 	public static final int BLOCK_ID = 1;
 	public static final int BOUNCE_ID = 2;
@@ -49,46 +48,43 @@ public class Manager implements Disposable {
 	public static final int FINISH_BLOCK_ID = 256;
 	public static final int END_BLOCK_ID = 512;
 	public static final int HALFBLOCK = 1024;
-	
-	
-	
-	
+
 	public Manager(final Bounce bounce) {
 		this.bounce = bounce;
-		if(managerInstance == null) {
+		if (managerInstance == null) {
 			managerInstance = this;
 		}
 		assetManager = new AssetManager();
 		preferences = Gdx.app.getPreferences("setting");
 		loadEffects();
 	}
-	
+
 	private void loadEffects() {
 		music = (Music) Gdx.audio.newMusic(Gdx.files.internal("audio/World_Music.mp3"));
 		assetManager.finishLoading();
 	}
 
-	
-
 	public final AssetManager getAssetManager() {
 		return assetManager;
 	}
 
-
-
-	public void dispose() {
+	public final void dispose() {
 		assetManager.dispose();
 	}
-	public Preferences getSetting() {
+
+	public final Preferences getSetting() {
 		return preferences;
 	}
-	public boolean getDisableAudio() {
+
+	public final boolean getDisableAudio() {
 		return preferences.getBoolean("disableMusic");
 	}
-	public int getLevel() {
-		return level ;
+
+	public final int getLevel() {
+		return level;
 	}
-	public int setLevel() {
+
+	public final int setLevel() {
 		return this.level++;
 	}
 }
