@@ -2,7 +2,8 @@ package it.unibo.oop.bounce.test;
 
 import static org.junit.Assert.*;
 
-import org.junit.*;
+import org.junit.Before;
+import org.junit.Test;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
@@ -13,11 +14,11 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 
 public class PlayScreenTest {
-    private static PlayScreen playscreen;
-    private static Bounce game;
+    private PlayScreen playscreen;
+    private Bounce game;
 
-    //@Before
-    static void setUp() throws Exception {
+    @Before
+    public void setUp() throws Exception {
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
         //config.disableAudio = true;
         LwjglApplication app = new LwjglApplication(new Bounce(), config);
@@ -53,7 +54,8 @@ public class PlayScreenTest {
     public void testGetWorld() {
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
-        assertNotNull(playscreen.getWorld());
+            	assertNotNull(playscreen);
+            	assertNotNull(playscreen.getWorld());
             }
         });
     }
