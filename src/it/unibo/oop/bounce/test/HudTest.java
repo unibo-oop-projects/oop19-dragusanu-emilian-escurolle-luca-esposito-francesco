@@ -15,7 +15,7 @@ import it.unibo.oop.bounce.screens.Hud;
 public class HudTest {
     private Hud hud;
     private Bounce game;
-
+    //ciao
 
     @Before
     public void setUp() throws Exception {

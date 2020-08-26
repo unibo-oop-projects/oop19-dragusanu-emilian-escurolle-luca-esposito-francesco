@@ -58,6 +58,9 @@ public class BallImplTest {
 				assertFalse(ball.isBig());
 				ball.setBig();
 				assertTrue(ball.isBig());
+				assertFalse(ball.isSmall());
+				ball.setSmall();
+				assertTrue(ball.isSmall());
 			}
 		});
 	}

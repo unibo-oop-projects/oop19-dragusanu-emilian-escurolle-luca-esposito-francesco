@@ -1,7 +1,8 @@
 package it.unibo.oop.bounce.test;
 
-import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.*;
 
+import org.junit.Before;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -17,11 +18,11 @@ public class WinScreenTest {
     private WinScreen winscreen;
     private Bounce game;
 
-    @BeforeAll
+    @Before
     public void setUp() throws Exception {
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
         config.disableAudio = true;
-        LwjglApplication a = new LwjglApplication(new Bounce(), config);
+        LwjglApplication app = new LwjglApplication(new Bounce(), config);
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
                 game = new Bounce();
