@@ -29,4 +29,5 @@ public class Life implements Obstacles{
 		
 	}
 
+
 }

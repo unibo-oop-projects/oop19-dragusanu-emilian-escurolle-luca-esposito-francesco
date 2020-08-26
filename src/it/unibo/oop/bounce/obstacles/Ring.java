@@ -53,5 +53,5 @@ public class Ring implements Obstacles {
 			typeDef.getBody().setActive(false);
 		}
 	}
-	
+
 }

@@ -41,6 +41,7 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	private static final int DEFLATER = 12;
 	private static final int PUMPER = 11;
 	private static final int END_BLOCK = 13;
+	private static final int HALFBLOCK = 14;
 	private Fixture fixture;
 	private final TiledMapTileSet tileSet;
 
@@ -122,6 +123,9 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
 	    	}else if(obstacleId==LIFE){
 	    		fixDef.filter.categoryBits=Manager.LIFE_ID;
+	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+	    	}else if(obstacleId==HALFBLOCK) {
+	    		fixDef.filter.categoryBits=Manager.HALFBLOCK;
 	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
 	    	}
 	    	fixDef.shape=shape;

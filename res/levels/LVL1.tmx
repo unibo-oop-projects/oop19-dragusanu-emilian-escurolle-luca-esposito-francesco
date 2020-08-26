@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.2" tiledversion="1.3.4" orientation="orthogonal" renderorder="right-down" width="125" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="142">
+<map version="1.2" tiledversion="1.3.5" orientation="orthogonal" renderorder="right-down" width="125" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="17" nextobjectid="142">
  <tileset firstgid="1" name="background" tilewidth="32" tileheight="32" tilecount="1" columns="1">
   <image source="../sprites/SHEETs/background.png" width="32" height="32"/>
  </tileset>
@@ -219,7 +219,6 @@
   <object id="85" x="3242.01" y="147.053" width="3.95652" height="10.9565"/>
   <object id="86" x="3240.97" y="148.096" width="1.08696" height="9.91304"/>
   <object id="87" x="3238.97" y="151.053" width="1.98889" height="2.98889"/>
-  <object id="140" x="294" y="189.818" width="3.09091" height="9.09091"/>
  </objectgroup>
  <objectgroup id="9" name="Life">
   <object id="124" x="2513.82" y="63.5455">
@@ -229,4 +228,8 @@
  <objectgroup id="12" name="Finish">
   <object id="133" x="3936" y="224" width="64" height="32"/>
  </objectgroup>
+ <objectgroup id="13" name="HalfBlock"/>
+ <objectgroup id="14" name="Pumper"/>
+ <objectgroup id="15" name="Deflatter"/>
+ <objectgroup id="16" name="EndBlock"/>
 </map>

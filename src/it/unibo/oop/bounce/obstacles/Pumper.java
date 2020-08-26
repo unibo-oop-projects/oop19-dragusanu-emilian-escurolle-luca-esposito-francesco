@@ -1,5 +1,6 @@
 package it.unibo.oop.bounce.obstacles;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
@@ -11,6 +12,7 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 public class Pumper implements Obstacles{
 
 	private Fixture fixture;
+
 	
 	public Pumper(PlayScreen playscreen, float x, float y, MapObject rObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
@@ -24,9 +26,12 @@ public class Pumper implements Obstacles{
 	}
 
 	@Override
-	public void onCollide(Ball ball) {
-		// TODO Auto-generated method stub
+	public void onCollide(final Ball ball)  {
+		
+		Gdx.app.log("ball", "collide");
+		ball.big();
 		
 	}
+
 
 }

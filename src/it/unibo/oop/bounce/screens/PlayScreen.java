@@ -89,23 +89,26 @@ public final void show() {
     gamePort = new FitViewport(Bounce.V_WIDTH * GAMEPPM, Bounce.V_HEIGHT * GAMEPPM, gameCam);
     hud = new Hud(game.batch);
 
-    map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel() + ".tmx");
-    mapRenderer = new OrthogonalTiledMapRenderer(map, SCALE);
-    gameCam.position.set(gamePort.getWorldWidth() / 2, gamePort.getWorldHeight() / 2, 0);
-    world = new World((new Vector2(0, -GRAVITY)), true);
-    b2dr = new Box2DDebugRenderer();
-    player = new MovementImpl(new BallImpl(this, X_AXIS, Y_AXIS), new BallViewImpl());
-    world.setContactListener(new CollisionImpl());
+    
+    map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel()+".tmx");
+    mapRenderer = new OrthogonalTiledMapRenderer(map,SCALE);
+    gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
+    this.world= new World((new Vector2 (0,-GRAVITY)),true);
+    b2dr= new Box2DDebugRenderer();
+    player = new MovementImpl(new BallImpl(this,X_AXIS,Y_AXIS,this.game), new BallViewImpl());
+    this.world.setContactListener(new CollisionImpl());
+    
+    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this,this.game);
 
-    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this, this.game);
     oci.createObstacles();
 
 }
 
 	
 
-	public final void update(final float delta) {
-		world.step(FREQUENCY, VEL_ITERATION, POS_ITERATION);
+	public void update(float delta) {
+		this.world.step(FREQUENCY, VEL_ITERATION,POS_ITERATION);
+
 		hud.update(delta);
 		player.update(delta);
 		gameCam.position.x = player.getBody().getPosition().x;
@@ -151,8 +154,9 @@ public final void show() {
 		return atlas;
 	}
 	
-	public final World getWorld() {
-		return world;
+	public World getWorld() {
+		return this.world;
+
 	}
 	
 	public final TiledMap getMap() {

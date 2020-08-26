@@ -48,4 +48,6 @@ public class FinishBlock  implements Obstacles{
 		
 	}
 
+
+
 }
