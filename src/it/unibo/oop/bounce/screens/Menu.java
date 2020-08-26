@@ -78,7 +78,7 @@ public class Menu extends Game implements Screen {
 			}
 		});
 
-		movePlay = new MoveToAction(); // Add dynamic movement effects to button
+		movePlay = new MoveToAction(); // Aggiunge movimento al bottone
 		// settiamo dove si deve spostare con l'animazione
 		movePlay.setPosition(+Manager.MOVE_X_PIXEL, Manager.MOVE_Y_PIXEL_PLAY);
 		movePlay.setDuration(Manager.DURATION);
@@ -102,7 +102,7 @@ public class Menu extends Game implements Screen {
 			}
 		});
 
-		moveSetting = new MoveToAction(); // Add dynamic movement effects to button
+		moveSetting = new MoveToAction(); // Aggiunge movimento al bottone
 
 		moveSetting.setPosition(+Manager.MOVE_X_PIXEL, Manager.MOVE_Y_PIXEL_SETTING);
 		moveSetting.setDuration(Manager.DURATION);
@@ -126,7 +126,7 @@ public class Menu extends Game implements Screen {
 			}
 		});
 
-		moveExit = new MoveToAction(); // Add dynamic movement effects to button
+		moveExit = new MoveToAction(); // Aggiunge movimento al bottone
 
 		moveExit.setPosition(+Manager.CENTER_FOR_BUTTON, Manager.MOVE_Y_PIXEL_EXIT);
 		moveExit.setDuration(Manager.DURATION);

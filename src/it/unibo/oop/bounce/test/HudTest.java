@@ -14,8 +14,8 @@ import it.unibo.oop.bounce.screens.Hud;
 
 public class HudTest {
     private Hud hud;
-    Bounce game;
-    
+    private Bounce game;
+
 
     @Before
     public void setUp() throws Exception {
@@ -24,8 +24,8 @@ public class HudTest {
         LwjglApplication a = new LwjglApplication(new Bounce(), config);
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
-                game= new Bounce();
-                hud= new Hud(game.batch);
+                game = new Bounce();
+                hud = new Hud(game.batch);
             }
         });
     }

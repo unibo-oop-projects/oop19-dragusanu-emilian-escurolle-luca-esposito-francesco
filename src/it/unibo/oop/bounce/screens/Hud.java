@@ -20,7 +20,7 @@ public class Hud {
 	/**
 	 * Stage.
 	 */
-	public Stage stage;
+	Stage stage;
 	private Viewport viewport;
 	
 	private final Image lifeImage;
@@ -33,20 +33,20 @@ public class Hud {
 	/**
 	 * Ring in gioco.
 	 */
-	public int ringCounter = 6;
-	public int lifeCounter = 3;
+	private int ringCounter = 6;
+	private int lifeCounter = 3;
 	
-	public static final int  IMAGE_LIFE_PAD_RIGHT = 1100;
-	public static final int  LIFE_PAD_RIGHT = 1010;
-	public static final int  IMAGE_RING_PAD_RIGHT = 300;
-	public static final int  RING_PAD_RIGHT = 215;
-	public static final int  LABEL_LIFE_PAD_RIGHT = 950;
-	public static final int  LABEL_RING_PAD_RIGHT = 160;
-	public static final int PAD_10 = 10;
-	public static final int PAD_30 = 30;
-	public static final int PAD_40 = 40;
-	public static final int SIZE_X = 18;
-	public static final int SIZE_Y = 32;
+	private static final int  IMAGE_LIFE_PAD_RIGHT = 1100;
+	private static final int  LIFE_PAD_RIGHT = 1010;
+	private static final int  IMAGE_RING_PAD_RIGHT = 300;
+	private static final int  RING_PAD_RIGHT = 215;
+	private static final int  LABEL_LIFE_PAD_RIGHT = 950;
+	private static final int  LABEL_RING_PAD_RIGHT = 160;
+	private static final int PAD_10 = 10;
+	private static final int PAD_30 = 30;
+	private static final int PAD_40 = 40;
+	private static final int SIZE_X = 18;
+	private static final int SIZE_Y = 32;
 	
 	
 	

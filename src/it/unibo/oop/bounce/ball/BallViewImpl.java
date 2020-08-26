@@ -16,6 +16,8 @@ public class BallViewImpl extends Animations implements BallView {
 	
 	private static final int BOUNDS_WIDTH = 22;
 	private static final int BOUNDS_HEIGHT = 22;
+	private static final int BIG_BOUNDS_WIDTH = 34;
+	private static final int BIG_BOUNDS_HEIGHT = 34;
 
 	public State currentState;
 	public State previousState;
@@ -25,12 +27,15 @@ public class BallViewImpl extends Animations implements BallView {
 	private float stateTimer;
 	private Ball ball;
 	private boolean rollingRight;
+	private boolean isGrown = false;
 	
 	public BallViewImpl() {
 		rollingRight= false;
 		ballStand = new TextureRegion(atlas.findRegion("Animation_light_ball-1"),0,0,120,120);
 		rollingBall = setAnimation(0,4,"Animation_light_ball-1",120,120);
-		setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT);
+		if(!isGrown) {
+			setBounds(0,0,BOUNDS_WIDTH,BOUNDS_HEIGHT);
+		} else setBounds(0,0,BIG_BOUNDS_WIDTH,BIG_BOUNDS_HEIGHT);
 	}
 	
 	 private TextureRegion setSprite(final float delta) {
@@ -76,9 +81,10 @@ public class BallViewImpl extends Animations implements BallView {
 		 case ROLLING:
 			 region = rollingBall.getKeyFrame(stateTimer,true);
 			 break;
-//		 case GROWING: //La pallina si setta grande,e la funzione che dice che può crescere diventa false
-//			 setBounds(0,0,BIG_BOUNDS_WIDTH,BIG_BOUNDS_HEIGHT);
-//			 ball.setGROWING_UP(false);
+		 case GROWING: //La pallina si setta grande,e la funzione che dice che può crescere diventa false
+			 isGrown = true;
+			 //setBounds(0,0,BIG_BOUNDS_WIDTH,BIG_BOUNDS_HEIGHT);
+			// ball.setGROWING_UP(false);
 		 case FALLING:
 		 case STANDING:
 		 default:
