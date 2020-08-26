@@ -4,70 +4,56 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.CircleShape;
-import com.badlogic.gdx.physics.box2d.Filter;
-import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
-import com.badlogic.gdx.physics.box2d.MassData;
 
-import it.unibo.oop.bounce.obstacles.Obstacles;
 import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
-import it.unibo.oop.bounce.ball.Entity;
 import it.unibo.oop.bounce.game.Bounce;
 import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.manager.State;
 
 public class BallImpl extends Entity implements Ball {
-
-	private State currentState;
-	private final State previousState;
-	private State size;
-	private final int SHAPE = 0;
 	
-	public static final int X_POS = 1100;
-	public static final int Y_POS = 64;
-	public float RESPAWN_X=X_POS;
-	public float RESPAWN_Y=Y_POS;
-	private static float SMALL_RADIUS=11;
-	private static float BIG_RADIUS=17;
-	private int radius;
+	private State currentState;
+	private State size;
+
+
+	private static final int X_POS = 128;
+	private static final int Y_POS = 64;
+	private float respawnX = X_POS;
+	private float respawnY = Y_POS;
+	private static final float SIZE = 110;
+	private static final float SIZE2 = -10000;
+	private static final float SIZE3 = -0.01f;
+	private static final float SIZE4 = 0.01f;
+	private static final float SMALLRADIUS = 11;
+	private static final float BIGRADIUS = 17;
+
 	private boolean rolling;
 	private boolean jumping;
 	private boolean getBig;
 	private boolean getSmall;
-	private boolean dead;
 	private final Hud hud;
 	private Bounce game;
 	private PlayScreen playscreen;
 
-//	private MassData mass;	
-	//private int lifes=3;
-	//private final Hud hud; chiedi con francesco
-	
-
-	
-	private boolean isRolling;
 
 	public BallImpl(final PlayScreen playscreen, final float x, final float y, final Bounce game) {
 		super(playscreen, x, y);
 		rolling = false;
 		getBig = false;
 		getSmall = true;
-		dead = false;
-		jumping = false;
+		setJumping(false);
 		currentState = State.STANDING;
-		previousState = State.STANDING;
 		size = State.SMALL;
 		hud = playscreen.getHud();
-		this.game=game;
-		this.playscreen=playscreen;
-		
-		// assetmanager
+		this.setGame(game);
+		this.setPlayscreen(playscreen);
 
 	}
 
-	@Override // DRAGU
-	public Body getBody() {
+	@Override
+	public final Body getBody() {
 		return this.body;
 	}
 
@@ -79,205 +65,213 @@ public class BallImpl extends Entity implements Ball {
 		body = getWorld().createBody(setEnt);
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(SMALL_RADIUS);
-		
+		shape.setRadius(SMALLRADIUS);
+
 		fixDef.shape = shape;
 		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
 		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
 				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
-		
 
 		body.createFixture(fixDef).setUserData(this);
 	}
-	
-	public void bigBall() {
+
+	public final void bigBall() {
 		final Vector2 position = body.getPosition();
 		final Vector2 movSpeed = body.getLinearVelocity();
-		
+
 		getWorld().destroyBody(body);
-		
-		
-		this.size=State.BIG;
-		
-		
+
+		this.size = State.BIG;
+
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(position);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
 		setEnt.linearVelocity.set(movSpeed);
 		body = getWorld().createBody(setEnt);
-		
+
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(BIG_RADIUS);
+		shape.setRadius(BIGRADIUS);
 		shape.setPosition(new Vector2(0, 0));
 		fixDef.shape = shape;
 		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
 		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
 				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
-		
+
 		body.createFixture(fixDef).setUserData(this);
 	}
 
-	public void smallBall() {
-		
+	public final void smallBall() {
+
 		final Vector2 position = body.getPosition();
 		final Vector2 movSpeed = body.getLinearVelocity();
-		
+
 		getWorld().destroyBody(body);
-		
-		
-		this.size=State.SMALL;
-		
-		
+
+		this.size = State.SMALL;
+
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(position);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
 		setEnt.linearVelocity.set(movSpeed);
 		body = getWorld().createBody(setEnt);
-		
+
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
-		shape.setRadius(SMALL_RADIUS);
+		shape.setRadius(SMALLRADIUS);
 		shape.setPosition(new Vector2(0, 0));
 		fixDef.shape = shape;
 		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
 		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
 				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
-		
+
 		body.createFixture(fixDef).setUserData(this);
 	}
-	
 
-	@Override // DRAGU
-	public boolean isBig() {
-		// TODO Auto-generated method stub
+	@Override
+	public final boolean isBig() {
+		if (this.size == State.BIG) {
+			return true;
+		}
 		return false;
-	}
-
-	@Override // DRAGU
-	public boolean isDead() {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override // DRAGU
-	public void setBig() {
-		bigBall();
 	}
 	
 	@Override
-	public void setSmall() {
+	public final boolean isSmall() {
+		if (this.size == State.SMALL) {
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public final boolean isDead() {
+		return false;
+	}
+
+	@Override
+	public final void setBig() {
+		bigBall();
+	}
+
+	@Override
+	public final void setSmall() {
 		smallBall();
 	}
 
-	@Override // DRAGU
-	public void big() {
-		getBig=true;
-		getSmall=false;
-		
-	}
-	
 	@Override
-	public void small() {
+	public final void big() {
+		getBig = true;
+		getSmall = false;
+
+	}
+
+	@Override
+	public final void small() {
 		getSmall = true;
 		getBig = false;
 
 	}
 
-	@Override 
-	public void jump() {
-		if (this.currentState != State.JUMPING && this.currentState != State.FALLING && this.currentState != State.DYING ) {
-			this.body.applyLinearImpulse(new Vector2(0,110), this.body.getLocalCenter(), true);
+	@Override
+	public final void jump() {
+		if (this.currentState != State.JUMPING && this.currentState != State.FALLING
+				&& this.currentState != State.DYING) {
+			this.body.applyLinearImpulse(new Vector2(0, SIZE), this.body.getLocalCenter(), true);
 		}
 	}
 
-	@Override 
-	public void movement(final float speed) {
+	@Override
+	public final void movement(final float speed) {
 		this.rolling = true;
 		if (speed > 0) {
-                this.body.applyLinearImpulse(new Vector2(speed, 0), this.body.getWorldCenter(), true);
-        } else {
-                this.body.applyLinearImpulse(new Vector2(speed, 0), this.body.getWorldCenter(), true);
-        }
+			this.body.applyLinearImpulse(new Vector2(speed, 0), this.body.getWorldCenter(), true);
+		} else {
+			this.body.applyLinearImpulse(new Vector2(speed, 0), this.body.getWorldCenter(), true);
+		}
 	}
 
 	@Override
-	public boolean isRolling() {
+	public final boolean isRolling() {
 		return this.rolling;
 	}
 
-	
-
 	@Override
-	public Vector2 getPosition() {
+	public final Vector2 getPosition() {
 		return this.body.getPosition();
 	}
 
-	
 	@Override
-	public State getState() {
+	public final State getState() {
 		return this.currentState;
 	}
-	
+
 	private void setState() {
-//		if(dead||this.lifes<=0) {
-//			dead=true;
-//			this.state= State.DYING;
-//			this.lifes--;
-//			//scegliere se far andare verso il basso o esplosione
-//		}else if (this.state==State.DYING||this.lifes>0 ) {
-//			smallBall();
-//			dead=false;
-//			this.state= State.STANDING;
-//		}/*else if (Big) {
-//			
-//		}*/
-		if(body.getLinearVelocity().y >0)
-			this.currentState=State.JUMPING;
-		else if(body.getLinearVelocity().y <0) {
-			this.currentState=State.FALLING;
-			this.body.applyLinearImpulse(new Vector2(0,-10000), this.body.getLocalCenter(), true);
+
+		if (body.getLinearVelocity().y > 0) {
+			this.currentState = State.JUMPING;
+		} else if (body.getLinearVelocity().y < 0) {
+			this.currentState = State.FALLING;
+			this.body.applyLinearImpulse(new Vector2(0, SIZE2), this.body.getLocalCenter(), true);
+		} else if (body.getLinearVelocity().x != 0) {
+			this.currentState = State.ROLLING;
+		} else {
+			this.currentState = State.STANDING;
 		}
-		else if(body.getLinearVelocity().x !=0)
-			this.currentState= State.ROLLING;
-		
-		else this.currentState= State.STANDING;
 	}
-	
 
 	@Override
-	public void update(final float dt) {
-		if (body.getPosition().x <= -0.01f) {
-            body.setTransform(body.getPosition().x + 0.01f, body.getPosition().y, 0);
-            body.setLinearVelocity(new Vector2(0, 0));
+	public final void update(final float dt) {
+		if (body.getPosition().x <= SIZE3) {
+			body.setTransform(body.getPosition().x + SIZE4, body.getPosition().y, 0);
+			body.setLinearVelocity(new Vector2(0, 0));
 		}
 		if (getBig) {
 			setBig();
-		}
-		else if(getSmall) {
+		} else if (getSmall) {
 			setSmall();
 		}
 		setState();
 	}
 
-	
-
 	@Override
-	public void setRespawnX(float X) {
-		RESPAWN_X=X;
+	public final void setRespawnX(final float x) {
+		respawnX = x;
 	}
 
 	@Override
-	public void setRespawnY(float Y) {
-		RESPAWN_Y=Y;
-		
+	public final void setRespawnY(final float y) {
+		respawnY = y;
+
 	}
 
-	
+	public final PlayScreen getPlayscreen() {
+		return playscreen;
+	}
 
+	public final void setPlayscreen(final PlayScreen playscreen) {
+		this.playscreen = playscreen;
+	}
 
-	
-	
-	
+	public final Bounce getGame() {
+		return game;
+	}
+
+	public final void setGame(final Bounce game) {
+		this.game = game;
+	}
+
+	public final Hud getHud() {
+		return hud;
+	}
+
+	public final boolean isJumping() {
+		return jumping;
+	}
+
+	public final void setJumping(final boolean jumping) {
+		this.jumping = jumping;
+	}
+
 
 }

@@ -1,34 +1,30 @@
 package it.unibo.oop.bounce.obstacles;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.physics.box2d.Fixture;
-import com.badlogic.gdx.physics.box2d.FixtureDef;
 
 import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
-public class Deflater implements Obstacles{
+public class Deflater implements Obstacles {
 	
 	private Fixture fixture;
+	private static final int TYPE = 12;
 
-	public Deflater(PlayScreen playscreen, float x, float y, MapObject rObject) {
+	public Deflater(final PlayScreen playscreen, final float x, final float y, final MapObject rObject) {
 		TypeDefinerImpl typeDef = new TypeDefinerImpl(playscreen, x, y, rObject);
-		typeDef.setEntity(1,12);
+		typeDef.setEntity(1, TYPE);
 		typeDef.setCategoryFilter(Manager.DEFLATER_ID);
-        fixture = typeDef.getFixture();
-        fixture.setUserData(this);
-//		final FixtureDef fixDef = new FixtureDef();
-//		fixDef.filter.categoryBits=Manager.DEFLATER_ID;
-//		fixDef.filter.maskBits=Manager.BOUNCE_ID;
+		fixture = typeDef.getFixture();
+		fixture.setUserData(this);
 	}
 
 	@Override
-	public void onCollide(Ball ball) {
+	public final void onCollide(final Ball ball) {
+		Gdx.app.log("collision", "Deflater");
 		ball.small();
-		
 	}
-
-
 
 }
