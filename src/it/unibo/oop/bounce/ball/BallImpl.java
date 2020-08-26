@@ -120,28 +120,31 @@ public class BallImpl extends Entity implements Ball {
 
 	public void smallBall() {
 		
-		final Vector2 position = this.body.getPosition();
-		final Vector2 movSpeed = this.body.getLinearVelocity();
+		final Vector2 position = body.getPosition();
+		final Vector2 movSpeed = body.getLinearVelocity();
+		
+		getWorld().destroyBody(body);
+		
 		
 		this.size=State.SMALL;
 		
-		getWorld().destroyBody(this.body);
 		
 		final BodyDef setEnt = new BodyDef();
-		setEnt.position.set(RESPAWN_X,RESPAWN_Y);
-		
+		setEnt.position.set(position);
 		setEnt.type = BodyDef.BodyType.DynamicBody;
-		this.body = getWorld().createBody(setEnt);
+		setEnt.linearVelocity.set(movSpeed);
+		body = getWorld().createBody(setEnt);
+		
 		final FixtureDef fixDef = new FixtureDef();
 		final CircleShape shape = new CircleShape();
 		shape.setRadius(SMALL_RADIUS);
-		
+		shape.setPosition(new Vector2(0, 0));
 		fixDef.shape = shape;
 		fixDef.filter.categoryBits = Manager.BOUNCE_ID;
 		fixDef.filter.maskBits = Manager.BLOCK_ID | Manager.CHECKPOINT_ID | Manager.DEFLATER_ID | Manager.END_BLOCK_ID
 				| Manager.FINISH_BLOCK_ID | Manager.LIFE_ID | Manager.PUMPER_ID | Manager.RING_ID | Manager.THORN_ID;
 		
-		this.body.createFixture(fixDef).setUserData(this);
+		body.createFixture(fixDef).setUserData(this);
 	}
 	
 
@@ -158,8 +161,13 @@ public class BallImpl extends Entity implements Ball {
 	}
 
 	@Override // DRAGU
-	public void setBig(final boolean value) {
+	public void setBig() {
 		bigBall();
+	}
+	
+	@Override
+	public void setSmall() {
+		smallBall();
 	}
 
 	@Override // DRAGU
@@ -167,6 +175,13 @@ public class BallImpl extends Entity implements Ball {
 		getBig=true;
 		getSmall=false;
 		
+	}
+	
+	@Override
+	public void small() {
+		getSmall = true;
+		getBig = false;
+
 	}
 
 	@Override 
@@ -192,21 +207,14 @@ public class BallImpl extends Entity implements Ball {
 	}
 
 	
-	
 
-	@Override // DRAGU
-	public void hit(Obstacles obstacle) {
-		//TO DO after enemies
-		
-	}
-
-	@Override // DRAGU
+	@Override
 	public Vector2 getPosition() {
 		return this.body.getPosition();
 	}
 
 	
-	@Override // DRAG
+	@Override
 	public State getState() {
 		return this.currentState;
 	}
@@ -244,10 +252,15 @@ public class BallImpl extends Entity implements Ball {
             body.setLinearVelocity(new Vector2(0, 0));
 		}
 		if (getBig) {
-			setBig(true);
+			setBig();
+		}
+		else if(getSmall) {
+			setSmall();
 		}
 		setState();
 	}
+
+	
 
 	@Override
 	public void setRespawnX(float X) {
@@ -259,6 +272,8 @@ public class BallImpl extends Entity implements Ball {
 		RESPAWN_Y=Y;
 		
 	}
+
+	
 
 
 	

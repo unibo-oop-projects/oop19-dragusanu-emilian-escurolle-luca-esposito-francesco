@@ -25,7 +25,7 @@ public class Deflater implements Obstacles{
 
 	@Override
 	public void onCollide(Ball ball) {
-		// TODO Auto-generated method stub
+		ball.small();
 		
 	}
 

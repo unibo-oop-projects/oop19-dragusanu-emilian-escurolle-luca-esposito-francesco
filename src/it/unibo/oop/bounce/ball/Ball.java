@@ -18,7 +18,9 @@ public interface Ball {
 	
 	boolean isDead();
 	
-	void setBig(boolean value);
+	void setBig();
+	
+	void setSmall();
 	
 	void bigBall();
 	
@@ -26,21 +28,21 @@ public interface Ball {
 	
 	void big();
 	
+	void small();
+	
 	void jump();
 	
 	void movement(float direction);
 	
-	boolean isRolling();// DX positive 
+	boolean isRolling();
 	
 	void update(float dt);
 	
-	void hit(Obstacles obstacle);
-	
 	Vector2 getPosition();
 	
-	void setRespawnX(float X);
+	void setRespawnX(float x);
 	
-	void setRespawnY(float Y);
+	void setRespawnY(float y);
 
 	
 
