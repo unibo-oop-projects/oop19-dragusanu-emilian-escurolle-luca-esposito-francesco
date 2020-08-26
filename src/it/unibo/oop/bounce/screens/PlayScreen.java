@@ -155,7 +155,7 @@ public final void show() {
 	}
 	
 	public final World getWorld() {
-		return this.world;
+		return world;
 
 	}
 	
