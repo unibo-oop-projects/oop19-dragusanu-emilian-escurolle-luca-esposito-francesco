@@ -13,14 +13,14 @@ import it.unibo.oop.bounce.screens.PlayScreen;
 
 
 public class PlayScreenTest {
-    private PlayScreen playscreen;
-    private Bounce game;
+    private static PlayScreen playscreen;
+    private static Bounce game;
 
     //@Before
-    public void setUp() throws Exception {
+    static void setUp() throws Exception {
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
         //config.disableAudio = true;
-        LwjglApplication a = new LwjglApplication(new Bounce(), config);
+        LwjglApplication app = new LwjglApplication(new Bounce(), config);
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
                 game = new Bounce();
@@ -31,8 +31,8 @@ public class PlayScreenTest {
 
     @Test
     public void testIterations() {
-        assertNotNull(playscreen.VEL_ITERATION);
-        assertNotNull(playscreen.POS_ITERATION);
+        assertNotNull(PlayScreen.VEL_ITERATION);
+        assertNotNull(PlayScreen.POS_ITERATION);
 
     }
 
@@ -40,17 +40,15 @@ public class PlayScreenTest {
     public void testTimeStep() {
         assertNotNull(playscreen.FREQUENCY);
     }
-    
     @Test
     public void testUpdate() {
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
         assertNotNull(playscreen.getCamera());
-        assertNotNull( playscreen.getMap());
+        assertNotNull(playscreen.getMap());
             }
         });
     }
-    
     @Test
     public void testGetWorld() {
         Gdx.app.postRunnable(new Runnable() {
@@ -59,7 +57,6 @@ public class PlayScreenTest {
             }
         });
     }
-    
     @Test
     public void testGetMap() {
         Gdx.app.postRunnable(new Runnable() {
@@ -68,7 +65,6 @@ public class PlayScreenTest {
             }
         });
     }
-    
     @Test
     public void testGetPlayer() {
         Gdx.app.postRunnable(new Runnable() {

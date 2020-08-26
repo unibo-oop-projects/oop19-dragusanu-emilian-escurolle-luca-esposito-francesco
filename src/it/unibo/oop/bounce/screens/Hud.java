@@ -17,16 +17,22 @@ import it.unibo.oop.bounce.game.Bounce;
 
 public class Hud {
 	
+	/**
+	 * Stage.
+	 */
 	public Stage stage;
 	private Viewport viewport;
 	
 	private final Image lifeImage;
 	private final Image ringImage;
 	
-	Label lifeImageLabel;
-	Label ringImageLabel;
-	Label lifeLabel;
-	Label ringLabel;
+	private Label lifeImageLabel;
+	private Label ringImageLabel;
+	private Label lifeLabel;
+	private Label ringLabel;
+	/**
+	 * Ring in gioco.
+	 */
 	public int ringCounter = 6;
 	public int lifeCounter = 3;
 	
@@ -44,24 +50,23 @@ public class Hud {
 	
 	
 	
-	public Hud(SpriteBatch sb) {
+	public Hud(final SpriteBatch sb) {
 		lifeImage = new Image();
 		lifeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("sprites/Lifes_Ball1.png"))));
-		
+
 		ringImage = new Image();
 		ringImage.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture("sprites/Bar_Ring.png"))));
-		
-		viewport = new FitViewport(Bounce.V_WIDTH,Bounce.V_HEIGHT,new OrthographicCamera());
-		stage = new Stage(viewport,sb);
-		
+
+		viewport = new FitViewport(Bounce.V_WIDTH, Bounce.V_HEIGHT, new OrthographicCamera());
+		stage = new Stage(viewport, sb);
+
 		Table table = new Table();
 		table.top();		
 		table.setFillParent(true);
-		
-		lifeImageLabel = new Label(" LIVES : ",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		ringImageLabel = new Label(" RINGS : ",new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		lifeLabel = new Label(String.format("X %d", lifeCounter), new Label.LabelStyle(new BitmapFont(),Color.WHITE));
-		ringLabel = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(),Color.WHITE));
+		lifeImageLabel = new Label(" LIVES : ", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		ringImageLabel = new Label(" RINGS : ", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		lifeLabel = new Label(String.format("X %d", lifeCounter), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		ringLabel = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		table.add(lifeImageLabel).expandX().padTop(PAD_10).padRight(IMAGE_LIFE_PAD_RIGHT);
 		table.row();
 		table.add(lifeImage).expandX().padTop(-PAD_30).padRight(LIFE_PAD_RIGHT);
@@ -77,28 +82,28 @@ public class Hud {
 		stage.addActor(table);
 	}
 
-	public void dispose() {
+	public final void dispose() {
 		stage.dispose();
-		
+
 	}
 	
-	public void lessLives() {
+	public final void lessLives() {
 		lifeCounter = getLifeCounter() - 1;	
 	}
 
-	public int getLifeCounter() {
+	public final int getLifeCounter() {
 		return lifeCounter;
 	}
 	
-	public void lessRings() {
-		ringCounter= getRingCounter() -1;
-		ringLabel  = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(),Color.WHITE));
+	public final void lessRings() {
+		ringCounter = getRingCounter() - 1;
+		ringLabel  = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		}
 	
-	public int getRingCounter() {
+	public final int getRingCounter() {
 		return ringCounter;
 	}
 
-	public void update(float delta) {
+	public void update(final float delta) {
 	}
 }

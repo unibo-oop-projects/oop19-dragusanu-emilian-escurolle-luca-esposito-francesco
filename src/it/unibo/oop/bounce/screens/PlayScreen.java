@@ -37,13 +37,38 @@ public class PlayScreen implements Screen {
 	private Box2DDebugRenderer b2dr;
 	
 	private MovementImpl player;
-	public static final float GAMEPPM = (float)0.4;
+	/**
+	 * Scala i pixel del gioco.
+	 */
+	
+	public static final float GAMEPPM = (float) 0.4;
+	/**
+	 * Scala del gioco.
+	 */
 	public static final float SCALE = 1;
-	public static final int GRAVITY = 43;
-	public static final int X_AXIS = 128;
-	public static final int Y_AXIS = 128;
-	public static final float FREQUENCY = (float) 1/60;
+	/**
+	 * Gravità impostata nel gioco.
+	 */
+	public static final int GRAVITY = 40;
+	/**
+	 * Asse X.
+	 */
+	public static final int X_AXIS = 0;
+	/**
+	 *Asse Y.
+	 */
+	public static final int Y_AXIS = 0;
+	/**
+	 * Frequenza. //GUARDARE QUIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII*************************************
+	 */
+	public static final float FREQUENCY = (float) 1 / 60;
+	/**
+	 * Velocità.
+	 */
 	public static final int VEL_ITERATION = 1;
+	/**
+	 * Posizione.
+	 */
 	public static final int POS_ITERATION = 1;
 	
 	
@@ -51,51 +76,49 @@ public class PlayScreen implements Screen {
 		this.game = game;
 		this.manager = Manager.managerInstance;
 
-		if(this.manager.getDisableAudio()) {
+		if (this.manager.getDisableAudio()) {
 			Manager.music.play();
 		//NON WORKA
-		
 		} 
 
 	}
-        
 
 @Override
-public void show() {
+public final void show() {
 	gameCam = new OrthographicCamera();
-    gamePort = new FitViewport(Bounce.V_WIDTH*GAMEPPM,Bounce.V_HEIGHT*GAMEPPM, gameCam);
+    gamePort = new FitViewport(Bounce.V_WIDTH * GAMEPPM, Bounce.V_HEIGHT * GAMEPPM, gameCam);
     hud = new Hud(game.batch);
-    
-    map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel()+".tmx");
-    mapRenderer = new OrthogonalTiledMapRenderer(map,SCALE);
-    gameCam.position.set(gamePort.getWorldWidth()/2, gamePort.getWorldHeight()/2, 0);
-    world= new World((new Vector2 (0,-GRAVITY)),true);
-    b2dr= new Box2DDebugRenderer();
-    player = new MovementImpl(new BallImpl(this,X_AXIS,Y_AXIS), new BallViewImpl());
+
+    map = new TmxMapLoader().load("levels/" + "LVL" + this.manager.getLevel() + ".tmx");
+    mapRenderer = new OrthogonalTiledMapRenderer(map, SCALE);
+    gameCam.position.set(gamePort.getWorldWidth() / 2, gamePort.getWorldHeight() / 2, 0);
+    world = new World((new Vector2(0, -GRAVITY)), true);
+    b2dr = new Box2DDebugRenderer();
+    player = new MovementImpl(new BallImpl(this, X_AXIS, Y_AXIS), new BallViewImpl());
     world.setContactListener(new CollisionImpl());
-    
-    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this,this.game);
+
+    ObstaclesCreatorImpl oci = new ObstaclesCreatorImpl(this, this.game);
     oci.createObstacles();
-   
+
 }
 
 	
 
-	public void update(float delta) {
-		world.step(FREQUENCY, VEL_ITERATION,POS_ITERATION);
+	public final void update(final float delta) {
+		world.step(FREQUENCY, VEL_ITERATION, POS_ITERATION);
 		hud.update(delta);
 		player.update(delta);
-		gameCam.position.x=player.getBody().getPosition().x;
-		if (player.getBody().getPosition().y > gamePort.getWorldHeight()/2) {
+		gameCam.position.x = player.getBody().getPosition().x;
+		if (player.getBody().getPosition().y > gamePort.getWorldHeight() / 2) {
 			gameCam.position.y = player.getBody().getPosition().y;
 		}
 		gameCam.update();
 		mapRenderer.setView(gameCam);
-		
+
 	}
 
 	@Override
-	public void dispose() {
+	public final void dispose() {
 		mapRenderer.dispose();
         map.dispose();
         hud.dispose();
@@ -103,12 +126,12 @@ public void show() {
 	}
 	
 	@Override
-	public void render(float delta){
+	public final void render(final float delta) {
 		update(delta);
-		
-		Gdx.gl.glClearColor(0, 0, 0, 1);//(red/green/blue/alpha)
+
+		Gdx.gl.glClearColor(0, 0, 0, 1); //(red/green/blue/alpha)
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		
+
 		mapRenderer.render();
 		//b2dr.render(world, gameCam.combined); 	Renderizza Le Box 2d della tiled Map, da attivare in caso di prove future per hitbox 
 		game.batch.setProjectionMatrix(hud.stage.getCamera().combined);
@@ -124,23 +147,23 @@ public void show() {
         gamePort.update(width, height);
     }
 	
-	public TextureAtlas getAtlas() {
+	public final  TextureAtlas getAtlas() {
 		return atlas;
 	}
 	
-	public World getWorld() {
+	public final World getWorld() {
 		return world;
 	}
 	
-	public TiledMap getMap() {
+	public final TiledMap getMap() {
 		return map;
 	}
 
-	public OrthographicCamera getCamera() {
+	public final OrthographicCamera getCamera() {
         return this.gameCam;
     }
 	
-	public MovementImpl getPlayer() {
+	public final MovementImpl getPlayer() {
         return player;
     }
 	@Override
@@ -157,7 +180,7 @@ public void show() {
 	}
 
 
-	public  Hud getHud() {
+	public final  Hud getHud() {
 		return hud;
 	}
 

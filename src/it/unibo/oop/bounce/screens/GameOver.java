@@ -25,17 +25,20 @@ public class GameOver implements Screen {
 	private Bounce game;
 	
 	private final Viewport viewport; 
-    private final OrthographicCamera Cam; 
+    private final OrthographicCamera cam; 
+    /**
+     * serve per settare il punto del table exit.
+     */
     public static final int EXPAND_X = 10;
-    
+
     public GameOver(final Bounce game) {
     	 this.game = game;
-         Cam = new OrthographicCamera();
-         viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), Cam);
+         cam = new OrthographicCamera();
+         viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), cam);
          stage = new Stage(viewport, new SpriteBatch());
-         
+
          final Label.LabelStyle font = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
-         
+
          final Table table = new Table();
          table.center();
          table.setFillParent(true);
@@ -48,11 +51,10 @@ public class GameOver implements Screen {
          table.row();
          table.add(exit).expandX().padTop(EXPAND_X);
          stage.addActor(table);
-    	
     }
 
 	@Override
-	public void dispose() {
+	public final void dispose() {
 		stage.dispose();
 	}
 
@@ -67,7 +69,7 @@ public class GameOver implements Screen {
 	}
 
 	@Override
-	public void render(final float delta) {
+	public final void render(final float delta) {
         if (Gdx.input.isKeyPressed(Input.Keys.ENTER)) {
             game.setScreen(new PlayScreen(game));
             this.dispose();
@@ -78,9 +80,9 @@ public class GameOver implements Screen {
 	}
 
 	@Override
-	public void resize(final int width, final int height) {
-		viewport.update(width,height);
-        Cam.update();
+	public final void resize(final int width, final int height) {
+		viewport.update(width, height);
+        cam.update();
 	}
 
 	@Override
@@ -91,7 +93,7 @@ public class GameOver implements Screen {
 	public void show() {
 	}
 	
-	public void newScreen(final Bounce game, final float x, final float y) {
+	public final void newScreen(final Bounce game, final float x, final float y) {
 		this.game = game;
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(x, y);
