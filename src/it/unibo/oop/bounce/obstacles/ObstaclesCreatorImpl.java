@@ -19,38 +19,36 @@ import it.unibo.oop.bounce.game.Bounce;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class ObstaclesCreatorImpl implements ObstaclesCreator {
-
+	
 	private final TiledMap map;
-	private final PlayScreen playscreen; 
+	private final PlayScreen playscreen;
 	private Bounce game;
 	private static final int BLOCK = 4;
 	private static final int CHECKPOINT = 5;
 	private static final int THORN = 6;
 	private static final int RING = 7;
-	private static final int LIFE  = 8;
+	private static final int LIFE = 8;
 	private static final int FINISH_BLOCK = 9;
+	private static final int HALFBLOCK = 10;
 	private static final int PUMPER = 11;
 	private static final int DEFLATER = 12;
 	private static final int END_BLOCK = 13;
-	private static final int HALFBLOCK = 10;
-	
-	
+
 	public ObstaclesCreatorImpl(final PlayScreen playscreen, final Bounce game) {
 		this.playscreen = playscreen;
-		this.map= playscreen.getMap();//Francesco
-		this.game=game;
+		this.map = playscreen.getMap();
+		this.game = game;
 	}
-	
-	
+
 	@Override
-	public void createObstacles() {
+	public final void createObstacles() {
 //		BodyDef bdef= new BodyDef();
 //	    //PolygonShape shape= new PolygonShape();
 //	    CircleShape circleShape = new CircleShape();
 //	    FixtureDef fdef= new FixtureDef();
 //	    Body body;
-		for (int i = 1; i < 13; i++) {
-			
+		for (int i = 1; i < END_BLOCK; i++) {
+
 			for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
 				final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
 				switch (i) {
@@ -63,9 +61,9 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 				case THORN:
 					new Thorn(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
-            	case DEFLATER:
-            		new Deflater(playscreen, rectangle.getX(), rectangle.getY(), rObject);
-            		break;
+				case DEFLATER:
+					new Deflater(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
 				case PUMPER:
 					new Pumper(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
@@ -75,31 +73,32 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 				case FINISH_BLOCK:
 					new FinishBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject, game);
 					break;
+				case END_BLOCK:
+					new EndBlock(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+					break;
+				default:
+					break;
 				}
-				
-//            	case END_BLOCK:
-//            		new EndBlock(playscreen, rectangle.getX(),rectangle.getY(),rObject);
+
 			}
-            
-//            
-            
 		}
-		for (int i=0; i< 13;i++) {
-			for(final MapObject obj: map.getLayers().get(i).getObjects().getByType(PolygonMapObject.class)){
+		for (int i = 0; i < END_BLOCK; i++) {
+			for (final MapObject obj : map.getLayers().get(i).getObjects().getByType(PolygonMapObject.class)) {
 				final Polygon polygon = ((PolygonMapObject) obj).getPolygon();
-				switch(i) {
+				switch (i) {
 				case CHECKPOINT:
-					new Checkpoint(playscreen, polygon.getX(),polygon.getY(),obj);
+					new Checkpoint(playscreen, polygon.getX(), polygon.getY(), obj);
 					break;
 				case LIFE:
-					new Life(playscreen, polygon.getX(),polygon.getY(),obj);
+					new Life(playscreen, polygon.getX(), polygon.getY(), obj);
 					break;
 				case HALFBLOCK:
-					new HalfBlock(playscreen, polygon.getX(), polygon.getY(),obj);
+					new HalfBlock(playscreen, polygon.getX(), polygon.getY(), obj);
+					break;
+				default:
 					break;
 				}
-            }
+			}
 		}
 	}
 }
-

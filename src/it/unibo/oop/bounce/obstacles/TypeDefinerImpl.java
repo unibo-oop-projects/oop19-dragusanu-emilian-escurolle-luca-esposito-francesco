@@ -25,12 +25,10 @@ import it.unibo.oop.bounce.manager.Manager;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class TypeDefinerImpl extends Entity implements TypeDefiner {
-
+	
 	private Body body;
-	private final int RECTANGLE = 1;
-	// private final int CIRCLE=2;
-	// private final int ELLIPSE=3;
-	private final int POLYGON = 2;
+	private static final int RECTANGLE = 1;
+	private static final int POLYGON = 2;
 	private static final int BLOCK = 4;
 	private static final int CHECKPOINT = 5;
 	private static final int THORN = 6;
@@ -45,17 +43,15 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 	private Fixture fixture;
 	private final TiledMapTileSet tileSet;
 
-	public TypeDefinerImpl(PlayScreen playscreen, float x, float y, MapObject object) {
+	public TypeDefinerImpl(final PlayScreen playscreen, final float x, final float y, final MapObject object) {
 		super(playscreen, x, y, object);
 		final TiledMap map = playscreen.getMap();
 		tileSet = map.getTileSets().getTileSet("tileset");
 	}
 
 	@Override
-	public void setEntity(int shapeType, int obstacleId) {
+	public final void setEntity(final int shapeType, final int obstacleId) {
 		final BodyDef bdf = new BodyDef();
-		// final CircleShape cShape= new CircleShape();
-
 		final PolygonShape shape = new PolygonShape();
 		final FixtureDef fixDef = new FixtureDef();
 		bdf.type = BodyDef.BodyType.StaticBody;
@@ -88,77 +84,50 @@ public class TypeDefinerImpl extends Entity implements TypeDefiner {
 				fixDef.filter.maskBits = Manager.BOUNCE_ID;
 			}
 			fixDef.shape = shape;
-
-			fixture=body.createFixture(fixDef);
-	    	
-//		}else if(shapeType==CIRCLE) {
-//			final Circle circle = ((CircleMapObject) getObject()).getCircle();
-////			bdf.position.set(circle.x+circle.radius/2, circle.y+circle.radius/2);
-////			body=world.createBody(bdf);
-////			shape.setAsBox(circle., hy);
-//			
-//	    	
-//	    	bdf.position.set(circle.x + circle.radius/2,circle.y+circle.radius/2);
-//	    	body=world.createBody(bdf);
-//	    	cShape.setRadius(circle.radius);
-//	    	fixDef.shape=cShape;
-//	    	
-//	    	
-//	    	body.createFixture(fixDef);
-//		}else if(shapeType==ELLIPSE) {
-//			final Ellipse ellipse = ((EllipseMapObject) getObject()).getEllipse();
-//			bdf.position.set(ellipse.x,ellipse.y);
-//			body=world.createBody(bdf);
-//			
-//			
-//			fixDef.shape=cShape;
-//			body.createFixture(fixDef);
-		}else if(shapeType==POLYGON) {
+			fixture = body.createFixture(fixDef);
+		} else if (shapeType == POLYGON) {
 			final Polygon polygon = ((PolygonMapObject) getObject()).getPolygon();
-	        bdf.position.set(polygon.getX(),polygon.getY());
-	    	body=getPlayScreen().getWorld().createBody(bdf);
-	    	shape.setAsBox(polygon.getScaleX(),polygon.getScaleY());
-	    	if(obstacleId==CHECKPOINT){
-	    		fixDef.filter.categoryBits=Manager.CHECKPOINT_ID;
-	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
-	    	}else if(obstacleId==LIFE){
-	    		fixDef.filter.categoryBits=Manager.LIFE_ID;
-	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
-	    	}else if(obstacleId==HALFBLOCK) {
-	    		fixDef.filter.categoryBits=Manager.HALFBLOCK;
-	    		fixDef.filter.maskBits=Manager.BOUNCE_ID;
-	    	}
-	    	fixDef.shape=shape;
-	    	fixture=body.createFixture(fixDef);
+			bdf.position.set(polygon.getX(), polygon.getY());
+			body = getPlayScreen().getWorld().createBody(bdf);
+			shape.setAsBox(polygon.getScaleX(), polygon.getScaleY());
+			if (obstacleId == CHECKPOINT) {
+				fixDef.filter.categoryBits = Manager.CHECKPOINT_ID;
+				fixDef.filter.maskBits = Manager.BOUNCE_ID;
+			} else if (obstacleId == LIFE) {
+				fixDef.filter.categoryBits = Manager.LIFE_ID;
+				fixDef.filter.maskBits = Manager.BOUNCE_ID;
+			} else if (obstacleId == HALFBLOCK) {
+				fixDef.filter.categoryBits = Manager.HALFBLOCK;
+				fixDef.filter.maskBits = Manager.BOUNCE_ID;
+			}
+			fixDef.shape = shape;
+			fixture = body.createFixture(fixDef);
 		}
-//			
-//		}
-		
 	}
-	public Body getBody() {
+
+	public final Body getBody() {
 		return body;
 	}
-	
-	public final void setCategoryFilter(final int filterID) {
-        final Filter filter = new Filter();
-        filter.categoryBits = (short) filterID;
-        fixture.setFilterData(filter);
-    }
-	
-	public final TiledMapTileLayer.Cell cell() {
-        final TiledMapTileLayer layer = (TiledMapTileLayer) getPlayScreen().getMap().getLayers().get(1);
-        return layer.getCell((int) (body.getPosition().x ),
-                (int) (body.getPosition().y));
-    }
-	public TiledMapTileSet getTileSet() {
-        return tileSet;
-    }
 
-	@Override
-	public Fixture getFixture() {
-		
-		return fixture;
+	public final void setCategoryFilter(final int filterID) {
+		final Filter filter = new Filter();
+		filter.categoryBits = (short) filterID;
+		fixture.setFilterData(filter);
 	}
 
+	public final TiledMapTileLayer.Cell cell() {
+		final TiledMapTileLayer layer = (TiledMapTileLayer) getPlayScreen().getMap().getLayers().get(1);
+		return layer.getCell((int) (body.getPosition().x), (int) (body.getPosition().y));
+	}
+
+	public final TiledMapTileSet getTileSet() {
+		return tileSet;
+	}
+
+	@Override
+	public final Fixture getFixture() {
+
+		return fixture;
+	}
 
 }
