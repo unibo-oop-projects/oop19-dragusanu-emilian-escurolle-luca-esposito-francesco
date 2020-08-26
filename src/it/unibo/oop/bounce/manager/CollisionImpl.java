@@ -73,6 +73,8 @@ public class CollisionImpl implements ContactListener {
 				((FinishBlock) fixtureA.getUserData()).onCollide((Ball) fixtureB.getUserData());
 			}
 			break;
+		case Manager.BOUNCE_ID | Manager.HALFBLOCK:
+			break;
 		default:
 			break;
 		}

@@ -24,15 +24,15 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 	private final PlayScreen playscreen; 
 	private Bounce game;
 	private static final int BLOCK = 4;
-	private static final int HALF_BLOCK = 10;
 	private static final int CHECKPOINT = 5;
 	private static final int THORN = 6;
 	private static final int RING = 7;
 	private static final int LIFE  = 8;
-	private static final int DEFLATER = 12;
-	private static final int PUMPER = 11;
 	private static final int FINISH_BLOCK = 9;
+	private static final int PUMPER = 11;
+	private static final int DEFLATER = 12;
 	private static final int END_BLOCK = 13;
+	private static final int HALFBLOCK = 10;
 	
 	
 	public ObstaclesCreatorImpl(final PlayScreen playscreen, final Bounce game) {
@@ -49,7 +49,7 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 //	    CircleShape circleShape = new CircleShape();
 //	    FixtureDef fdef= new FixtureDef();
 //	    Body body;
-		for (int i = 0; i < 10; i++) {
+		for (int i = 1; i < 13; i++) {
 			
 			for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
 				final Rectangle rectangle = ((RectangleMapObject) rObject).getRectangle();
@@ -63,9 +63,9 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 				case THORN:
 					new Thorn(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
-//            	case DEFLATER:
-//            		new Deflater(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-//            		break;
+            	case DEFLATER:
+            		new Deflater(playscreen, rectangle.getX(), rectangle.getY(), rObject);
+            		break;
 				case PUMPER:
 					new Pumper(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
@@ -93,6 +93,9 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 					break;
 				case LIFE:
 					new Life(playscreen, polygon.getX(),polygon.getY(),obj);
+					break;
+				case HALFBLOCK:
+					new HalfBlock(playscreen, polygon.getX(), polygon.getY(),obj);
 					break;
 				}
             }

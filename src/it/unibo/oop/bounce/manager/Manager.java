@@ -48,6 +48,7 @@ public class Manager implements Disposable {
 	public static final int DEFLATER_ID = 128;
 	public static final int FINISH_BLOCK_ID = 256;
 	public static final int END_BLOCK_ID = 512;
+	public static final int HALFBLOCK = 1024;
 	
 	
 	
