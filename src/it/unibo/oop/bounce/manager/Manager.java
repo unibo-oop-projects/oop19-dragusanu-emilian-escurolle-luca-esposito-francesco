@@ -9,15 +9,27 @@ import com.badlogic.gdx.utils.Disposable;
 import it.unibo.oop.bounce.game.Bounce;
 
 public class Manager implements Disposable {
-
+	
 	private final AssetManager assetManager;
+	/**
+	 * instance of the Manager class.
+	 * */
 	public static Manager managerInstance;
-	public Bounce bounce;
+	/**
+	 *  used by the constructor for setting screens.
+	 */
+	private Bounce bounce;
 	private int level = 1;
+	/**
+	 *  used for the background music.
+	 */
 	public static Music music;
 	private static Preferences preferences;
-
+	/**
+     * game screen size.
+     * */
 	public static final int X_RESOLUTION = 1200;
+	/** -.*/
 	public static final int Y_RESOLUTION = 624;
 
 	public static final int MOVE_X_PIXEL = 700;
@@ -35,18 +47,54 @@ public class Manager implements Disposable {
 	public static final int POS_Y_PIXEL = 0;
 
 	public static final float DURATION = 0.5f;
-
+	
+	/** 
+	 * bit Id used in the CollisionImpl class to get what kind of objects interact with the ball. 
+	 * */
 	public static final int NOTHING_ID = 0;
+	/** 
+	 *  Id of the block object.
+	 * */
 	public static final int BLOCK_ID = 1;
+	/** 
+	 *  Id of the ball.
+	 * */
 	public static final int BOUNCE_ID = 2;
+	/** 
+	 *  Id of the ring object.
+	 * */
 	public static final int RING_ID = 4;
+	/** 
+	 *  Id of the checkpoint object.
+	 * */
 	public static final int CHECKPOINT_ID = 8;
+	/** 
+	 *  Id of the thorn object.
+	 * */
 	public static final int THORN_ID = 16;
+	/** 
+	 *  Id of the life object.
+	 * */
 	public static final int LIFE_ID = 32;
+	/** 
+	 *  Id of the pumper object.
+	 * */
 	public static final int PUMPER_ID = 64;
+	/** 
+	 *  Id of the deflater object.
+	 * */
 	public static final int DEFLATER_ID = 128;
+	/** 
+	 *  Id of the finish block object.
+	 * */
 	public static final int FINISH_BLOCK_ID = 256;
+	/** 
+	 *  Id of the end block object.
+	 * */
 	public static final int END_BLOCK_ID = 512;
+	/** 
+	 *  Id of the half block object.
+	 * */
 	public static final int HALFBLOCK = 1024;
 
 	public Manager(final Bounce bounce) {
