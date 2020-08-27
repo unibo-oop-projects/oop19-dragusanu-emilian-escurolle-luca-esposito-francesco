@@ -59,7 +59,7 @@ public class PlayScreen implements Screen {
 	 */
 	public static final int Y_AXIS = 0;
 	/**
-	 * Frequenza. //GUARDARE QUIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII*************************************
+	 * Frequenza, quantità di tempo.
 	 */
 	public static final float FREQUENCY = (float) 1 / 60;
 	/**
