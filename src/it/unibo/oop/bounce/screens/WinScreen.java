@@ -29,7 +29,7 @@ public class WinScreen implements Screen {
     private final OrthographicCamera Cam; 
     
     public WinScreen(final Bounce game) {
-    	 this.manager = Manager.managerInstance;
+    	 manager = Manager.managerInstance;
     	 this.games = game;
          Cam = new OrthographicCamera();
          viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), Cam);

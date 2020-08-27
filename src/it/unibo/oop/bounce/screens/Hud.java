@@ -19,8 +19,8 @@ public class Hud {
 	
 	/**
 	 * Stage.
-	 */
-	Stage stage;
+	* */
+	public Stage stage;
 	private Viewport viewport;
 	
 	private final Image lifeImage;
@@ -31,10 +31,10 @@ public class Hud {
 	private Label lifeLabel;
 	private Label ringLabel;
 	/**
-	 * Ring in gioco.
-	 */
-	public static int RING_COUNTER = 6;
-	public static int LIFE_COUNTER = 3;
+	 * Number of rings in game.
+	* */
+	private int ringCounter;
+	private int lifeCounter;
 	
 	private static final int  IMAGE_LIFE_PAD_RIGHT = 1100;
 	private static final int  LIFE_PAD_RIGHT = 1010;
@@ -59,14 +59,15 @@ public class Hud {
 
 		viewport = new FitViewport(Bounce.V_WIDTH, Bounce.V_HEIGHT, new OrthographicCamera());
 		stage = new Stage(viewport, sb);
-
+		ringCounter = 6;
+		lifeCounter = 3;
 		Table table = new Table();
-		table.top();		
+		table.top();
 		table.setFillParent(true);
 		lifeImageLabel = new Label(" LIVES : ", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		ringImageLabel = new Label(" RINGS : ", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
-		lifeLabel = new Label(String.format("X %d", LIFE_COUNTER), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
-		ringLabel = new Label(String.format("X %d", RING_COUNTER), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		lifeLabel = new Label(String.format("X %d", lifeCounter), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		ringLabel = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		table.add(lifeImageLabel).expandX().padTop(PAD_10).padRight(IMAGE_LIFE_PAD_RIGHT);
 		table.row();
 		table.add(lifeImage).expandX().padTop(-PAD_30).padRight(LIFE_PAD_RIGHT);
@@ -80,6 +81,7 @@ public class Hud {
 		table.row();
 		table.add(ringLabel).expandX().padTop(-PAD_40).padRight(LABEL_RING_PAD_RIGHT);
 		stage.addActor(table);
+		
 	}
 
 	public final void dispose() {
@@ -88,20 +90,20 @@ public class Hud {
 	}
 	
 	public final void lessLives() {
-		LIFE_COUNTER --;	
+		this.lifeCounter--;	
 	}
 
 	public final int getLifeCounter() {
-		return LIFE_COUNTER;
+		return lifeCounter;
 	}
 	
 	public final void lessRings() {
-		RING_COUNTER --;
-		ringLabel  = new Label(String.format("X %d", RING_COUNTER), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		ringCounter--;
+		ringLabel  = new Label(String.format("X %d", ringCounter), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		}
 	
 	public final int getRingCounter() {
-		return RING_COUNTER;
+		return ringCounter;
 	}
 
 	public void update(final float delta) {

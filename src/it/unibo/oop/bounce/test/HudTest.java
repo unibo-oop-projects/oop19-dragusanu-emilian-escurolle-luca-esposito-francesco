@@ -3,7 +3,7 @@ package it.unibo.oop.bounce.test;
 import static org.junit.Assert.assertNotNull;
 
 import org.junit.Before;
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
@@ -15,12 +15,11 @@ import it.unibo.oop.bounce.screens.Hud;
 public class HudTest {
     private Hud hud;
     private Bounce game;
-    //ciao
 
     @Before
     public void setUp() throws Exception {
         LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
-        config.disableAudio = true;
+        //config.disableAudio = true;
         LwjglApplication a = new LwjglApplication(new Bounce(), config);
         Gdx.app.postRunnable(new Runnable() {
             public void run() {
@@ -31,13 +30,14 @@ public class HudTest {
     }
 
     @Test
-    public void testLife() {
-        Gdx.app.postRunnable(new Runnable() {
-            public void run() {
-        assertNotNull(hud.getLifeCounter());
-            }
-        });
+    public void testGetLife() {
+    	Gdx.app.postRunnable(new Runnable() {
+    		public void run() {
+    			assertNotNull(hud.getLifeCounter());
+    		}
+    	});
     }
+    
     @Test
     public void testRingCounter() {
         Gdx.app.postRunnable(new Runnable() {
