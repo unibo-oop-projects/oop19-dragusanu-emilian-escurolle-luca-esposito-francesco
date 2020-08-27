@@ -3,7 +3,6 @@ package it.unibo.oop.bounce.test;
 import static org.junit.Assert.*;
 
 import org.junit.Before;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import com.badlogic.gdx.Gdx;

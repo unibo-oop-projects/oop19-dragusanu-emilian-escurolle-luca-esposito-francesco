@@ -13,7 +13,7 @@ import it.unibo.oop.bounce.manager.State;
 public class HalfBlock implements Obstacles  {
 	
 	private Fixture fixture;
-	private static final int TYPE = 14;
+	private static final int TYPE = 10;
 	private static final float SIZE = 0.2f; 
 	
 	

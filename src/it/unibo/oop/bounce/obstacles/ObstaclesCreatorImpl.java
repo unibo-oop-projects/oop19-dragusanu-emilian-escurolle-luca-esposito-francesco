@@ -42,11 +42,6 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 
 	@Override
 	public final void createObstacles() {
-//		BodyDef bdef= new BodyDef();
-//	    //PolygonShape shape= new PolygonShape();
-//	    CircleShape circleShape = new CircleShape();
-//	    FixtureDef fdef= new FixtureDef();
-//	    Body body;
 		for (int i = 1; i < END_BLOCK; i++) {
 
 			for (final MapObject rObject : map.getLayers().get(i).getObjects().getByType(RectangleMapObject.class)) {
@@ -55,9 +50,6 @@ public class ObstaclesCreatorImpl implements ObstaclesCreator {
 				case BLOCK:
 					new Block(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
-//            	case CHECKPOINT: 
-//            		new Checkpoint(playscreen, rectangle.getX(),rectangle.getY(),rObject);
-//            		break;
 				case THORN:
 					new Thorn(playscreen, rectangle.getX(), rectangle.getY(), rObject);
 					break;
