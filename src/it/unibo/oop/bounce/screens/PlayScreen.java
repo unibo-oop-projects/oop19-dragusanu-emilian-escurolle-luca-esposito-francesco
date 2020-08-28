@@ -159,11 +159,11 @@ public final void show() {
 
 	}
 	
-	public  TiledMap getMap() {
+	public final  TiledMap getMap() {
 		return map;
 	}
 
-	public OrthographicCamera getCamera() {
+	public final OrthographicCamera getCamera() {
         return this.gameCam;
     }
 	

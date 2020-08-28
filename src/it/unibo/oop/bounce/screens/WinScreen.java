@@ -27,16 +27,16 @@ public class WinScreen implements Screen {
 	private float stateTime;
 	private final Viewport viewport; 
     private final OrthographicCamera Cam; 
-    
+
     public WinScreen(final Bounce game) {
     	 manager = Manager.managerInstance;
     	 this.games = game;
          Cam = new OrthographicCamera();
          viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), Cam);
          stage = new Stage(viewport, new SpriteBatch());
-         
+ 
          final Label.LabelStyle font = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
-         
+ 
          final Table table = new Table();
          table.center();
          table.setFillParent(true);
@@ -49,11 +49,11 @@ public class WinScreen implements Screen {
          table.row();
          table.add(exit).expandX().padTop(10);
          stage.addActor(table);
-    	
+
     }
 
 	@Override
-	public void dispose() {
+	public final void dispose() {
 		stage.dispose();
 	}
 
@@ -68,9 +68,9 @@ public class WinScreen implements Screen {
 	}
 
 	@Override
-	public void render(final float delta) {
-		
-		stateTime += delta;
+	public final void render(final float delta) {
+
+		stateTime = getStateTime() + delta;
         if (Gdx.input.isKeyPressed(Input.Keys.ENTER)) {
         	   if (this.manager.getLevel() == 1) {
                    this.manager.setLevel();
@@ -86,8 +86,8 @@ public class WinScreen implements Screen {
 	}
 
 	@Override
-	public void resize(final int width, final int height) {
-		viewport.update(width,height);
+	public final void resize(final int width, final int height) {
+		viewport.update(width, height);
         Cam.update();
 	}
 
@@ -99,11 +99,15 @@ public class WinScreen implements Screen {
 	public void show() {
 	}
 	
-	public void newScreen(final Bounce game, final float x, final float y) {
+	public final void newScreen(final Bounce game, final float x, final float y) {
 		this.games = game;
 		final BodyDef setEnt = new BodyDef();
 		setEnt.position.set(x, y);
 		game.setScreen(new PlayScreen(game));
+	}
+
+	public float getStateTime() {
+		return stateTime;
 	}
 
 }

@@ -9,16 +9,29 @@ import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Array;
 
 public abstract class Animations extends Sprite {
-
+	
+	/**
+	 * Con Texture atlas carichiamo il file atlas da dove prenderemo le texture.
+	 */
 	protected TextureAtlas atlas = new TextureAtlas("sprites/Animation_light_Ball.atlas");
 
+	/**
+	 * il body dell'oggetto.
+	 */
 	protected Body body;
-
+	
+	/**
+	 *  ballstand è la texture del file .atlas.
+	 */
 	protected TextureRegion ballStand;
-
+	/**
+	 * frames contiene l'array di immagini  per l'animazione.
+	 */
 	protected Array<TextureRegion> frames;
-
-	protected float radius = 42;
+	
+	/**
+	 * il tempo in cui la pallina è nello stato di animations
+	 */
 	protected float stateTimer;
 	private static final int BOUNDS_WIDTH = 90;
 	private static final int BOUNDS_HEIGHT = 90;

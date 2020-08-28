@@ -33,8 +33,8 @@ public class Hud {
 	/**
 	 * Number of rings in game.
 	* */
-	private int ringCounter;
-	private int lifeCounter;
+	private int ringCounter = 6;
+	private int lifeCounter = 3;
 	
 	private static final int  IMAGE_LIFE_PAD_RIGHT = 1100;
 	private static final int  LIFE_PAD_RIGHT = 1010;
@@ -59,8 +59,6 @@ public class Hud {
 
 		viewport = new FitViewport(Bounce.V_WIDTH, Bounce.V_HEIGHT, new OrthographicCamera());
 		stage = new Stage(viewport, sb);
-		ringCounter = 6;
-		lifeCounter = 3;
 		Table table = new Table();
 		table.top();
 		table.setFillParent(true);
@@ -81,7 +79,6 @@ public class Hud {
 		table.row();
 		table.add(ringLabel).expandX().padTop(-PAD_40).padRight(LABEL_RING_PAD_RIGHT);
 		stage.addActor(table);
-		
 	}
 
 	public final void dispose() {
