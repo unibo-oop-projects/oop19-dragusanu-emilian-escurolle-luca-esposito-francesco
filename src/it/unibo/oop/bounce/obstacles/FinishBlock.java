@@ -1,6 +1,5 @@
 package it.unibo.oop.bounce.obstacles;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.physics.box2d.Fixture;
 
@@ -28,7 +27,6 @@ public class FinishBlock implements Obstacles {
 
 	@Override
 	public final void onCollide(final Ball ball) {
-		Gdx.app.log("collision", "finish block");
 		game.setScreen(new WinScreen(game));
 	}
 

@@ -2,11 +2,9 @@ package it.unibo.oop.bounce.obstacles;
 
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.physics.box2d.Fixture;
-import com.badlogic.gdx.physics.box2d.FixtureDef;
 
 import it.unibo.oop.bounce.ball.Ball;
 import it.unibo.oop.bounce.manager.Manager;
-import it.unibo.oop.bounce.screens.Hud;
 import it.unibo.oop.bounce.screens.PlayScreen;
 
 public class EndBlock implements Obstacles {
