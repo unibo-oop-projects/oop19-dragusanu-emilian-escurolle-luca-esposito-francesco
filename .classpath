@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry excluding="level/" kind="src" path="res"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry exported="true" kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/5"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-jglfw-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-jglfw-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-backend-lwjgl.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-box2d-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-box2d-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-box2d.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-natives.jar"/>
+	<classpathentry kind="lib" path="lib/gdx-sources.jar"/>
+	<classpathentry kind="lib" path="lib/gdx.jar" sourcepath=""/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>

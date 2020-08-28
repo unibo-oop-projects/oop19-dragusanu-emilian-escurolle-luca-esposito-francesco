@@ -1,0 +1,89 @@
+Complete_Animation2.png
+size: 1562, 132
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+imageedit_1
+  rotate: false
+  xy: 0, 0
+  size: 126, 126
+  orig: 132, 132
+  offset: 3, 3
+  index: 0
+imageedit_2
+  rotate: false
+  xy: 126, 0
+  size: 130, 130
+  orig: 132, 132
+  offset: 12, 12
+  index: 0
+imageedit_3
+  rotate: false
+  xy: 256, 0
+  size: 130, 130
+  orig: 132, 132
+  offset: 30, 30
+  index: 0
+imageedit_4
+  rotate: false
+  xy: 386, 0
+  size: 130, 130
+  orig: 132, 132
+  offset: 58, 58
+  index: 0
+imageedit_5
+  rotate: false
+  xy: 516, 0
+  size: 132, 132
+  orig: 132, 132
+  offset: 98, 98
+  index: 0
+imageedit_6
+  rotate: false
+  xy: 648, 0
+  size: 132, 132
+  orig: 132, 132
+  offset: 159, 159
+  index: 0
+imageedit_7
+  rotate: false
+  xy: 780, 0
+  size: 130, 130
+  orig: 132, 132
+  offset: 249, 249
+  index: 0
+imageedit_8
+  rotate: false
+  xy: 910, 0
+  size: 128, 128
+  orig: 132, 132
+  offset: 379, 379
+  index: 0
+imageedit_9
+  rotate: false
+  xy: 1038, 0
+  size: 130, 130
+  orig: 132, 132
+  offset: 562, 562
+  index: 0
+imageedit_10
+  rotate: false
+  xy: 1168, 0
+  size: 130, 130
+  orig: 132, 132
+  offset: 819, 819
+  index: 0
+imageedit_11
+  rotate: false
+  xy: 1298, 0
+  size: 132, 132
+  orig: 132, 132
+  offset: 1166, 1166
+  index: 0
+imageedit_12
+  rotate: false
+  xy: 1430, 0
+  size: 132, 132
+  orig: 132, 132
+  offset: 1618, 1618
+  index: 0

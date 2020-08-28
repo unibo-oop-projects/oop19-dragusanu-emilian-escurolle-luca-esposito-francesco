@@ -1,0 +1,33 @@
+Animation_Packer.png
+size: 480, 120
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+animation_ball_small1
+  rotate: false
+  xy: 0, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+animation_ball_small2
+  rotate: false
+  xy: 120, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+animation_ball_small3
+  rotate: false
+  xy: 240, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
+animation_ball_small4
+  rotate: false
+  xy: 360, 0
+  size: 120, 120
+  orig: 120, 120
+  offset: 0, 0
+  index: -1
