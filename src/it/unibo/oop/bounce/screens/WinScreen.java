@@ -26,13 +26,13 @@ public class WinScreen implements Screen {
 	private final Manager manager;
 	private float stateTime;
 	private final Viewport viewport; 
-    private final OrthographicCamera Cam; 
+    private final OrthographicCamera cam; 
 
     public WinScreen(final Bounce game) {
     	 manager = Manager.managerInstance;
     	 this.games = game;
-         Cam = new OrthographicCamera();
-         viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), Cam);
+         cam = new OrthographicCamera();
+         viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), cam);
          stage = new Stage(viewport, new SpriteBatch());
  
          final Label.LabelStyle font = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
@@ -88,7 +88,7 @@ public class WinScreen implements Screen {
 	@Override
 	public final void resize(final int width, final int height) {
 		viewport.update(width, height);
-        Cam.update();
+        cam.update();
 	}
 
 	@Override

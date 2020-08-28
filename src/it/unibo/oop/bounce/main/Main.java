@@ -13,7 +13,6 @@ public final class Main {
 	private Main() {
 	}
 
-	// creare classe per tutte le costanti
 	public static void main(final String[] args) {
 		final LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 		config.width = WIDTH;
