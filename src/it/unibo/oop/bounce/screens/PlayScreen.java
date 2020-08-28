@@ -63,7 +63,7 @@ public class PlayScreen implements Screen {
 	 */
 	public static final float FREQUENCY = (float) 1 / 60;
 	/**
-	 * Velocità.
+	 * Set di  Velocità e posizione delle iterazioni all'interno del mondo.
 	 */
 	public static final int VEL_ITERATION = 1;
 	/**
@@ -163,7 +163,8 @@ public final void show() {
 		return map;
 	}
 
-	public final OrthographicCamera getCamera() {
+	public final
+	OrthographicCamera getCamera() {
         return this.gameCam;
     }
 	
